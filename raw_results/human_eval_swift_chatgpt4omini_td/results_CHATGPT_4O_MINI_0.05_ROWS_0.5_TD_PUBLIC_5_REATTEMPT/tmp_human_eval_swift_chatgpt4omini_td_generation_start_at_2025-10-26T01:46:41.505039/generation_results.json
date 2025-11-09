@@ -1,0 +1,72 @@
+[
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_td",
+    "dataset_row_id": 0,
+    "solution": "===START===\nimport Foundation\n\nfunc has_close_elements(numbers: [Double], threshold: Double) -> Bool {\n    for i in 0..<numbers.count {\n        for j in i + 1..<numbers.count {\n            if abs(numbers[i] - numbers[j]) < threshold {\n                return true\n            }\n        }\n    }\n    return false\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Check if in given array of numbers, are any two numbers closer to each other than\n/// given threshold.\n/// >>> has_close_elements(numbers: [1.0, 2.0, 3.0], threshold: 0.5)\n/// false\n/// >>> has_close_elements(numbers: [1.0, 2.8, 3.0, 4.0, 5.0, 2.0], threshold: 0.3)\n/// true\n\n### Signature\nfunc has_close_elements(numbers: [Double], threshold: Double) -> Bool {\n\n### Test\nassert(has_close_elements(numbers: [1.0, 2.0, 3.9, 4.0, 5.0, 2.2], threshold: 0.3) == true)\nassert(has_close_elements(numbers: [1.0, 2.0, 3.9, 4.0, 5.0, 2.2], threshold: 0.05) == false)\nassert(has_close_elements(numbers: [1.0, 2.0, 5.9, 4.0, 5.0], threshold: 0.95) == true)",
+    "timestamp": "2025-10-26T01:46:44.567858",
+    "response_time": "3.06",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_td",
+    "dataset_row_id": 1,
+    "solution": "===START===\nimport Foundation\n\nfunc separate_paren_groups(paren_string: String) -> [String] {\n    var result: [String] = []\n    var currentGroup: String = \"\"\n    var balance = 0\n    \n    for char in paren_string.replacingOccurrences(of: \" \", with: \"\") {\n        if char == \"(\" {\n            balance += 1\n            currentGroup.append(char)\n        } else if char == \")\" {\n            balance -= 1\n            currentGroup.append(char)\n        }\n        \n        if balance == 0 && !currentGroup.isEmpty {\n            result.append(currentGroup)\n            currentGroup = \"\"\n        }\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n/// separate those group into separate strings and return the array of those.\n/// Separate groups are balanced (each open brace is properly closed) and not nested within each other\n/// Ignore any spaces in the input string.\n/// >>> separate_paren_groups(paren_string: \"( ) (( )) (( )( ))\")\n/// [\"()\", \"(())\", \"(()())\"]\n\n### Signature\nfunc separate_paren_groups(paren_string: String) -> [String] {\n\n### Test\nassert(separate_paren_groups(paren_string: \"(()()) ((())) () ((())()())\") == [\"(()())\", \"((()))\", \"()\", \"((())()())\"])\nassert(separate_paren_groups(paren_string: \"() (()) ((())) (((())))\") == [\"()\", \"(())\", \"((()))\", \"(((())))\"])",
+    "timestamp": "2025-10-26T01:46:48.153321",
+    "response_time": "3.58",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_td",
+    "dataset_row_id": 2,
+    "solution": "===START===\nimport Foundation\n\nfunc truncate_number(number: Double) -> Double {\n    return number - floor(number)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Given a positive floating point number, it can be decomposed into\n/// and integer part (largest integer smaller than given number) and decimals\n/// (leftover part always smaller than 1).\n/// Return the decimal part of the number.\n/// >>> truncate_number(number: 3.5)\n/// 0.5\n\n### Signature\nfunc truncate_number(number: Double) -> Double {\n\n### Test\nassert(truncate_number(number: 3.5) == 0.5)",
+    "timestamp": "2025-10-26T01:46:49.287514",
+    "response_time": "1.13",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_td",
+    "dataset_row_id": 3,
+    "solution": "===START===\nimport Foundation\n\nfunc below_zero(operations: [Int]) -> Bool {\n    var balance = 0\n    for operation in operations {\n        balance += operation\n        if balance < 0 {\n            return true\n        }\n    }\n    return false\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// You're given an array of deposit and withdrawal operations on a bank account that starts with\n/// zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n/// at that point function should return true. Otherwise it should return false.\n/// >>> below_zero(operations: [1, 2, 3])\n/// false\n/// >>> below_zero(operations: [1, 2, -4, 5])\n/// true\n\n### Signature\nfunc below_zero(operations: [Int]) -> Bool {\n\n### Test\nassert(below_zero(operations: [] as [Int]) == false)\nassert(below_zero(operations: [1, 2, -3, 1, 2, -3]) == false)\nassert(below_zero(operations: [1, 2, -4, 5, 6]) == true)",
+    "timestamp": "2025-10-26T01:46:50.916935",
+    "response_time": "1.63",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_td",
+    "dataset_row_id": 4,
+    "solution": "===START===\nimport Foundation\n\nfunc mean_absolute_deviation(numbers: [Double]) -> Double {\n    guard !numbers.isEmpty else { return 0.0 }\n    \n    let mean = numbers.reduce(0, +) / Double(numbers.count)\n    let absoluteDeviations = numbers.map { abs($0 - mean) }\n    let mad = absoluteDeviations.reduce(0, +) / Double(absoluteDeviations.count)\n    \n    return mad\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// For a given array of input numbers, calculate Mean Absolute Deviation\n/// around the mean of this dataset.\n/// Mean Absolute Deviation is the average absolute difference between each\n/// element and a centerpoint (mean in this case):\n/// MAD = average | x - x_mean |\n/// >>> mean_absolute_deviation(numbers: [1.0, 2.0, 3.0, 4.0])\n/// 1.0\n\n### Signature\nfunc mean_absolute_deviation(numbers: [Double]) -> Double {\n\n### Test\nassert(mean_absolute_deviation(numbers: [1.0, 2.0]) == 0.5)",
+    "timestamp": "2025-10-26T01:46:53.447045",
+    "response_time": "2.53",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_td",
+    "dataset_row_id": 5,
+    "solution": "===START===\nimport Foundation\n\nfunc intersperse(numbers: [Int], delimeter: Int) -> [Int] {\n    guard !numbers.isEmpty else { return [] }\n    \n    var result = [Int]()\n    for (index, number) in numbers.enumerated() {\n        result.append(number)\n        if index < numbers.count - 1 {\n            result.append(delimeter)\n        }\n    }\n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Insert a number 'delimeter' between every two consecutive elements of input array `numbers'\n/// >>> intersperse(numbers: [] as [Int], delimeter: 4)\n/// [] as [Int]\n/// >>> intersperse(numbers: [1, 2, 3], delimeter: 4)\n/// [1, 4, 2, 4, 3]\n\n### Signature\nfunc intersperse(numbers: [Int], delimeter: Int) -> [Int] {\n\n### Test\nassert(intersperse(numbers: [] as [Int], delimeter: 7) == [] as [Int])",
+    "timestamp": "2025-10-26T01:46:55.732101",
+    "response_time": "2.28",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_td",
+    "dataset_row_id": 6,
+    "solution": "===START===\nimport Foundation\n\nfunc parse_nested_parens(paren_string: String) -> [Int] {\n    let groups = paren_string.split(separator: \" \")\n    var result: [Int] = []\n    \n    for group in groups {\n        var maxDepth = 0\n        var currentDepth = 0\n        \n        for char in group {\n            if char == \"(\" {\n                currentDepth += 1\n                maxDepth = max(maxDepth, currentDepth)\n            } else if char == \")\" {\n                currentDepth -= 1\n            }\n        }\n        \n        result.append(maxDepth)\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n/// For each of the group, output the deepest level of nesting of parentheses.\n/// E.g. (()()) has maximum two levels of nesting while ((())) has three.\n/// >>> parse_nested_parens(paren_string: \"(()()) ((())) () ((())()())\")\n/// [2, 3, 1, 3]\n\n### Signature\nfunc parse_nested_parens(paren_string: String) -> [Int] {\n\n### Test\nassert(parse_nested_parens(paren_string: \"(()()) ((())) () ((())()())\") == [2, 3, 1, 3])",
+    "timestamp": "2025-10-26T01:46:58.769068",
+    "response_time": "3.04",
+    "context": null
+  }
+]

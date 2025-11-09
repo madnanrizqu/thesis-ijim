@@ -1,0 +1,1086 @@
+{
+  "metadata": {
+    "rq_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang",
+    "results_folder": "dynamic",
+    "use_remediation": false,
+    "timestamp": "2025-11-01 07:32:32"
+  },
+  "results": {
+    "human_eval_java_chatgpt4o_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 78.48,
+      "td_accuracy": 80.38,
+      "accuracy_status": "better",
+      "status": "better",
+      "improved_tasks": [
+        75,
+        81,
+        102,
+        130,
+        141,
+        162
+      ],
+      "regressed_tasks": [
+        65,
+        129,
+        154
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 124,
+          "fail": 25,
+          "error": 9,
+          "generation_errors": 0,
+          "test_errors": 9
+        },
+        "td": {
+          "success": 127,
+          "fail": 24,
+          "error": 7,
+          "generation_errors": 0,
+          "test_errors": 7
+        },
+        "diff": {
+          "success": 3,
+          "fail": -1,
+          "error": -2,
+          "generation_errors": 0,
+          "test_errors": -2
+        }
+      }
+    },
+    "human_eval_java_chatgpt4omini_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 71.52,
+      "td_accuracy": 75.95,
+      "accuracy_status": "better",
+      "status": "better",
+      "improved_tasks": [
+        11,
+        34,
+        36,
+        75,
+        79,
+        84,
+        111,
+        118,
+        140,
+        141,
+        146,
+        151
+      ],
+      "regressed_tasks": [
+        27,
+        64,
+        68,
+        93,
+        98
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 113,
+          "fail": 36,
+          "error": 9,
+          "generation_errors": 0,
+          "test_errors": 9
+        },
+        "td": {
+          "success": 120,
+          "fail": 30,
+          "error": 8,
+          "generation_errors": 0,
+          "test_errors": 8
+        },
+        "diff": {
+          "success": 7,
+          "fail": -6,
+          "error": -1,
+          "generation_errors": 0,
+          "test_errors": -1
+        }
+      }
+    },
+    "human_eval_java_qwen25coder14b_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 79.11,
+      "td_accuracy": 79.11,
+      "accuracy_status": "same",
+      "status": "same",
+      "improved_tasks": [
+        74,
+        154
+      ],
+      "regressed_tasks": [
+        115,
+        120
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 125,
+          "fail": 28,
+          "error": 5,
+          "generation_errors": 0,
+          "test_errors": 5
+        },
+        "td": {
+          "success": 125,
+          "fail": 28,
+          "error": 5,
+          "generation_errors": 0,
+          "test_errors": 5
+        },
+        "diff": {
+          "success": 0,
+          "fail": 0,
+          "error": 0,
+          "generation_errors": 0,
+          "test_errors": 0
+        }
+      }
+    },
+    "human_eval_java_qwen25coder32b_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 80.38,
+      "td_accuracy": 80.38,
+      "accuracy_status": "same",
+      "status": "same",
+      "improved_tasks": [
+        79,
+        105,
+        146
+      ],
+      "regressed_tasks": [
+        68,
+        129,
+        154
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 127,
+          "fail": 28,
+          "error": 3,
+          "generation_errors": 0,
+          "test_errors": 3
+        },
+        "td": {
+          "success": 127,
+          "fail": 26,
+          "error": 5,
+          "generation_errors": 0,
+          "test_errors": 5
+        },
+        "diff": {
+          "success": 0,
+          "fail": -2,
+          "error": 2,
+          "generation_errors": 0,
+          "test_errors": 2
+        }
+      }
+    },
+    "human_eval_swift_chatgpt4o_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 83.54,
+      "td_accuracy": 83.54,
+      "accuracy_status": "same",
+      "status": "same",
+      "improved_tasks": [
+        94,
+        110
+      ],
+      "regressed_tasks": [
+        135,
+        153
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 132,
+          "fail": 20,
+          "error": 6,
+          "generation_errors": 0,
+          "test_errors": 6
+        },
+        "td": {
+          "success": 132,
+          "fail": 20,
+          "error": 6,
+          "generation_errors": 0,
+          "test_errors": 6
+        },
+        "diff": {
+          "success": 0,
+          "fail": 0,
+          "error": 0,
+          "generation_errors": 0,
+          "test_errors": 0
+        }
+      }
+    },
+    "human_eval_swift_chatgpt4omini_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 74.68,
+      "td_accuracy": 75.95,
+      "accuracy_status": "better",
+      "status": "better",
+      "improved_tasks": [
+        10,
+        26,
+        67,
+        84,
+        91,
+        116,
+        143
+      ],
+      "regressed_tasks": [
+        9,
+        99,
+        117,
+        150,
+        161
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 118,
+          "fail": 35,
+          "error": 5,
+          "generation_errors": 0,
+          "test_errors": 5
+        },
+        "td": {
+          "success": 120,
+          "fail": 30,
+          "error": 8,
+          "generation_errors": 0,
+          "test_errors": 8
+        },
+        "diff": {
+          "success": 2,
+          "fail": -5,
+          "error": 3,
+          "generation_errors": 0,
+          "test_errors": 3
+        }
+      }
+    },
+    "human_eval_swift_qwen25coder14b_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 75.95,
+      "td_accuracy": 76.58,
+      "accuracy_status": "better",
+      "status": "better",
+      "improved_tasks": [
+        74,
+        89,
+        108,
+        115,
+        144
+      ],
+      "regressed_tasks": [
+        76,
+        90,
+        141,
+        143
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 120,
+          "fail": 32,
+          "error": 6,
+          "generation_errors": 0,
+          "test_errors": 6
+        },
+        "td": {
+          "success": 121,
+          "fail": 30,
+          "error": 7,
+          "generation_errors": 0,
+          "test_errors": 7
+        },
+        "diff": {
+          "success": 1,
+          "fail": -2,
+          "error": 1,
+          "generation_errors": 0,
+          "test_errors": 1
+        }
+      }
+    },
+    "human_eval_swift_qwen25coder32b_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 79.75,
+      "td_accuracy": 79.75,
+      "accuracy_status": "same",
+      "status": "same",
+      "improved_tasks": [
+        102,
+        110,
+        153
+      ],
+      "regressed_tasks": [
+        40,
+        94,
+        126
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 126,
+          "fail": 30,
+          "error": 2,
+          "generation_errors": 0,
+          "test_errors": 2
+        },
+        "td": {
+          "success": 126,
+          "fail": 30,
+          "error": 2,
+          "generation_errors": 0,
+          "test_errors": 2
+        },
+        "diff": {
+          "success": 0,
+          "fail": 0,
+          "error": 0,
+          "generation_errors": 0,
+          "test_errors": 0
+        }
+      }
+    },
+    "mbpp_java_chatgpt4o_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 68.65,
+      "td_accuracy": 71.24,
+      "accuracy_status": "better",
+      "status": "better",
+      "improved_tasks": [
+        102,
+        130,
+        264,
+        279,
+        390,
+        396,
+        411,
+        426,
+        437,
+        584,
+        610,
+        615,
+        627,
+        723
+      ],
+      "regressed_tasks": [
+        63,
+        459,
+        756,
+        787
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 265,
+          "fail": 72,
+          "error": 49,
+          "generation_errors": 0,
+          "test_errors": 49
+        },
+        "td": {
+          "success": 275,
+          "fail": 69,
+          "error": 42,
+          "generation_errors": 0,
+          "test_errors": 42
+        },
+        "diff": {
+          "success": 10,
+          "fail": -3,
+          "error": -7,
+          "generation_errors": 0,
+          "test_errors": -7
+        }
+      }
+    },
+    "mbpp_java_chatgpt4omini_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 62.18,
+      "td_accuracy": 65.54,
+      "accuracy_status": "better",
+      "status": "better",
+      "improved_tasks": [
+        61,
+        80,
+        92,
+        102,
+        103,
+        244,
+        286,
+        390,
+        396,
+        411,
+        426,
+        437,
+        557,
+        564,
+        572,
+        584,
+        627,
+        724,
+        784,
+        801
+      ],
+      "regressed_tasks": [
+        84,
+        247,
+        291,
+        450,
+        555,
+        622,
+        776
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 240,
+          "fail": 103,
+          "error": 43,
+          "generation_errors": 0,
+          "test_errors": 43
+        },
+        "td": {
+          "success": 253,
+          "fail": 103,
+          "error": 30,
+          "generation_errors": 0,
+          "test_errors": 30
+        },
+        "diff": {
+          "success": 13,
+          "fail": 0,
+          "error": -13,
+          "generation_errors": 0,
+          "test_errors": -13
+        }
+      }
+    },
+    "mbpp_java_qwen25coder14b_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 64.25,
+      "td_accuracy": 67.36,
+      "accuracy_status": "better",
+      "status": "better",
+      "improved_tasks": [
+        92,
+        102,
+        132,
+        286,
+        291,
+        306,
+        308,
+        390,
+        396,
+        411,
+        437,
+        439,
+        592,
+        615,
+        635,
+        731,
+        735,
+        739,
+        756,
+        759,
+        760
+      ],
+      "regressed_tasks": [
+        20,
+        61,
+        94,
+        164,
+        274,
+        453,
+        610,
+        628,
+        721
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 248,
+          "fail": 98,
+          "error": 40,
+          "generation_errors": 0,
+          "test_errors": 40
+        },
+        "td": {
+          "success": 260,
+          "fail": 79,
+          "error": 47,
+          "generation_errors": 0,
+          "test_errors": 47
+        },
+        "diff": {
+          "success": 12,
+          "fail": -19,
+          "error": 7,
+          "generation_errors": 0,
+          "test_errors": 7
+        }
+      }
+    },
+    "mbpp_java_qwen25coder32b_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 67.1,
+      "td_accuracy": 69.95,
+      "accuracy_status": "better",
+      "status": "better",
+      "improved_tasks": [
+        102,
+        103,
+        109,
+        132,
+        223,
+        230,
+        390,
+        396,
+        411,
+        437,
+        572,
+        583,
+        584,
+        640,
+        731,
+        735,
+        759,
+        777
+      ],
+      "regressed_tasks": [
+        63,
+        94,
+        120,
+        264,
+        286,
+        409,
+        564
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 259,
+          "fail": 81,
+          "error": 46,
+          "generation_errors": 0,
+          "test_errors": 46
+        },
+        "td": {
+          "success": 270,
+          "fail": 84,
+          "error": 32,
+          "generation_errors": 0,
+          "test_errors": 32
+        },
+        "diff": {
+          "success": 11,
+          "fail": 3,
+          "error": -14,
+          "generation_errors": 0,
+          "test_errors": -14
+        }
+      }
+    },
+    "mbpp_swift_chatgpt4o_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 74.75,
+      "td_accuracy": 78.54,
+      "accuracy_status": "better",
+      "status": "better",
+      "improved_tasks": [
+        20,
+        72,
+        119,
+        249,
+        252,
+        265,
+        295,
+        305,
+        306,
+        390,
+        396,
+        411,
+        413,
+        437,
+        439,
+        442,
+        572,
+        603,
+        627,
+        630,
+        640,
+        723,
+        740,
+        783,
+        802
+      ],
+      "regressed_tasks": [
+        101,
+        130,
+        230,
+        271,
+        444,
+        474,
+        581,
+        623,
+        628,
+        800
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 296,
+          "fail": 79,
+          "error": 21,
+          "generation_errors": 0,
+          "test_errors": 21
+        },
+        "td": {
+          "success": 311,
+          "fail": 68,
+          "error": 17,
+          "generation_errors": 0,
+          "test_errors": 17
+        },
+        "diff": {
+          "success": 15,
+          "fail": -11,
+          "error": -4,
+          "generation_errors": 0,
+          "test_errors": -4
+        }
+      }
+    },
+    "mbpp_swift_chatgpt4omini_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 68.94,
+      "td_accuracy": 75.0,
+      "accuracy_status": "better",
+      "status": "better",
+      "improved_tasks": [
+        69,
+        71,
+        102,
+        106,
+        132,
+        228,
+        249,
+        255,
+        265,
+        279,
+        295,
+        305,
+        392,
+        396,
+        411,
+        421,
+        424,
+        426,
+        437,
+        459,
+        478,
+        576,
+        610,
+        622,
+        627,
+        640,
+        723,
+        765,
+        767,
+        783
+      ],
+      "regressed_tasks": [
+        239,
+        253,
+        291,
+        297,
+        450,
+        577
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 273,
+          "fail": 104,
+          "error": 19,
+          "generation_errors": 0,
+          "test_errors": 19
+        },
+        "td": {
+          "success": 297,
+          "fail": 80,
+          "error": 19,
+          "generation_errors": 0,
+          "test_errors": 19
+        },
+        "diff": {
+          "success": 24,
+          "fail": -24,
+          "error": 0,
+          "generation_errors": 0,
+          "test_errors": 0
+        }
+      }
+    },
+    "mbpp_swift_qwen25coder14b_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 71.46,
+      "td_accuracy": 72.73,
+      "accuracy_status": "better",
+      "status": "better",
+      "improved_tasks": [
+        100,
+        102,
+        113,
+        132,
+        265,
+        268,
+        299,
+        305,
+        308,
+        390,
+        396,
+        421,
+        437,
+        464,
+        465,
+        627,
+        630,
+        644,
+        732,
+        737,
+        767,
+        783,
+        785,
+        788
+      ],
+      "regressed_tasks": [
+        61,
+        65,
+        239,
+        244,
+        255,
+        271,
+        283,
+        413,
+        444,
+        592,
+        593,
+        603,
+        607,
+        623,
+        752,
+        759,
+        770,
+        771,
+        802
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 283,
+          "fail": 92,
+          "error": 21,
+          "generation_errors": 0,
+          "test_errors": 21
+        },
+        "td": {
+          "success": 288,
+          "fail": 90,
+          "error": 18,
+          "generation_errors": 0,
+          "test_errors": 18
+        },
+        "diff": {
+          "success": 5,
+          "fail": -2,
+          "error": -3,
+          "generation_errors": 0,
+          "test_errors": -3
+        }
+      }
+    },
+    "mbpp_swift_qwen25coder32b_combined": {
+      "using_remediation": false,
+      "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_accuracy": 72.47,
+      "td_accuracy": 76.77,
+      "accuracy_status": "better",
+      "status": "better",
+      "improved_tasks": [
+        84,
+        102,
+        116,
+        165,
+        252,
+        265,
+        286,
+        295,
+        299,
+        305,
+        306,
+        390,
+        396,
+        437,
+        443,
+        444,
+        572,
+        630,
+        640,
+        748,
+        755,
+        785
+      ],
+      "regressed_tasks": [
+        391,
+        440,
+        607,
+        735,
+        776
+      ],
+      "file_paths": {
+        "base_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "td_passed": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_passed.json",
+        "base_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "base_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "td_fails": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_fails.json",
+        "td_errors": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/runner_errors.json",
+        "base_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined",
+        "td_results_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined"
+      },
+      "counts": {
+        "base": {
+          "success": 287,
+          "fail": 85,
+          "error": 24,
+          "generation_errors": 0,
+          "test_errors": 24
+        },
+        "td": {
+          "success": 304,
+          "fail": 75,
+          "error": 17,
+          "generation_errors": 0,
+          "test_errors": 17
+        },
+        "diff": {
+          "success": 17,
+          "fail": -10,
+          "error": -7,
+          "generation_errors": 0,
+          "test_errors": -7
+        }
+      }
+    }
+  }
+}

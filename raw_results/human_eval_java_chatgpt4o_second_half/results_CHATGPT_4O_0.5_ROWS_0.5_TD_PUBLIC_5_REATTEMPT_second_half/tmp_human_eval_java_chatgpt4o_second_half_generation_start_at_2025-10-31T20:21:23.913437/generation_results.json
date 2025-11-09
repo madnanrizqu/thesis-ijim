@@ -1,0 +1,792 @@
+[
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 82,
+    "solution": "```java\n===START===\nimport java.util.stream.IntStream;\n\npublic class Problem {\n    public static boolean primeLength(String string) {\n        int length = string.length();\n        return isPrime(length);\n    }\n\n    private static boolean isPrime(int number) {\n        if (number <= 1) {\n            return false;\n        }\n        return IntStream.rangeClosed(2, (int) Math.sqrt(number))\n                        .allMatch(n -> number % n != 0);\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function that takes a string and returns true if the string\n    // length is a prime number or false otherwise\n    // Examples\n    // >>> primeLength((\"Hello\"))\n    // (true)\n    // >>> primeLength((\"abcdcba\"))\n    // (true)\n    // >>> primeLength((\"kittens\"))\n    // (true)\n    // >>> primeLength((\"orange\"))\n    // (false)\n\n### Signature\n    public static boolean primeLength(String string) {",
+    "timestamp": "2025-10-31T20:21:27.174017",
+    "response_time": "3.26",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 83,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static long startsOneEnds(long n) {\n        if (n <= 0) {\n            return 0; // Return 0 for invalid input\n        }\n        \n        if (n == 1) {\n            return 1; // For single-digit numbers, only \"1\" satisfies the condition\n        }\n        \n        // Total n-digit numbers\n        long totalNDigitNumbers = (long) Math.pow(10, n - 1) * 9;\n        \n        // Numbers starting with 1\n        long startsWithOne = (long) Math.pow(10, n - 1);\n        \n        // Numbers ending with 1\n        long endsWithOne = (long) Math.pow(10, n - 1);\n        \n        // Numbers that start and end with 1 (overlap)\n        long startsAndEndsWithOne = (long) Math.pow(10, n - 2);\n        \n        // Total count = startsWithOne + endsWithOne - startsAndEndsWithOne\n        return startsWithOne + endsWithOne - startsAndEndsWithOne;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive integer n, return the count of the numbers of n-digit\n    // positive integers that start or end with 1.\n\n### Signature\n    public static long startsOneEnds(long n) {",
+    "timestamp": "2025-10-31T20:21:33.381468",
+    "response_time": "6.21",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 84,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static String solve(long N) {\n        // Calculate the sum of the digits of N\n        int sum = 0;\n        while (N > 0) {\n            sum += N % 10;\n            N /= 10;\n        }\n        \n        // Convert the sum to binary and return as a string\n        return Integer.toBinaryString(sum);\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive integer N, return the total sum of its digits in binary.\n    // Example\n    // >>> solve((1000l))\n    // (\"1\")\n    // >>> solve((150l))\n    // (\"110\")\n    // >>> solve((147l))\n    // (\"1100\")\n    // Variables:\n    // @N integer\n    // Constraints: 0 \u2264 N \u2264 10000.\n    // Output:\n    // a string of binary number\n\n### Signature\n    public static String solve(long N) {",
+    "timestamp": "2025-10-31T20:21:35.422141",
+    "response_time": "2.04",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 85,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long add(ArrayList<Long> lst) {\n        long sum = 0;\n        for (int i = 1; i < lst.size(); i += 2) { // Start at index 1 and increment by 2 to get odd indices\n            if (lst.get(i) % 2 == 0) { // Check if the element at the odd index is even\n                sum += lst.get(i);\n            }\n        }\n        return sum;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a non-empty array list of integers lst. add the even elements that are at odd indices..\n    // Examples:\n    // >>> add((new ArrayList<Long>(Arrays.asList((long)4l, (long)2l, (long)6l, (long)7l))))\n    // (2l)\n\n### Signature\n    public static long add(ArrayList<Long> lst) {",
+    "timestamp": "2025-10-31T20:21:37.138817",
+    "response_time": "1.71",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 86,
+    "solution": "```java\n===START===\nimport java.util.Arrays;\n\npublic class Problem {\n    public static String antiShuffle(String s) {\n        // Split the input string into words and spaces using a regular expression\n        String[] parts = s.split(\"(?<=\\\\s)|(?=\\\\s)\");\n        \n        // StringBuilder to store the result\n        StringBuilder result = new StringBuilder();\n        \n        // Iterate through each part\n        for (String part : parts) {\n            // If the part is not a space, sort its characters\n            if (!part.isBlank()) {\n                char[] chars = part.toCharArray();\n                Arrays.sort(chars);\n                result.append(new String(chars));\n            } else {\n                // If the part is a space, append it as is\n                result.append(part);\n            }\n        }\n        \n        // Return the final result as a string\n        return result.toString();\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function that takes a string and returns an ordered version of it.\n    // Ordered version of string, is a string where all words (separated by space)\n    // are replaced by a new word where all the characters arranged in\n    // ascending order based on ascii value.\n    // Note: You should keep the order of words and blank spaces in the sentence.\n    // For example:\n    // >>> antiShuffle((\"Hi\"))\n    // (\"Hi\")\n    // >>> antiShuffle((\"hello\"))\n    // (\"ehllo\")\n    // >>> antiShuffle((\"Hello World!!!\"))\n    // (\"Hello !!!Wdlor\")\n\n### Signature\n    public static String antiShuffle(String s) {",
+    "timestamp": "2025-10-31T20:21:39.993347",
+    "response_time": "2.85",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 87,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.Comparator;\n\nclass Pair<L, R> {\n    private final L left;\n    private final R right;\n\n    public Pair(L left, R right) {\n        this.left = left;\n        this.right = right;\n    }\n\n    public L getLeft() {\n        return left;\n    }\n\n    public R getRight() {\n        return right;\n    }\n\n    public static <L, R> Pair<L, R> with(L left, R right) {\n        return new Pair<>(left, right);\n    }\n\n    @Override\n    public String toString() {\n        return \"(\" + left + \", \" + right + \")\";\n    }\n}\n\npublic class Problem {\n    public static ArrayList<Pair<Long, Long>> getRow(ArrayList<ArrayList<Long>> lst, long x) {\n        ArrayList<Pair<Long, Long>> result = new ArrayList<>();\n\n        // Iterate through the 2D list\n        for (long row = 0; row < lst.size(); row++) {\n            ArrayList<Long> currentRow = lst.get((int) row);\n            for (long col = 0; col < currentRow.size(); col++) {\n                if (currentRow.get((int) col) == x) {\n                    result.add(Pair.with(row, col));\n                }\n            }\n        }\n\n        // Sort the result by rows in ascending order and columns in descending order\n        Collections.sort(result, new Comparator<Pair<Long, Long>>() {\n            @Override\n            public int compare(Pair<Long, Long> p1, Pair<Long, Long> p2) {\n                if (!p1.getLeft().equals(p2.getLeft())) {\n                    return Long.compare(p1.getLeft(), p2.getLeft());\n                }\n                return Long.compare(p2.getRight(), p1.getRight());\n            }\n        });\n\n        return result;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given a 2 dimensional data, as a nested array lists,\n    // which is similar to matrix, however, unlike matrices,\n    // each row may contain a different number of columns.\n    // Given lst, and integer x, find integers x in the array list,\n    // and return array list of pairs, [(x1, y1), (x2, y2) ...] such that\n    // each pair is a coordinate - (row, columns), starting with 0.\n    // Sort coordinates initially by rows in ascending order.\n    // Also, sort coordinates of the row by columns in descending order.\n    // Examples:\n    // >>> getRow((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l, (long)6l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)1l, (long)6l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l, (long)1l))))), (1l))\n    // (new ArrayList<Pair<Long, Long>>(Arrays.asList((Pair<Long, Long>)Pair.with(0l, 0l), (Pair<Long, Long>)Pair.with(1l, 4l), (Pair<Long, Long>)Pair.with(1l, 0l), (Pair<Long, Long>)Pair.with(2l, 5l), (Pair<Long, Long>)Pair.with(2l, 0l))))\n    // >>> getRow((new ArrayList<ArrayList<Long>>(Arrays.asList())), (1l))\n    // (new ArrayList<Pair<Long, Long>>(Arrays.asList()))\n    // >>> getRow((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList()), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l))))), (3l))\n    // (new ArrayList<Pair<Long, Long>>(Arrays.asList((Pair<Long, Long>)Pair.with(2l, 2l))))\n\n### Signature\n    public static ArrayList<Pair<Long, Long>> getRow(ArrayList<ArrayList<Long>> lst, long x) {",
+    "timestamp": "2025-10-31T20:21:43.914756",
+    "response_time": "3.92",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 88,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\n\npublic class Problem {\n    public static ArrayList<Long> sortArray(ArrayList<Long> array) {\n        // If the array is empty or has only one element, return it as is\n        if (array == null || array.size() <= 1) {\n            return new ArrayList<>(array);\n        }\n\n        // Calculate the sum of the first and last elements\n        long sum = array.get(0) + array.get(array.size() - 1);\n\n        // Create a copy of the array to avoid modifying the original\n        ArrayList<Long> sortedArray = new ArrayList<>(array);\n\n        // Sort in ascending order if the sum is odd, otherwise sort in descending order\n        if (sum % 2 != 0) {\n            Collections.sort(sortedArray);\n        } else {\n            sortedArray.sort(Collections.reverseOrder());\n        }\n\n        return sortedArray;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given an array array list of non-negative integers, return a cojava of the given array array list after sorting,\n    // you will sort the given array array list in ascending order if the sum( first index value, last index value) is odd,\n    // or sort it in descending order if the sum( first index value, last index value) is even.\n    // Note:\n    // * don't change the given array array list.\n    // Examples:\n    // >>> sortArray((new ArrayList<Long>(Arrays.asList())))\n    // (new ArrayList<Long>(Arrays.asList()))\n    // >>> sortArray((new ArrayList<Long>(Arrays.asList((long)5l))))\n    // (new ArrayList<Long>(Arrays.asList((long)5l)))\n    // >>> sortArray((new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)3l, (long)0l, (long)1l, (long)5l))))\n    // (new ArrayList<Long>(Arrays.asList((long)0l, (long)1l, (long)2l, (long)3l, (long)4l, (long)5l)))\n    // >>> sortArray((new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)3l, (long)0l, (long)1l, (long)5l, (long)6l))))\n    // (new ArrayList<Long>(Arrays.asList((long)6l, (long)5l, (long)4l, (long)3l, (long)2l, (long)1l, (long)0l)))\n\n### Signature\n    public static ArrayList<Long> sortArray(ArrayList<Long> array) {",
+    "timestamp": "2025-10-31T20:21:46.212513",
+    "response_time": "2.30",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 89,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static String encrypt(String s) {\n        StringBuilder encrypted = new StringBuilder();\n        int shift = 2 * 2; // Shift by 4 places\n        \n        for (char c : s.toCharArray()) {\n            if (Character.isLetter(c)) {\n                char base = Character.isLowerCase(c) ? 'a' : 'A';\n                char shifted = (char) ((c - base + shift) % 26 + base);\n                encrypted.append(shifted);\n            } else {\n                encrypted.append(c); // Non-alphabetic characters remain unchanged\n            }\n        }\n        \n        return encrypted.toString();\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Create a function encrypt that takes a string as an argument and\n    // returns a string encrypted with the alphabet being rotated. \n    // The alphabet should be rotated in a manner such that the letters \n    // shift down by two multiplied to two places.\n    // For example:\n    // >>> encrypt((\"hi\"))\n    // (\"lm\")\n    // >>> encrypt((\"asdfghjkl\"))\n    // (\"ewhjklnop\")\n    // >>> encrypt((\"gf\"))\n    // (\"kj\")\n    // >>> encrypt((\"et\"))\n    // (\"ix\")\n\n### Signature\n    public static String encrypt(String s) {",
+    "timestamp": "2025-10-31T20:21:47.963388",
+    "response_time": "1.75",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 90,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.HashSet;\nimport java.util.Optional;\n\npublic class Problem {\n    public static Optional<Long> nextSmallest(ArrayList<Long> lst) {\n        if (lst == null || lst.size() < 2) {\n            return Optional.empty();\n        }\n\n        // Use a HashSet to remove duplicates\n        HashSet<Long> uniqueElements = new HashSet<>(lst);\n\n        // If there are less than 2 unique elements, return empty\n        if (uniqueElements.size() < 2) {\n            return Optional.empty();\n        }\n\n        // Convert the set back to a list and sort it\n        ArrayList<Long> sortedList = new ArrayList<>(uniqueElements);\n        Collections.sort(sortedList);\n\n        // Return the second smallest element\n        return Optional.of(sortedList.get(1));\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given an array array list of integers.\n    // Write a function next_smallest() that returns the 2nd smallest element of the array list.\n    // Return null if there is no such element.\n    // >>> nextSmallest((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l))))\n    // Optional.of(2l)\n    // >>> nextSmallest((new ArrayList<Long>(Arrays.asList((long)5l, (long)1l, (long)4l, (long)3l, (long)2l))))\n    // Optional.of(2l)\n    // >>> nextSmallest((new ArrayList<Long>(Arrays.asList())))\n    // Optional.empty()\n    // >>> nextSmallest((new ArrayList<Long>(Arrays.asList((long)1l, (long)1l))))\n    // Optional.empty()\n\n### Signature\n    public static Optional<Long> nextSmallest(ArrayList<Long> lst) {",
+    "timestamp": "2025-10-31T20:21:50.239748",
+    "response_time": "2.27",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 91,
+    "solution": "```java\n===START===\nimport java.util.StringTokenizer;\n\npublic class Problem {\n    public static long isBored(String S) {\n        if (S == null || S.isEmpty()) {\n            return 0L;\n        }\n\n        // Split the string into sentences using '.', '?', and '!' as delimiters\n        StringTokenizer tokenizer = new StringTokenizer(S, \".!?\");\n        long boredomCount = 0;\n\n        while (tokenizer.hasMoreTokens()) {\n            String sentence = tokenizer.nextToken().trim();\n            // Check if the sentence starts with \"I\"\n            if (!sentence.isEmpty() && sentence.startsWith(\"I\")) {\n                boredomCount++;\n            }\n        }\n\n        return boredomCount;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You'll be given a string of words, and your task is to count the number\n    // of boredoms. A boredom is a sentence that starts with the word \"I\".\n    // Sentences are delimited by '.', '?' or '!'.\n    // For example:\n    // >>> isBored((\"Hello world\"))\n    // (0l)\n    // >>> isBored((\"The sky is blue. The sun is shining. I love this weather\"))\n    // (1l)\n\n### Signature\n    public static long isBored(String S) {",
+    "timestamp": "2025-10-31T20:21:53.103345",
+    "response_time": "2.86",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 92,
+    "solution": "===START===\npublic class Problem {\n    public static boolean anyInt(float x, float y, float z) {\n        // Check if all numbers are integers\n        if (x == (int) x && y == (int) y && z == (int) z) {\n            // Check if one number is equal to the sum of the other two\n            if (x == y + z || y == x + z || z == x + y) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Create a function that takes 3 numbers.\n    // Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    // Returns false in any other cases.\n    // Examples\n    // >>> anyInt((float)5l, (float)2l, (float)7l)\n    // (true)\n    // >>> anyInt((float)3l, (float)2l, (float)2l)\n    // (false)\n    // >>> anyInt((float)3l, (float)-2l, (float)1l)\n    // (true)\n    // >>> anyInt((3.6f), (-2.2f), (float)2l)\n    // (false)\n\n### Signature\n    public static boolean anyInt(float x, float y, float z) {",
+    "timestamp": "2025-10-31T20:21:54.601031",
+    "response_time": "1.50",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 93,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static String encode(String message) {\n        StringBuilder encodedMessage = new StringBuilder();\n        \n        for (char c : message.toCharArray()) {\n            if (Character.isLetter(c)) {\n                // Swap case\n                char swappedCase = Character.isUpperCase(c) ? Character.toLowerCase(c) : Character.toUpperCase(c);\n                \n                // Check if it's a vowel\n                if (\"aeiouAEIOU\".indexOf(c) != -1) {\n                    // Replace vowel with the letter 2 places ahead\n                    char replacement = (char) (swappedCase + 2);\n                    encodedMessage.append(replacement);\n                } else {\n                    // Append the swapped case character\n                    encodedMessage.append(swappedCase);\n                }\n            }\n        }\n        \n        return encodedMessage.toString();\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function that takes a message, and encodes in such a \n    // way that it swaps case of all letters, replaces all vowels in \n    // the message with the letter that appears 2 places ahead of that \n    // vowel in the english alphabet. \n    // Assume only letters. \n    // Examples:\n    // >>> encode((\"test\"))\n    // (\"TGST\")\n    // >>> encode((\"This is a message\"))\n    // (\"tHKS KS C MGSSCGG\")\n\n### Signature\n    public static String encode(String message) {",
+    "timestamp": "2025-10-31T20:21:56.752355",
+    "response_time": "2.15",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 94,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long skjkasdkd(ArrayList<Long> lst) {\n        long largestPrime = -1;\n\n        // Helper function to check if a number is prime\n        boolean isPrime(long num) {\n            if (num < 2) return false;\n            for (long i = 2; i * i <= num; i++) {\n                if (num % i == 0) return false;\n            }\n            return true;\n        }\n\n        // Find the largest prime in the list\n        for (long num : lst) {\n            if (isPrime(num) && num > largestPrime) {\n                largestPrime = num;\n            }\n        }\n\n        // If no prime number is found, return 0\n        if (largestPrime == -1) return 0;\n\n        // Calculate the sum of the digits of the largest prime\n        long sumOfDigits = 0;\n        while (largestPrime > 0) {\n            sumOfDigits += largestPrime % 10;\n            largestPrime /= 10;\n        }\n\n        return sumOfDigits;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given an array array list of integers.\n    // You need to find the largest prime value and return the sum of its digits.\n    // Examples:\n    // >>> skjkasdkd((new ArrayList<Long>(Arrays.asList((long)0l, (long)3l, (long)2l, (long)1l, (long)3l, (long)5l, (long)7l, (long)4l, (long)5l, (long)5l, (long)5l, (long)2l, (long)181l, (long)32l, (long)4l, (long)32l, (long)3l, (long)2l, (long)32l, (long)324l, (long)4l, (long)3l))))\n    // (10l)\n    // >>> skjkasdkd((new ArrayList<Long>(Arrays.asList((long)1l, (long)0l, (long)1l, (long)8l, (long)2l, (long)4597l, (long)2l, (long)1l, (long)3l, (long)40l, (long)1l, (long)2l, (long)1l, (long)2l, (long)4l, (long)2l, (long)5l, (long)1l))))\n    // (25l)\n    // >>> skjkasdkd((new ArrayList<Long>(Arrays.asList((long)1l, (long)3l, (long)1l, (long)32l, (long)5107l, (long)34l, (long)83278l, (long)109l, (long)163l, (long)23l, (long)2323l, (long)32l, (long)30l, (long)1l, (long)9l, (long)3l))))\n    // (13l)\n    // >>> skjkasdkd((new ArrayList<Long>(Arrays.asList((long)0l, (long)724l, (long)32l, (long)71l, (long)99l, (long)32l, (long)6l, (long)0l, (long)5l, (long)91l, (long)83l, (long)0l, (long)5l, (long)6l))))\n    // (11l)\n    // >>> skjkasdkd((new ArrayList<Long>(Arrays.asList((long)0l, (long)81l, (long)12l, (long)3l, (long)1l, (long)21l))))\n    // (3l)\n    // >>> skjkasdkd((new ArrayList<Long>(Arrays.asList((long)0l, (long)8l, (long)1l, (long)2l, (long)1l, (long)7l))))\n    // (7l)\n\n### Signature\n    public static long skjkasdkd(ArrayList<Long> lst) {",
+    "timestamp": "2025-10-31T20:21:59.051790",
+    "response_time": "2.30",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 95,
+    "solution": "```java\n===START===\nimport java.util.HashMap;\n\npublic class Problem {\n    public static boolean checkDictCase(HashMap<String, String> dict) {\n        // If the dictionary is empty, return false\n        if (dict.isEmpty()) {\n            return false;\n        }\n\n        boolean allLowerCase = true;\n        boolean allUpperCase = true;\n\n        for (String key : dict.keySet()) {\n            // If the key is not a string, return false\n            if (key == null || !(key instanceof String)) {\n                return false;\n            }\n\n            // Check if the key is in lower case\n            if (!key.equals(key.toLowerCase())) {\n                allLowerCase = false;\n            }\n\n            // Check if the key is in upper case\n            if (!key.equals(key.toUpperCase())) {\n                allUpperCase = false;\n            }\n\n            // If neither allLowerCase nor allUpperCase can be true, return false\n            if (!allLowerCase && !allUpperCase) {\n                return false;\n            }\n        }\n\n        // Return true if all keys are either lower case or upper case\n        return allLowerCase || allUpperCase;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a hash map, return true if all keys are strings in lower \n    // case or all keys are strings in upper case, else return false.\n    // The function should return false is the given hash map is empty.\n    // Examples:\n    // >>> checkDictCase((new HashMap<String,String>(Map.of(\"a\", \"apple\", \"b\", \"banana\"))))\n    // (true)\n    // >>> checkDictCase((new HashMap<String,String>(Map.of(\"a\", \"apple\", \"A\", \"banana\", \"B\", \"banana\"))))\n    // (false)\n    // >>> checkDictCase((new HashMap<String,String>(Map.of(\"a\", \"apple\", 8l, \"banana\", \"a\", \"apple\"))))\n    // (false)\n    // >>> checkDictCase((new HashMap<String,String>(Map.of(\"Name\", \"John\", \"Age\", \"36\", \"City\", \"Houston\"))))\n    // (false)\n    // >>> checkDictCase((new HashMap<String,String>(Map.of(\"STATE\", \"NC\", \"ZIP\", \"12345\"))))\n    // (true)\n\n### Signature\n    public static boolean checkDictCase(HashMap<String,String> dict) {",
+    "timestamp": "2025-10-31T20:22:01.538728",
+    "response_time": "2.49",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 96,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<Long> countUpTo(long n) {\n        ArrayList<Long> primes = new ArrayList<>();\n        if (n <= 2) {\n            return primes;\n        }\n        \n        for (long i = 2; i < n; i++) {\n            if (isPrime(i)) {\n                primes.add(i);\n            }\n        }\n        \n        return primes;\n    }\n    \n    private static boolean isPrime(long num) {\n        if (num < 2) {\n            return false;\n        }\n        for (long i = 2; i * i <= num; i++) {\n            if (num % i == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Implement a function that takes an non-negative integer and returns an array array list of the first n\n    // integers that are prime numbers and less than n.\n    // for example:\n    // >>> countUpTo((5l))\n    // (new ArrayList<Long>(Arrays.asList((long)2l, (long)3l)))\n    // >>> countUpTo((11l))\n    // (new ArrayList<Long>(Arrays.asList((long)2l, (long)3l, (long)5l, (long)7l)))\n    // >>> countUpTo((0l))\n    // (new ArrayList<Long>(Arrays.asList()))\n    // >>> countUpTo((20l))\n    // (new ArrayList<Long>(Arrays.asList((long)2l, (long)3l, (long)5l, (long)7l, (long)11l, (long)13l, (long)17l, (long)19l)))\n    // >>> countUpTo((1l))\n    // (new ArrayList<Long>(Arrays.asList()))\n    // >>> countUpTo((18l))\n    // (new ArrayList<Long>(Arrays.asList((long)2l, (long)3l, (long)5l, (long)7l, (long)11l, (long)13l, (long)17l)))\n\n### Signature\n    public static ArrayList<Long> countUpTo(long n) {",
+    "timestamp": "2025-10-31T20:22:03.613981",
+    "response_time": "2.07",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 97,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static long multiply(long a, long b) {\n        // Extract the unit digit of a and b\n        int unitDigitA = (int) Math.abs(a % 10);\n        int unitDigitB = (int) Math.abs(b % 10);\n        \n        // Return the product of the unit digits\n        return (long) (unitDigitA * unitDigitB);\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Complete the function that takes two integers and returns \n    // the product of their unit digits.\n    // Assume the input is always valid.\n    // Examples:\n    // >>> multiply((148l), (412l))\n    // (16l)\n    // >>> multiply((19l), (28l))\n    // (72l)\n    // >>> multiply((2020l), (1851l))\n    // (0l)\n    // >>> multiply((14l), (-15l))\n    // (20l)\n\n### Signature\n    public static long multiply(long a, long b) {",
+    "timestamp": "2025-10-31T20:22:04.836447",
+    "response_time": "1.22",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 98,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static long countUpper(String s) {\n        long count = 0;\n        for (int i = 0; i < s.length(); i += 2) { // Iterate over even indices\n            char c = s.charAt(i);\n            if (c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U') { // Check for uppercase vowels\n                count++;\n            }\n        }\n        return count;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a string s, count the number of uppercase vowels in even indices.\n    // For example:\n    // >>> countUpper((\"aBCdEf\"))\n    // (1l)\n    // >>> countUpper((\"abcdefg\"))\n    // (0l)\n    // >>> countUpper((\"dBBE\"))\n    // (0l)\n\n### Signature\n    public static long countUpper(String s) {",
+    "timestamp": "2025-10-31T20:22:06.010549",
+    "response_time": "1.17",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 99,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static long closestInteger(String value) {\n        // Parse the string to a double\n        double number = Double.parseDouble(value);\n        \n        // Get the floor and ceiling values\n        long floorValue = (long) Math.floor(number);\n        long ceilValue = (long) Math.ceil(number);\n        \n        // Calculate the distances to the floor and ceiling\n        double distanceToFloor = Math.abs(number - floorValue);\n        double distanceToCeil = Math.abs(number - ceilValue);\n        \n        // Determine the closest integer\n        if (distanceToFloor < distanceToCeil) {\n            return floorValue;\n        } else if (distanceToFloor > distanceToCeil) {\n            return ceilValue;\n        } else {\n            // If equidistant, round away from zero\n            return number > 0 ? ceilValue : floorValue;\n        }\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Create a function that takes a value (string) representing a number\n    // and returns the closest integer to it. If the number is equidistant\n    // from two integers, round it away from zero.\n    // Examples\n    // >>> closestInteger((\"10\"))\n    // (10l)\n    // >>> closestInteger((\"15.3\"))\n    // (15l)\n    // Note:\n    // Rounding away from zero means that if the given number is equidistant\n    // from two integers, the one you should return is the one that is the\n    // farthest from zero. For example closest_integer(\"14.5\") should\n    // return 15 and closest_integer(\"-14.5\") should return -15.\n\n### Signature\n    public static long closestInteger(String value) {",
+    "timestamp": "2025-10-31T20:22:08.192591",
+    "response_time": "2.18",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 100,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<Long> makeAPile(long n) {\n        ArrayList<Long> pile = new ArrayList<>();\n        long currentStones = n;\n        \n        for (long i = 0; i < n; i++) {\n            pile.add(currentStones);\n            if (currentStones % 2 == 0) {\n                currentStones += 2; // Next even number\n            } else {\n                currentStones += 2; // Next odd number\n            }\n        }\n        \n        return pile;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive integer n, you have to make a pile of n levels of stones.\n    // The first level has n stones.\n    // The number of stones in the next level is:\n    // - the next odd number if n is odd.\n    // - the next even number if n is even.\n    // Return the number of stones in each level in an array array list, where element at index\n    // i represents the number of stones in the level (i+1).\n    // Examples:\n    // >>> makeAPile((3l))\n    // (new ArrayList<Long>(Arrays.asList((long)3l, (long)5l, (long)7l)))\n\n### Signature\n    public static ArrayList<Long> makeAPile(long n) {",
+    "timestamp": "2025-10-31T20:22:10.081185",
+    "response_time": "1.89",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 101,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\npublic class Problem {\n    public static ArrayList<String> wordsString(String s) {\n        // Replace commas with spaces and split the string by spaces\n        String[] words = s.replace(\",\", \" \").split(\"\\\\s+\");\n        // Convert the array to an ArrayList and return\n        return new ArrayList<>(Arrays.asList(words));\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You will be given a string of words separated by commas or spaces. Your task is\n    // to split the string into words and return an array array list of the words.\n    // For example:\n    // >>> wordsString((\"Hi, my name is John\"))\n    // (new ArrayList<String>(Arrays.asList((String)\"Hi\", (String)\"my\", (String)\"name\", (String)\"is\", (String)\"John\")))\n    // >>> wordsString((\"One, two, three, four, five, six\"))\n    // (new ArrayList<String>(Arrays.asList((String)\"One\", (String)\"two\", (String)\"three\", (String)\"four\", (String)\"five\", (String)\"six\")))\n\n### Signature\n    public static ArrayList<String> wordsString(String s) {",
+    "timestamp": "2025-10-31T20:22:12.200017",
+    "response_time": "2.12",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 102,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static long chooseNum(long x, long y) {\n        // Ensure x is the smaller number and y is the larger number\n        if (x > y) {\n            long temp = x;\n            x = y;\n            y = temp;\n        }\n\n        // Start from the largest number in the range and check for even\n        for (long i = y; i >= x; i--) {\n            if (i % 2 == 0) {\n                return i;\n            }\n        }\n\n        // If no even number is found, return -1\n        return -1;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // This function takes two positive numbers x and y and returns the\n    // biggest even integer number that is in the range [x, y] inclusive. If \n    // there's no such number, then the function should return -1.\n    // For example:\n    // >>> chooseNum((12l), (15l))\n    // (14l)\n    // >>> chooseNum((13l), (12l))\n    // (-1l)\n\n### Signature\n    public static long chooseNum(long x, long y) {",
+    "timestamp": "2025-10-31T20:22:14.616108",
+    "response_time": "2.41",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 104,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\n\npublic class Problem {\n    public static ArrayList<Long> uniqueDigits(ArrayList<Long> x) {\n        ArrayList<Long> result = new ArrayList<>();\n        \n        for (Long number : x) {\n            if (hasNoEvenDigit(number)) {\n                result.add(number);\n            }\n        }\n        \n        Collections.sort(result);\n        return result;\n    }\n\n    private static boolean hasNoEvenDigit(Long number) {\n        String numStr = number.toString();\n        for (char digit : numStr.toCharArray()) {\n            if ((digit - '0') % 2 == 0) { // Check if the digit is even\n                return false;\n            }\n        }\n        return true;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given an array array list of positive integers x. return a sorted array list of all \n    // elements that hasn't any even digit.\n    // Note: Returned array list should be sorted in increasing order.\n    // For example:\n    // >>> uniqueDigits((new ArrayList<Long>(Arrays.asList((long)15l, (long)33l, (long)1422l, (long)1l))))\n    // (new ArrayList<Long>(Arrays.asList((long)1l, (long)15l, (long)33l)))\n    // >>> uniqueDigits((new ArrayList<Long>(Arrays.asList((long)152l, (long)323l, (long)1422l, (long)10l))))\n    // (new ArrayList<Long>(Arrays.asList()))\n\n### Signature\n    public static ArrayList<Long> uniqueDigits(ArrayList<Long> x) {",
+    "timestamp": "2025-10-31T20:22:16.068832",
+    "response_time": "1.45",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 105,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\n\npublic class Problem {\n    public static ArrayList<String> byLength(ArrayList<Long> arr) {\n        // Create a mapping of numbers to their corresponding names\n        String[] numberNames = {\"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\"};\n        \n        // Filter the input list to include only numbers between 1 and 9 inclusive\n        ArrayList<Long> filteredList = new ArrayList<>();\n        for (Long num : arr) {\n            if (num >= 1 && num <= 9) {\n                filteredList.add(num);\n            }\n        }\n        \n        // Sort the filtered list\n        Collections.sort(filteredList);\n        \n        // Reverse the sorted list\n        Collections.reverse(filteredList);\n        \n        // Convert the numbers to their corresponding names\n        ArrayList<String> result = new ArrayList<>();\n        for (Long num : filteredList) {\n            result.add(numberNames[num.intValue() - 1]);\n        }\n        \n        return result;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given an array array list of integers, sort the integers that are between 1 and 9 inclusive,\n    // reverse the resulting array array list, and then replace each digit by its corresponding name from\n    // \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\".\n    // For example:\n    // >>> byLength((new ArrayList<Long>(Arrays.asList((long)2l, (long)1l, (long)1l, (long)4l, (long)5l, (long)8l, (long)2l, (long)3l))))\n    // (new ArrayList<String>(Arrays.asList((String)\"Eight\", (String)\"Five\", (String)\"Four\", (String)\"Three\", (String)\"Two\", (String)\"Two\", (String)\"One\", (String)\"One\")))\n    // If the array array list is empty, return an empty array array list:\n    // >>> byLength((new ArrayList<Long>(Arrays.asList())))\n    // (new ArrayList<String>(Arrays.asList()))\n    // If the array array list has any strange number ignore it:\n    // >>> byLength((new ArrayList<Long>(Arrays.asList((long)1l, (long)-1l, (long)55l))))\n    // (new ArrayList<String>(Arrays.asList((String)\"One\")))\n\n### Signature\n    public static ArrayList<String> byLength(ArrayList<Long> arr) {",
+    "timestamp": "2025-10-31T20:22:18.017262",
+    "response_time": "1.95",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 106,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<Long> f(long n) {\n        ArrayList<Long> result = new ArrayList<>();\n        \n        for (int i = 1; i <= n; i++) {\n            if (i % 2 == 0) {\n                result.add(factorial(i));\n            } else {\n                result.add(sumUpTo(i));\n            }\n        }\n        \n        return result;\n    }\n    \n    private static long factorial(int num) {\n        long fact = 1;\n        for (int i = 1; i <= num; i++) {\n            fact *= i;\n        }\n        return fact;\n    }\n    \n    private static long sumUpTo(int num) {\n        return (long) num * (num + 1) / 2;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Implement the function f that takes n as a parameter,\n    // and returns an array array list of size n, such that the value of the element at index i is the factorial of i if i is even\n    // or the sum of numbers from 1 to i otherwise.\n    // i starts from 1.\n    // the factorial of i is the multiplication of the numbers from 1 to i (1 * 2 * ... * i).\n    // Example:\n    // >>> f((5l))\n    // (new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)6l, (long)24l, (long)15l)))\n\n### Signature\n    public static ArrayList<Long> f(long n) {",
+    "timestamp": "2025-10-31T20:22:19.952329",
+    "response_time": "1.93",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 107,
+    "solution": "```java\n===START===\nimport java.util.Objects;\n\nclass Pair<T, U> {\n    private final T first;\n    private final U second;\n\n    private Pair(T first, U second) {\n        this.first = first;\n        this.second = second;\n    }\n\n    public static <T, U> Pair<T, U> with(T first, U second) {\n        return new Pair<>(first, second);\n    }\n\n    public T getFirst() {\n        return first;\n    }\n\n    public U getSecond() {\n        return second;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (o == null || getClass() != o.getClass()) return false;\n        Pair<?, ?> pair = (Pair<?, ?>) o;\n        return Objects.equals(first, pair.first) && Objects.equals(second, pair.second);\n    }\n\n    @Override\n    public int hashCode() {\n        return Objects.hash(first, second);\n    }\n\n    @Override\n    public String toString() {\n        return \"(\" + first + \", \" + second + \")\";\n    }\n}\n\npublic class Problem {\n    public static Pair<Long, Long> evenOddPalindrome(long n) {\n        long evenCount = 0;\n        long oddCount = 0;\n\n        for (long i = 1; i <= n; i++) {\n            if (isPalindrome(i)) {\n                if (i % 2 == 0) {\n                    evenCount++;\n                } else {\n                    oddCount++;\n                }\n            }\n        }\n\n        return Pair.with(evenCount, oddCount);\n    }\n\n    private static boolean isPalindrome(long num) {\n        long original = num;\n        long reversed = 0;\n\n        while (num > 0) {\n            long digit = num % 10;\n            reversed = reversed * 10 + digit;\n            num /= 10;\n        }\n\n        return original == reversed;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive integer n, return a pair that has the number of even and odd\n    // integer palindromes that fall within the range(1, n), inclusive.\n    // Example 1:\n    // >>> evenOddPalindrome((3l))\n    // (Pair.with(1l, 2l))\n    // Explanation:\n    // Integer palindrome are 1, 2, 3. one of them is even, and two of them are odd.\n    // Example 2:\n    // >>> evenOddPalindrome((12l))\n    // (Pair.with(4l, 6l))\n    // Explanation:\n    // Integer palindrome are 1, 2, 3, 4, 5, 6, 7, 8, 9, 11. four of them are even, and 6 of them are odd.\n    // Note:\n    // 1. 1 <= n <= 10^3\n    // 2. returned pair has the number of even and odd integer palindromes respectively.\n\n### Signature\n    public static Pair<Long, Long> evenOddPalindrome(long n) {",
+    "timestamp": "2025-10-31T20:22:22.993785",
+    "response_time": "3.04",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 108,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long countNums(ArrayList<Long> arr) {\n        long count = 0;\n\n        for (Long num : arr) {\n            long sumOfDigits = 0;\n            long temp = num;\n\n            // Handle negative numbers\n            if (temp < 0) {\n                sumOfDigits += temp % 10; // Add the signed first digit\n                temp = Math.abs(temp / 10); // Remove the signed first digit and make the rest positive\n            }\n\n            // Sum the remaining digits\n            while (temp > 0) {\n                sumOfDigits += temp % 10;\n                temp /= 10;\n            }\n\n            // Check if the sum of digits is greater than 0\n            if (sumOfDigits > 0) {\n                count++;\n            }\n        }\n\n        return count;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function count_nums which takes an array array list of integers and returns\n    // the number of elements which has a sum of digits > 0.\n    // If a number is negative, then its first signed digit will be negative:\n    // e.g. -123 has signed digits -1, 2, and 3.\n    // >>> countNums((new ArrayList<Long>(Arrays.asList())))\n    // (0l)\n    // >>> countNums((new ArrayList<Long>(Arrays.asList((long)-1l, (long)11l, (long)-11l))))\n    // (1l)\n    // >>> countNums((new ArrayList<Long>(Arrays.asList((long)1l, (long)1l, (long)2l))))\n    // (3l)\n\n### Signature\n    public static long countNums(ArrayList<Long> arr) {",
+    "timestamp": "2025-10-31T20:22:25.193538",
+    "response_time": "2.20",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 109,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static boolean moveOneBall(ArrayList<Long> arr) {\n        if (arr.isEmpty()) {\n            return true; // An empty array is trivially sorted.\n        }\n\n        int n = arr.size();\n        int breakPointCount = 0;\n\n        // Count the number of \"break points\" where the order is not non-decreasing.\n        for (int i = 0; i < n; i++) {\n            if (arr.get(i) > arr.get((i + 1) % n)) {\n                breakPointCount++;\n            }\n        }\n\n        // If there is at most one break point, the array can be sorted by right shifts.\n        return breakPointCount <= 1;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // We have an array array list 'arr' of N integers arr[1], arr[2], ..., arr[N].The\n    // numbers in the array array list will be randomly ordered. Your task is to determine if\n    // it is possible to get an array array list sorted in non-decreasing order by performing \n    // the following operation on the given array array list:\n    // You are allowed to perform right shift operation any number of times.\n    // One right shift operation means shifting all elements of the array array list by one\n    // position in the right direction. The last element of the array array list will be moved to\n    // the starting position in the array array list i.e. 0th index. \n    // If it is possible to obtain the sorted array array list by performing the above operation\n    // then return true else return false.\n    // If the given array array list is empty then return true.\n    // Note: The given array list is guaranteed to have unique elements.\n    // For Example:\n    // >>> moveOneBall((new ArrayList<Long>(Arrays.asList((long)3l, (long)4l, (long)5l, (long)1l, (long)2l))))\n    // (true)\n    // Explanation: By performin 2 right shift operations, non-decreasing order can\n    // be achieved for the given array array list.\n    // >>> moveOneBall((new ArrayList<Long>(Arrays.asList((long)3l, (long)5l, (long)4l, (long)1l, (long)2l))))\n    // (false)\n    // Explanation:It is not possible to get non-decreasing order for the given\n    // array array list by performing any number of right shift operations.\n\n### Signature\n    public static boolean moveOneBall(ArrayList<Long> arr) {",
+    "timestamp": "2025-10-31T20:22:27.195631",
+    "response_time": "2.00",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 110,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static String exchange(ArrayList<Long> lst1, ArrayList<Long> lst2) {\n        // Check if lst1 already contains only even numbers\n        boolean allEven = true;\n        for (Long num : lst1) {\n            if (num % 2 != 0) {\n                allEven = false;\n                break;\n            }\n        }\n        if (allEven) {\n            return \"YES\";\n        }\n\n        // Check if lst2 contains at least one even number\n        boolean hasEvenInLst2 = false;\n        for (Long num : lst2) {\n            if (num % 2 == 0) {\n                hasEvenInLst2 = true;\n                break;\n            }\n        }\n\n        // If lst2 has an even number, we can exchange to make lst1 all even\n        return hasEvenInLst2 ? \"YES\" : \"NO\";\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // In this problem, you will implement a function that takes two array lists of numbers,\n    // and determines whether it is possible to perform an exchange of elements\n    // between them to make lst1 an array array list of only even numbers.\n    // There is no limit on the number of exchanged elements between lst1 and lst2.\n    // If it is possible to exchange elements between the lst1 and lst2 to make\n    // all the elements of lst1 to be even, return \"YES\".\n    // Otherwise, return \"NO\".\n    // For example:\n    // >>> exchange((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l))), (new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l))))\n    // (\"YES\")\n    // >>> exchange((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l))), (new ArrayList<Long>(Arrays.asList((long)1l, (long)5l, (long)3l, (long)4l))))\n    // (\"NO\")\n    // It is assumed that the input array lists will be non-empty.\n\n### Signature\n    public static String exchange(ArrayList<Long> lst1, ArrayList<Long> lst2) {",
+    "timestamp": "2025-10-31T20:22:29.884071",
+    "response_time": "2.69",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 111,
+    "solution": "```java\n===START===\nimport java.util.HashMap;\n\npublic class Problem {\n    public static HashMap<String, Long> histogram(String test) {\n        HashMap<String, Long> frequencyMap = new HashMap<>();\n        if (test == null || test.isEmpty()) {\n            return frequencyMap;\n        }\n\n        String[] letters = test.split(\" \");\n        HashMap<String, Long> countMap = new HashMap<>();\n\n        // Count occurrences of each letter\n        for (String letter : letters) {\n            countMap.put(letter, countMap.getOrDefault(letter, 0L) + 1);\n        }\n\n        // Find the maximum frequency\n        long maxFrequency = 0;\n        for (long count : countMap.values()) {\n            if (count > maxFrequency) {\n                maxFrequency = count;\n            }\n        }\n\n        // Collect letters with the maximum frequency\n        for (String letter : countMap.keySet()) {\n            if (countMap.get(letter) == maxFrequency) {\n                frequencyMap.put(letter, maxFrequency);\n            }\n        }\n\n        return frequencyMap;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a string representing a space separated lowercase letters, return a hash map\n    // of the letter with the most repetition and containing the corresponding count.\n    // If several letters have the same occurrence, return all of them.\n    // Example:\n    // >>> histogram((\"a b c\"))\n    // (new HashMap<String,Long>(Map.of(\"a\", 1l, \"b\", 1l, \"c\", 1l)))\n    // >>> histogram((\"a b b a\"))\n    // (new HashMap<String,Long>(Map.of(\"a\", 2l, \"b\", 2l)))\n    // >>> histogram((\"a b c a b\"))\n    // (new HashMap<String,Long>(Map.of(\"a\", 2l, \"b\", 2l)))\n    // >>> histogram((\"b b b b a\"))\n    // (new HashMap<String,Long>(Map.of(\"b\", 4l)))\n    // >>> histogram((\"\"))\n    // (new HashMap<String,Long>())\n\n### Signature\n    public static HashMap<String,Long> histogram(String test) {",
+    "timestamp": "2025-10-31T20:22:32.487163",
+    "response_time": "2.60",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 112,
+    "solution": "```java\n===START===\nimport java.util.HashSet;\n\nclass Problem {\n    public static Pair<String, Boolean> reverseDelete(String s, String c) {\n        // Create a set of characters to be removed\n        HashSet<Character> charsToRemove = new HashSet<>();\n        for (char ch : c.toCharArray()) {\n            charsToRemove.add(ch);\n        }\n\n        // Build the resulting string after removing characters\n        StringBuilder result = new StringBuilder();\n        for (char ch : s.toCharArray()) {\n            if (!charsToRemove.contains(ch)) {\n                result.append(ch);\n            }\n        }\n\n        // Check if the resulting string is a palindrome\n        String resultString = result.toString();\n        boolean isPalindrome = isPalindrome(resultString);\n\n        // Return the result as a Pair\n        return Pair.with(resultString, isPalindrome);\n    }\n\n    private static boolean isPalindrome(String str) {\n        int left = 0, right = str.length() - 1;\n        while (left < right) {\n            if (str.charAt(left) != str.charAt(right)) {\n                return false;\n            }\n            left++;\n            right--;\n        }\n        return true;\n    }\n}\n\n// Pair class implementation\nclass Pair<T, U> {\n    private final T first;\n    private final U second;\n\n    private Pair(T first, U second) {\n        this.first = first;\n        this.second = second;\n    }\n\n    public static <T, U> Pair<T, U> with(T first, U second) {\n        return new Pair<>(first, second);\n    }\n\n    public T getFirst() {\n        return first;\n    }\n\n    public U getSecond() {\n        return second;\n    }\n\n    @Override\n    public String toString() {\n        return \"(\" + first + \", \" + second + \")\";\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Task\n    // We are given two strings s and c, you have to deleted all the characters in s that are equal to any character in c\n    // then check if the result string is palindrome.\n    // A string is called palindrome if it reads the same backward as forward.\n    // You should return a pair containing the result string and true/false for the check.\n    // Example\n    // >>> reverseDelete((\"abcde\"), (\"ae\"))\n    // (Pair.with(\"bcd\", false))\n    // >>> reverseDelete((\"abcdef\"), (\"b\"))\n    // (Pair.with(\"acdef\", false))\n    // >>> reverseDelete((\"abcdedcba\"), (\"ab\"))\n    // (Pair.with(\"cdedc\", true))\n\n### Signature\n    public static Pair<String, Boolean> reverseDelete(String s, String c) {",
+    "timestamp": "2025-10-31T20:22:36.565247",
+    "response_time": "4.08",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 113,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<String> oddCount(ArrayList<String> lst) {\n        ArrayList<String> result = new ArrayList<>();\n        \n        for (String str : lst) {\n            int oddCount = 0;\n            \n            // Count the number of odd digits in the string\n            for (char c : str.toCharArray()) {\n                if (Character.isDigit(c) && (c - '0') % 2 != 0) {\n                    oddCount++;\n                }\n            }\n            \n            // Construct the output string\n            String output = \"the number of odd elements \" + oddCount + \"n the str\" + oddCount + \"ng \" + oddCount + \" of the \" + oddCount + \"nput.\";\n            result.add(output);\n        }\n        \n        return result;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given an array array list of strings, where each string consists of only digits, return an array array list.\n    // Each element i of the output should be \"the number of odd elements in the\n    // string i of the input.\" where all the i's should be replaced by the number\n    // of odd digits in the i'th string of the input.\n    // >>> oddCount((new ArrayList<String>(Arrays.asList((String)\"1234567\"))))\n    // (new ArrayList<String>(Arrays.asList((String)\"the number of odd elements 4n the str4ng 4 of the 4nput.\")))\n    // >>> oddCount((new ArrayList<String>(Arrays.asList((String)\"3\", (String)\"11111111\"))))\n    // (new ArrayList<String>(Arrays.asList((String)\"the number of odd elements 1n the str1ng 1 of the 1nput.\", (String)\"the number of odd elements 8n the str8ng 8 of the 8nput.\")))\n\n### Signature\n    public static ArrayList<String> oddCount(ArrayList<String> lst) {",
+    "timestamp": "2025-10-31T20:22:39.107373",
+    "response_time": "2.54",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 114,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long minSubArraySum(ArrayList<Long> nums) {\n        long minSum = Long.MAX_VALUE;\n        long currentSum = 0;\n\n        for (Long num : nums) {\n            currentSum += num;\n            if (currentSum < minSum) {\n                minSum = currentSum;\n            }\n            if (currentSum > 0) {\n                currentSum = 0;\n            }\n        }\n\n        return minSum;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given an array array list of integers nums, find the minimum sum of any non-empty sub-array array list\n    // of nums.\n    // Example\n    // >>> minSubArraySum((new ArrayList<Long>(Arrays.asList((long)2l, (long)3l, (long)4l, (long)1l, (long)2l, (long)4l))))\n    // (1l)\n    // >>> minSubArraySum((new ArrayList<Long>(Arrays.asList((long)-1l, (long)-2l, (long)-3l))))\n    // (-6l)\n\n### Signature\n    public static long minSubArraySum(ArrayList<Long> nums) {",
+    "timestamp": "2025-10-31T20:22:40.894786",
+    "response_time": "1.78",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 115,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long maxFill(ArrayList<ArrayList<Long>> grid, long capacity) {\n        long totalWaterUnits = 0;\n\n        // Calculate the total number of water units in the grid\n        for (ArrayList<Long> row : grid) {\n            for (Long cell : row) {\n                totalWaterUnits += cell;\n            }\n        }\n\n        // Calculate the number of bucket operations needed\n        long bucketOperations = totalWaterUnits / capacity;\n        if (totalWaterUnits % capacity != 0) {\n            bucketOperations++;\n        }\n\n        return bucketOperations;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given a rectangular grid of wells. Each row represents a single well,\n    // and each 1 in a row represents a single unit of water.\n    // Each well has a corresponding bucket that can be used to extract water from it, \n    // and all buckets have the same capacity.\n    // Your task is to use the buckets to empty the wells.\n    // Output the number of times you need to lower the buckets.\n    // Example 1:\n    // >>> maxFill((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)0l, (long)0l, (long)1l, (long)0l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)0l, (long)1l, (long)0l, (long)0l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)1l, (long)1l, (long)1l))))), (1l))\n    // (6l)\n    // Example 2:\n    // >>> maxFill((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)0l, (long)0l, (long)1l, (long)1l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)0l, (long)0l, (long)0l, (long)0l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)1l, (long)1l, (long)1l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)0l, (long)1l, (long)1l, (long)1l))))), (2l))\n    // (5l)\n    // Example 3:\n    // >>> maxFill((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)0l, (long)0l, (long)0l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)0l, (long)0l, (long)0l))))), (5l))\n    // (0l)\n    // Constraints:\n    // * all wells have the same length\n    // * 1 <= grid.length <= 10^2\n    // * 1 <= grid[:,1].length <= 10^2\n    // * grid[i][j] -> 0 | 1\n    // * 1 <= capacity <= 10\n\n### Signature\n    public static long maxFill(ArrayList<ArrayList<Long>> grid, long capacity) {",
+    "timestamp": "2025-10-31T20:22:42.943563",
+    "response_time": "2.05",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 116,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.Comparator;\n\npublic class Problem {\n    public static ArrayList<Long> sortArray(ArrayList<Long> arr) {\n        // Sort the array using a custom comparator\n        Collections.sort(arr, new Comparator<Long>() {\n            @Override\n            public int compare(Long a, Long b) {\n                // Count the number of 1s in the binary representation of a and b\n                int onesA = Long.bitCount(a);\n                int onesB = Long.bitCount(b);\n\n                // If the number of 1s is the same, compare the decimal values\n                if (onesA == onesB) {\n                    return Long.compare(a, b);\n                }\n\n                // Otherwise, compare based on the number of 1s\n                return Integer.compare(onesA, onesB);\n            }\n        });\n\n        return arr;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // In this Kata, you have to sort an array array list of non-negative integers according to\n    // number of ones in their binary representation in ascending order.\n    // For similar number of ones, sort based on decimal value.\n    // It must be implemented like this:\n    // >>> sortArray((new ArrayList<Long>(Arrays.asList((long)1l, (long)5l, (long)2l, (long)3l, (long)4l))))\n    // (new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l)))\n    // >>> sortArray((new ArrayList<Long>(Arrays.asList((long)-2l, (long)-3l, (long)-4l, (long)-5l, (long)-6l))))\n    // (new ArrayList<Long>(Arrays.asList((long)-6l, (long)-5l, (long)-4l, (long)-3l, (long)-2l)))\n    // >>> sortArray((new ArrayList<Long>(Arrays.asList((long)1l, (long)0l, (long)2l, (long)3l, (long)4l))))\n    // (new ArrayList<Long>(Arrays.asList((long)0l, (long)1l, (long)2l, (long)3l, (long)4l)))\n\n### Signature\n    public static ArrayList<Long> sortArray(ArrayList<Long> arr) {",
+    "timestamp": "2025-10-31T20:22:45.645829",
+    "response_time": "2.70",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 117,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<String> selectWords(String s, long n) {\n        ArrayList<String> result = new ArrayList<>();\n        if (s == null || s.isEmpty()) {\n            return result;\n        }\n\n        String[] words = s.split(\" \");\n        for (String word : words) {\n            int consonantCount = 0;\n            for (char c : word.toCharArray()) {\n                if (Character.isLetter(c) && !isVowel(c)) {\n                    consonantCount++;\n                }\n            }\n            if (consonantCount == n) {\n                result.add(word);\n            }\n        }\n\n        return result;\n    }\n\n    private static boolean isVowel(char c) {\n        char lowerC = Character.toLowerCase(c);\n        return lowerC == 'a' || lowerC == 'e' || lowerC == 'i' || lowerC == 'o' || lowerC == 'u';\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a string s and a natural number n, you have been tasked to implement \n    // a function that returns an array array list of all words from string s that contain exactly \n    // n consonants, in order these words appear in the string s.\n    // If the string s is empty then the function should return an empty array list.\n    // Note: you may assume the input string contains only letters and spaces.\n    // Examples:\n    // >>> selectWords((\"Mary had a little lamb\"), (4l))\n    // (new ArrayList<String>(Arrays.asList((String)\"little\")))\n    // >>> selectWords((\"Mary had a little lamb\"), (3l))\n    // (new ArrayList<String>(Arrays.asList((String)\"Mary\", (String)\"lamb\")))\n    // >>> selectWords((\"simple white space\"), (2l))\n    // (new ArrayList<String>(Arrays.asList()))\n    // >>> selectWords((\"Hello world\"), (4l))\n    // (new ArrayList<String>(Arrays.asList((String)\"world\")))\n    // >>> selectWords((\"Uncle sam\"), (3l))\n    // (new ArrayList<String>(Arrays.asList((String)\"Uncle\")))\n\n### Signature\n    public static ArrayList<String> selectWords(String s, long n) {",
+    "timestamp": "2025-10-31T20:22:48.088290",
+    "response_time": "2.44",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 118,
+    "solution": "```java\n===START===\nimport java.util.Set;\nimport java.util.HashSet;\n\npublic class Problem {\n    public static String getClosestVowel(String word) {\n        // Define the set of vowels\n        Set<Character> vowels = new HashSet<>();\n        vowels.add('a');\n        vowels.add('e');\n        vowels.add('i');\n        vowels.add('o');\n        vowels.add('u');\n        vowels.add('A');\n        vowels.add('E');\n        vowels.add('I');\n        vowels.add('O');\n        vowels.add('U');\n        \n        // Iterate from the right side of the word\n        for (int i = word.length() - 2; i > 0; i--) {\n            char currentChar = word.charAt(i);\n            if (vowels.contains(currentChar)) {\n                // Check if the current vowel is between two consonants\n                if (!vowels.contains(word.charAt(i - 1)) && !vowels.contains(word.charAt(i + 1))) {\n                    return String.valueOf(currentChar);\n                }\n            }\n        }\n        \n        // Return empty string if no vowel meets the condition\n        return \"\";\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given a word. Your task is to find the closest vowel that stands between \n    // two consonants from the right side of the word (case sensitive).\n    // Vowels in the beginning and ending doesn't count. Return empty string if you didn't\n    // find any vowel met the above condition. \n    // You may assume that the given string contains English letter only.\n    // Example:\n    // >>> getClosestVowel((\"yogurt\"))\n    // (\"u\")\n    // >>> getClosestVowel((\"FULL\"))\n    // (\"U\")\n    // >>> getClosestVowel((\"quick\"))\n    // (\"\")\n    // >>> getClosestVowel((\"ab\"))\n    // (\"\")\n\n### Signature\n    public static String getClosestVowel(String word) {",
+    "timestamp": "2025-10-31T20:22:50.954145",
+    "response_time": "2.86",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 119,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static String matchParens(ArrayList<String> lst) {\n        if (lst == null || lst.size() != 2) {\n            return \"No\";\n        }\n\n        String str1 = lst.get(0);\n        String str2 = lst.get(1);\n\n        // Check both possible concatenation orders\n        if (isBalanced(str1 + str2) || isBalanced(str2 + str1)) {\n            return \"Yes\";\n        }\n\n        return \"No\";\n    }\n\n    private static boolean isBalanced(String s) {\n        int balance = 0;\n\n        for (char c : s.toCharArray()) {\n            if (c == '(') {\n                balance++;\n            } else if (c == ')') {\n                balance--;\n            }\n\n            // If balance goes negative, parentheses are not balanced\n            if (balance < 0) {\n                return false;\n            }\n        }\n\n        // String is balanced if balance is zero at the end\n        return balance == 0;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given an array array list of two strings, both strings consist of open\n    // parentheses '(' or close parentheses ')' only.\n    // Your job is to check if it is possible to concatenate the two strings in\n    // some order, that the resulting string will be good.\n    // A string S is considered to be good if and only if all parentheses in S\n    // are balanced. For example: the string '(())()' is good, while the string\n    // '())' is not.\n    // Return 'Yes' if there's a way to make a good string, and return 'No' otherwise.\n    // Examples:\n    // >>> matchParens((new ArrayList<String>(Arrays.asList((String)\"()(\", (String)\")\"))))\n    // (\"Yes\")\n    // >>> matchParens((new ArrayList<String>(Arrays.asList((String)\")\", (String)\")\"))))\n    // (\"No\")\n\n### Signature\n    public static String matchParens(ArrayList<String> lst) {",
+    "timestamp": "2025-10-31T20:22:53.220299",
+    "response_time": "2.26",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 120,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\n\npublic class Problem {\n    public static ArrayList<Long> maximum(ArrayList<Long> arr, long k) {\n        // Convert k to an integer for easier manipulation\n        int kInt = (int) k;\n\n        // Sort the array in descending order\n        Collections.sort(arr, Collections.reverseOrder());\n\n        // Create a new ArrayList to store the top k elements\n        ArrayList<Long> result = new ArrayList<>();\n\n        // Add the first k elements from the sorted array to the result\n        for (int i = 0; i < kInt; i++) {\n            result.add(arr.get(i));\n        }\n\n        // Sort the result in ascending order before returning\n        Collections.sort(result);\n\n        return result;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given an array array list arr of integers and a positive integer k, return a sorted array list \n    // of length k with the maximum k numbers in arr.\n    // Example 1:\n    // >>> maximum((new ArrayList<Long>(Arrays.asList((long)-3l, (long)-4l, (long)5l))), (3l))\n    // (new ArrayList<Long>(Arrays.asList((long)-4l, (long)-3l, (long)5l)))\n    // Example 2:\n    // >>> maximum((new ArrayList<Long>(Arrays.asList((long)4l, (long)-4l, (long)4l))), (2l))\n    // (new ArrayList<Long>(Arrays.asList((long)4l, (long)4l)))\n    // Example 3:\n    // >>> maximum((new ArrayList<Long>(Arrays.asList((long)-3l, (long)2l, (long)1l, (long)2l, (long)-1l, (long)-2l, (long)1l))), (1l))\n    // (new ArrayList<Long>(Arrays.asList((long)2l)))\n    // Note:\n    // 1. The length of the array array list will be in the range of [1, 1000].\n    // 2. The elements in the array array list will be in the range of [-1000, 1000].\n    // 3. 0 <= k <= len(arr)\n\n### Signature\n    public static ArrayList<Long> maximum(ArrayList<Long> arr, long k) {",
+    "timestamp": "2025-10-31T20:22:55.067203",
+    "response_time": "1.84",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 121,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long solution(ArrayList<Long> lst) {\n        long sum = 0;\n        for (int i = 0; i < lst.size(); i++) {\n            // Check if the position is even (0-based index) and the element is odd\n            if (i % 2 == 0 && lst.get(i) % 2 != 0) {\n                sum += lst.get(i);\n            }\n        }\n        return sum;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a non-empty array list of integers, return the sum of all of the odd elements that are in even positions.\n    // Examples\n    // >>> solution((new ArrayList<Long>(Arrays.asList((long)5l, (long)8l, (long)7l, (long)1l))))\n    // (12l)\n    // >>> solution((new ArrayList<Long>(Arrays.asList((long)3l, (long)3l, (long)3l, (long)3l, (long)3l))))\n    // (9l)\n    // >>> solution((new ArrayList<Long>(Arrays.asList((long)30l, (long)13l, (long)24l, (long)321l))))\n    // (0l)\n\n### Signature\n    public static long solution(ArrayList<Long> lst) {",
+    "timestamp": "2025-10-31T20:22:56.332007",
+    "response_time": "1.26",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 122,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long addElements(ArrayList<Long> arr, long k) {\n        long sum = 0;\n        for (int i = 0; i < k; i++) {\n            long element = arr.get(i);\n            if (element >= -99 && element <= 99) { // Check if the element has at most two digits\n                sum += element;\n            }\n        }\n        return sum;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a non-empty array array list of integers arr and an integer k, return\n    // the sum of the elements with at most two digits from the first k elements of arr.\n    // Example:\n    // >>> addElements((new ArrayList<Long>(Arrays.asList((long)111l, (long)21l, (long)3l, (long)4000l, (long)5l, (long)6l, (long)7l, (long)8l, (long)9l))), (4l))\n    // (24l)\n    // Constraints:\n    // 1. 1 <= len(arr) <= 100\n    // 2. 1 <= k <= len(arr)\n\n### Signature\n    public static long addElements(ArrayList<Long> arr, long k) {",
+    "timestamp": "2025-10-31T20:22:58.350150",
+    "response_time": "2.02",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 123,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\n\npublic class Problem {\n    public static ArrayList<Long> getOddCollatz(long n) {\n        ArrayList<Long> oddNumbers = new ArrayList<>();\n        \n        // Generate the Collatz sequence\n        while (n != 1) {\n            if (n % 2 != 0) { // Check if the number is odd\n                if (!oddNumbers.contains(n)) {\n                    oddNumbers.add(n);\n                }\n            }\n            if (n % 2 == 0) {\n                n /= 2; // If even, divide by 2\n            } else {\n                n = 3 * n + 1; // If odd, apply 3n + 1\n            }\n        }\n        \n        // Add 1 to the list as it is the end of the sequence\n        if (!oddNumbers.contains(1L)) {\n            oddNumbers.add(1L);\n        }\n        \n        // Sort the list in increasing order\n        Collections.sort(oddNumbers);\n        \n        return oddNumbers;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive integer n, return a sorted array list that has the odd numbers in collatz sequence.\n    // The Collatz conjecture is a conjecture in mathematics that concerns a sequence defined\n    // as follows: start with any positive integer n. Then each term is obtained from the \n    // previous term as follows: if the previous term is even, the next term is one half of \n    // the previous term. If the previous term is odd, the next term is 3 times the previous\n    // term plus 1. The conjecture is that no matter what value of n, the sequence will always reach 1.\n    // Note: \n    // 1. Collatz(1) is [1].\n    // 2. returned array list sorted in increasing order.\n    // For example:\n    // get_odd_collatz(5) returns [1, 5] # The collatz sequence for 5 is [5, 16, 8, 4, 2, 1], so the odd numbers are only 1, and 5.\n    // >>> getOddCollatz((5l))\n    // (new ArrayList<Long>(Arrays.asList((long)1l, (long)5l)))\n\n### Signature\n    public static ArrayList<Long> getOddCollatz(long n) {",
+    "timestamp": "2025-10-31T20:23:02.408593",
+    "response_time": "4.06",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 124,
+    "solution": "```java\n===START===\nimport java.util.regex.Pattern;\n\npublic class Problem {\n    public static boolean validDate(String date) {\n        // Check if the date string is empty\n        if (date == null || date.isEmpty()) {\n            return false;\n        }\n\n        // Define the regex pattern for the date format mm-dd-yyyy\n        String datePattern = \"^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])-(\\\\d{4})$\";\n        if (!Pattern.matches(datePattern, date)) {\n            return false;\n        }\n\n        // Split the date into components\n        String[] parts = date.split(\"-\");\n        int month = Integer.parseInt(parts[0]);\n        int day = Integer.parseInt(parts[1]);\n        int year = Integer.parseInt(parts[2]);\n\n        // Validate the number of days in each month\n        if (month == 2) {\n            // February: Check for leap year\n            if (isLeapYear(year)) {\n                return day >= 1 && day <= 29;\n            } else {\n                return day >= 1 && day <= 28;\n            }\n        } else if (month == 4 || month == 6 || month == 9 || month == 11) {\n            // Months with 30 days\n            return day >= 1 && day <= 30;\n        } else {\n            // Months with 31 days\n            return day >= 1 && day <= 31;\n        }\n    }\n\n    // Helper function to check if a year is a leap year\n    private static boolean isLeapYear(int year) {\n        if (year % 4 == 0) {\n            if (year % 100 == 0) {\n                return year % 400 == 0;\n            }\n            return true;\n        }\n        return false;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You have to write a function which validates a given date string and\n    // returns true if the date is valid otherwise false.\n    // The date is valid if all of the following rules are satisfied:\n    // 1. The date string is not empty.\n    // 2. The number of days is not less than 1 or higher than 31 days for months 1,3,5,7,8,10,12. And the number of days is not less than 1 or higher than 30 days for months 4,6,9,11. And, the number of days is not less than 1 or higher than 29 for the month 2.\n    // 3. The months should not be less than 1 or higher than 12.\n    // 4. The date should be in the format: mm-dd-yyyy\n    // >>> validDate((\"03-11-2000\"))\n    // (true)\n    // >>> validDate((\"15-01-2012\"))\n    // (false)\n    // >>> validDate((\"04-0-2040\"))\n    // (false)\n    // >>> validDate((\"06-04-2020\"))\n    // (true)\n    // >>> validDate((\"06/04/2020\"))\n    // (false)\n\n### Signature\n    public static boolean validDate(String date) {",
+    "timestamp": "2025-10-31T20:23:05.623489",
+    "response_time": "3.21",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 126,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static boolean isSorted(ArrayList<Long> lst) {\n        if (lst == null || lst.size() <= 1) {\n            return true; // A single element or empty list is always sorted\n        }\n\n        for (int i = 1; i < lst.size(); i++) {\n            if (lst.get(i) < lst.get(i - 1)) {\n                return false; // Not in ascending order\n            }\n            if (i > 1 && lst.get(i).equals(lst.get(i - 1)) && lst.get(i).equals(lst.get(i - 2))) {\n                return false; // More than one duplicate of the same number\n            }\n        }\n\n        return true; // List is sorted in ascending order with no more than one duplicate\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given an array array list of numbers, return whether or not they are sorted\n    // in ascending order. If array list has more than 1 duplicate of the same\n    // number, return false. Assume no negative numbers and only integers.\n    // Examples\n    // >>> isSorted((new ArrayList<Long>(Arrays.asList((long)5l))))\n    // (true)\n    // >>> isSorted((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l))))\n    // (true)\n    // >>> isSorted((new ArrayList<Long>(Arrays.asList((long)1l, (long)3l, (long)2l, (long)4l, (long)5l))))\n    // (false)\n    // >>> isSorted((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l, (long)6l))))\n    // (true)\n    // >>> isSorted((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l, (long)6l, (long)7l))))\n    // (true)\n    // >>> isSorted((new ArrayList<Long>(Arrays.asList((long)1l, (long)3l, (long)2l, (long)4l, (long)5l, (long)6l, (long)7l))))\n    // (false)\n    // >>> isSorted((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)2l, (long)3l, (long)3l, (long)4l))))\n    // (true)\n    // >>> isSorted((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)2l, (long)2l, (long)3l, (long)4l))))\n    // (false)\n\n### Signature\n    public static boolean isSorted(ArrayList<Long> lst) {",
+    "timestamp": "2025-10-31T20:23:07.620836",
+    "response_time": "1.99",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 127,
+    "solution": "```java\n===START===\nimport java.util.*;\n\nclass Pair<T, U> {\n    private final T first;\n    private final U second;\n\n    private Pair(T first, U second) {\n        this.first = first;\n        this.second = second;\n    }\n\n    public static <T, U> Pair<T, U> with(T first, U second) {\n        return new Pair<>(first, second);\n    }\n\n    public T getFirst() {\n        return first;\n    }\n\n    public U getSecond() {\n        return second;\n    }\n}\n\npublic class Problem {\n    public static String intersection(Pair<Long, Long> interval1, Pair<Long, Long> interval2) {\n        long start1 = interval1.getFirst();\n        long end1 = interval1.getSecond();\n        long start2 = interval2.getFirst();\n        long end2 = interval2.getSecond();\n\n        // Find the intersection range\n        long intersectionStart = Math.max(start1, start2);\n        long intersectionEnd = Math.min(end1, end2);\n\n        // If there is no intersection\n        if (intersectionStart > intersectionEnd) {\n            return \"NO\";\n        }\n\n        // Calculate the length of the intersection\n        long intersectionLength = intersectionEnd - intersectionStart + 1;\n\n        // Check if the length is a prime number\n        if (isPrime(intersectionLength)) {\n            return \"YES\";\n        } else {\n            return \"NO\";\n        }\n    }\n\n    private static boolean isPrime(long num) {\n        if (num <= 1) {\n            return false;\n        }\n        if (num <= 3) {\n            return true;\n        }\n        if (num % 2 == 0 || num % 3 == 0) {\n            return false;\n        }\n        for (long i = 5; i * i <= num; i += 6) {\n            if (num % i == 0 || num % (i + 2) == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given two intervals,\n    // where each interval is a pair of integers. For example, interval = (start, end) = (1, 2).\n    // The given intervals are closed which means that the interval (start, end)\n    // includes both start and end.\n    // For each given interval, it is assumed that its start is less or equal its end.\n    // Your task is to determine whether the length of intersection of these two \n    // intervals is a prime number.\n    // Example, the intersection of the intervals (1, 3), (2, 4) is (2, 3)\n    // which its length is 1, which not a prime number.\n    // If the length of the intersection is a prime number, return \"YES\",\n    // otherwise, return \"NO\".\n    // If the two intervals don't intersect, return \"NO\".\n    // [input/output] samples:\n    // >>> intersection((Pair.with(1l, 2l)), (Pair.with(2l, 3l)))\n    // (\"NO\")\n    // >>> intersection((Pair.with(-1l, 1l)), (Pair.with(0l, 4l)))\n    // (\"NO\")\n    // >>> intersection((Pair.with(-3l, -1l)), (Pair.with(-5l, 5l)))\n    // (\"YES\")\n\n### Signature\n    public static String intersection(Pair<Long, Long> interval1, Pair<Long, Long> interval2) {",
+    "timestamp": "2025-10-31T20:23:11.207184",
+    "response_time": "3.58",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 128,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Optional;\n\npublic class Problem {\n    public static Optional<Long> prodSigns(ArrayList<Long> arr) {\n        if (arr.isEmpty()) {\n            return Optional.empty();\n        }\n\n        long sumOfMagnitudes = 0;\n        long productOfSigns = 1;\n\n        for (Long num : arr) {\n            if (num == 0) {\n                productOfSigns = 0;\n            } else {\n                productOfSigns *= (num > 0) ? 1 : -1;\n            }\n            sumOfMagnitudes += Math.abs(num);\n        }\n\n        return Optional.of(sumOfMagnitudes * productOfSigns);\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given an array array list arr of integers and you need to return\n    // sum of magnitudes of integers multiplied by product of all signs\n    // of each number in the array array list, represented by 1, -1 or 0.\n    // Note: return null for empty arr.\n    // Example:\n    // >>> prodSigns((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)2l, (long)-4l))))\n    // Optional.of(9l)\n    // >>> prodSigns((new ArrayList<Long>(Arrays.asList((long)0l, (long)1l))))\n    // Optional.of(0l)\n    // >>> prodSigns((new ArrayList<Long>(Arrays.asList())))\n    // Optional.empty()\n\n### Signature\n    public static Optional<Long> prodSigns(ArrayList<Long> arr) {",
+    "timestamp": "2025-10-31T20:23:13.346372",
+    "response_time": "2.14",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 129,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.PriorityQueue;\n\npublic class Problem {\n    public static ArrayList<Long> minPath(ArrayList<ArrayList<Long>> grid, long k) {\n        int n = grid.size();\n        int pathLength = (int) k;\n\n        // Priority queue to store paths, sorted lexicographically\n        PriorityQueue<Path> pq = new PriorityQueue<>();\n\n        // Initialize the priority queue with all starting points\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++) {\n                ArrayList<Long> initialPath = new ArrayList<>();\n                initialPath.add(grid.get(i).get(j));\n                pq.add(new Path(i, j, initialPath));\n            }\n        }\n\n        // Directions for moving in the grid (up, down, left, right)\n        int[] dx = {-1, 1, 0, 0};\n        int[] dy = {0, 0, -1, 1};\n\n        // Process paths in the priority queue\n        while (!pq.isEmpty()) {\n            Path current = pq.poll();\n\n            // If the path length is k, return it\n            if (current.path.size() == pathLength) {\n                return current.path;\n            }\n\n            // Expand the current path to its neighbors\n            for (int d = 0; d < 4; d++) {\n                int newX = current.x + dx[d];\n                int newY = current.y + dy[d];\n\n                // Check if the new position is within bounds\n                if (newX >= 0 && newX < n && newY >= 0 && newY < n) {\n                    ArrayList<Long> newPath = new ArrayList<>(current.path);\n                    newPath.add(grid.get(newX).get(newY));\n                    pq.add(new Path(newX, newY, newPath));\n                }\n            }\n        }\n\n        // This point should never be reached due to the problem guarantees\n        return new ArrayList<>();\n    }\n\n    // Helper class to represent a path\n    private static class Path implements Comparable<Path> {\n        int x, y; // Current position in the grid\n        ArrayList<Long> path; // Path taken so far\n\n        Path(int x, int y, ArrayList<Long> path) {\n            this.x = x;\n            this.y = y;\n            this.path = path;\n        }\n\n        // Compare paths lexicographically\n        @Override\n        public int compareTo(Path other) {\n            int size = Math.min(this.path.size(), other.path.size());\n            for (int i = 0; i < size; i++) {\n                int cmp = this.path.get(i).compareTo(other.path.get(i));\n                if (cmp != 0) {\n                    return cmp;\n                }\n            }\n            return Integer.compare(this.path.size(), other.path.size());\n        }\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a grid with N rows and N columns (N >= 2) and a positive integer k, \n    // each cell of the grid contains a value. Every integer in the range [1, N * N]\n    // inclusive appears exactly once on the cells of the grid.\n    // You have to find the minimum path of length k in the grid. You can start\n    // from any cell, and in each step you can move to any of the neighbor cells,\n    // in other words, you can go to cells which share an edge with you current\n    // cell.\n    // Please note that a path of length k means visiting exactly k cells (not\n    // necessarily distinct).\n    // You CANNOT go off the grid.\n    // A path A (of length k) is considered less than a path B (of length k) if\n    // after making the ordered array lists of the values on the cells that A and B go\n    // through (let's call them lst_A and lst_B), lst_A is lexicographically less\n    // than lst_B, in other words, there exist an integer index i (1 <= i <= k)\n    // such that lst_A[i] < lst_B[i] and for any j (1 <= j < i) we have\n    // lst_A[j] = lst_B[j].\n    // It is guaranteed that the answer is unique.\n    // Return an ordered array list of the values on the cells that the minimum path go through.\n    // Examples:    \n    // >>> minPath((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)4l, (long)5l, (long)6l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)7l, (long)8l, (long)9l))))), (3l))\n    // (new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)1l)))\n    // >>> minPath((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)5l, (long)9l, (long)3l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)4l, (long)1l, (long)6l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)7l, (long)8l, (long)2l))))), (1l))\n    // (new ArrayList<Long>(Arrays.asList((long)1l)))\n\n### Signature\n    public static ArrayList<Long> minPath(ArrayList<ArrayList<Long>> grid, long k) {",
+    "timestamp": "2025-10-31T20:23:17.698865",
+    "response_time": "4.35",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 130,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<Long> tri(long n) {\n        ArrayList<Long> tribonacciSequence = new ArrayList<>();\n        \n        // Base case for tri(1)\n        tribonacciSequence.add(3L);\n        \n        for (long i = 1; i <= n; i++) {\n            if (i % 2 == 0) {\n                // If n is even: tri(n) = 1 + n / 2\n                tribonacciSequence.add(1 + i / 2);\n            } else {\n                // If n is odd: tri(n) = tri(n - 1) + tri(n - 2) + tri(n + 1)\n                // We need to calculate tri(n + 1) on the fly\n                long triNPlus1 = 1 + (i + 1) / 2; // tri(n + 1) since n + 1 is even\n                long triN = tribonacciSequence.get((int) (i - 1)) + \n                            tribonacciSequence.get((int) (i - 2)) + \n                            triNPlus1;\n                tribonacciSequence.add(triN);\n            }\n        }\n        \n        return tribonacciSequence;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Everyone knows Fibonacci sequence, it was studied deeply by mathematicians in \n    // the last couple centuries. However, what people don't know is Tribonacci sequence.\n    // Tribonacci sequence is defined by the recurrence:\n    // tri(1) = 3\n    // tri(n) = 1 + n / 2, if n is even.\n    // tri(n) =  tri(n - 1) + tri(n - 2) + tri(n + 1), if n is odd.\n    // For example:\n    // tri(2) = 1 + (2 / 2) = 2\n    // tri(4) = 3\n    // tri(3) = tri(2) + tri(1) + tri(4)\n    // = 2 + 3 + 3 = 8 \n    // You are given a non-negative integer number n, you have to a return an array array list of the \n    // first n + 1 numbers of the Tribonacci sequence.\n    // Examples:\n    // >>> tri((3l))\n    // (new ArrayList<Long>(Arrays.asList((long)1l, (long)3l, (long)2l, (long)8l)))\n\n### Signature\n    public static ArrayList<Long> tri(long n) {",
+    "timestamp": "2025-10-31T20:23:21.089614",
+    "response_time": "3.39",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 131,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static long digits(long n) {\n        long product = 1;\n        boolean hasOdd = false;\n\n        while (n > 0) {\n            long digit = n % 10;\n            if (digit % 2 != 0) { // Check if the digit is odd\n                product *= digit;\n                hasOdd = true;\n            }\n            n /= 10; // Remove the last digit\n        }\n\n        return hasOdd ? product : 0;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive integer n, return the product of the odd digits.\n    // Return 0 if all digits are even.\n    // For example:\n    // >>> digits((1l))\n    // (1l)\n    // >>> digits((4l))\n    // (0l)\n    // >>> digits((235l))\n    // (15l)\n\n### Signature\n    public static long digits(long n) {",
+    "timestamp": "2025-10-31T20:23:22.416770",
+    "response_time": "1.32",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 132,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static boolean isNested(String string) {\n        int openCount = 0; // To track the number of open brackets\n        boolean hasNested = false; // To track if we find a nested bracket\n\n        for (char c : string.toCharArray()) {\n            if (c == '[') {\n                openCount++; // Increment open bracket count\n            } else if (c == ']') {\n                if (openCount > 1) {\n                    hasNested = true; // If there are more than one open brackets, we have a nested bracket\n                }\n                if (openCount > 0) {\n                    openCount--; // Decrement open bracket count\n                }\n            }\n        }\n\n        return hasNested;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Create a function that takes a string as input which contains only square brackets.\n    // The function should return true if and only if there is a valid subsequence of brackets \n    // where at least one bracket in the subsequence is nested.\n    // >>> isNested((\"[[]]\"))\n    // (true)\n    // >>> isNested((\"[]]]]]]][[[[[]\"))\n    // (false)\n    // >>> isNested((\"[][]\"))\n    // (false)\n    // >>> isNested((\"[]\"))\n    // (false)\n    // >>> isNested((\"[[][]]\"))\n    // (true)\n    // >>> isNested((\"[[]][[\"))\n    // (true)\n\n### Signature\n    public static boolean isNested(String string) {",
+    "timestamp": "2025-10-31T20:23:24.768699",
+    "response_time": "2.35",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 133,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.lang.Math;\n\npublic class Problem {\n    public static long sumSquares(ArrayList<Float> lst) {\n        long sum = 0;\n        for (Float num : lst) {\n            int roundedUp = (int) Math.ceil(num);\n            sum += (long) roundedUp * roundedUp;\n        }\n        return sum;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given an array array list of numbers.\n    // You need to return the sum of squared numbers in the given array list,\n    // round each element in the array list to the upper int(Ceiling) first.\n    // Examples:\n    // >>> lst((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.0f))))\n    // (14l)\n    // >>> lst((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)4.0f, (float)9.0f))))\n    // (98l)\n    // >>> lst((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)3.0f, (float)5.0f, (float)7.0f))))\n    // (84l)\n    // >>> lst((new ArrayList<Float>(Arrays.asList((float)1.4f, (float)4.2f, (float)0.0f))))\n    // (29l)\n    // >>> lst((new ArrayList<Float>(Arrays.asList((float)-2.4f, (float)1.0f, (float)1.0f))))\n    // (6l)\n\n### Signature\n    public static long sumSquares(ArrayList<Float> lst) {",
+    "timestamp": "2025-10-31T20:23:26.243250",
+    "response_time": "1.47",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 134,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static boolean checkIfLastCharIsALetter(String txt) {\n        // Check if the string is empty or null\n        if (txt == null || txt.isEmpty()) {\n            return false;\n        }\n\n        // Trim the string to remove trailing spaces\n        txt = txt.trim();\n\n        // Check if the trimmed string is empty after removing spaces\n        if (txt.isEmpty()) {\n            return false;\n        }\n\n        // Get the last character of the trimmed string\n        char lastChar = txt.charAt(txt.length() - 1);\n\n        // Check if the last character is an alphabetical letter\n        if (Character.isLetter(lastChar)) {\n            // Split the string into words\n            String[] words = txt.split(\" \");\n            // Get the last word\n            String lastWord = words[words.length - 1];\n            // Check if the last character is the only character in the last word\n            return lastWord.length() == 1;\n        }\n\n        return false;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Create a function that returns true if the last character\n    // of a given string is an alphabetical character and is not\n    // a part of a word, and false otherwise.\n    // Note: \"word\" is a group of characters separated by space.\n    // Examples:\n    // >>> checkIfLastCharIsALetter((\"apple pie\"))\n    // (false)\n    // >>> checkIfLastCharIsALetter((\"apple pi e\"))\n    // (true)\n    // >>> checkIfLastCharIsALetter((\"apple pi e \"))\n    // (false)\n    // >>> checkIfLastCharIsALetter((\"\"))\n    // (false)\n\n### Signature\n    public static boolean checkIfLastCharIsALetter(String txt) {",
+    "timestamp": "2025-10-31T20:23:28.648481",
+    "response_time": "2.40",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 135,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long canArrange(ArrayList<Long> arr) {\n        // Iterate through the array from the second element to the end\n        for (int i = arr.size() - 1; i > 0; i--) {\n            // Check if the current element is not greater than or equal to the previous element\n            if (arr.get(i) < arr.get(i - 1)) {\n                // Return the index of the current element\n                return i;\n            }\n        }\n        // If no such element is found, return -1\n        return -1;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Create a function which returns the largest index of an element which\n    // is not greater than or equal to the element immediately preceding it. If\n    // no such element exists then return -1. The given array array list will not contain\n    // duplicate values.\n    // Examples:\n    // >>> canArrange((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)4l, (long)3l, (long)5l))))\n    // (3l)\n    // >>> canArrange((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l))))\n    // (-1l)\n\n### Signature\n    public static long canArrange(ArrayList<Long> arr) {",
+    "timestamp": "2025-10-31T20:23:30.339422",
+    "response_time": "1.69",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 136,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Optional;\n\nclass Problem {\n    public static Pair<Optional<Long>, Optional<Long>> largestSmallestIntegers(ArrayList<Long> lst) {\n        Long largestNegative = null;\n        Long smallestPositive = null;\n\n        for (Long num : lst) {\n            if (num < 0) {\n                if (largestNegative == null || num > largestNegative) {\n                    largestNegative = num;\n                }\n            } else if (num > 0) {\n                if (smallestPositive == null || num < smallestPositive) {\n                    smallestPositive = num;\n                }\n            }\n        }\n\n        return Pair.with(Optional.ofNullable(largestNegative), Optional.ofNullable(smallestPositive));\n    }\n}\n\nclass Pair<A, B> {\n    private final A first;\n    private final B second;\n\n    private Pair(A first, B second) {\n        this.first = first;\n        this.second = second;\n    }\n\n    public static <A, B> Pair<A, B> with(A first, B second) {\n        return new Pair<>(first, second);\n    }\n\n    public A getFirst() {\n        return first;\n    }\n\n    public B getSecond() {\n        return second;\n    }\n\n    @Override\n    public String toString() {\n        return \"Pair{\" +\n                \"first=\" + first +\n                \", second=\" + second +\n                '}';\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Create a function that returns a pair (a, b), where 'a' is\n    // the largest of negative integers, and 'b' is the smallest\n    // of positive integers in an array array list.\n    // If there is no negative or positive integers, return them as null.\n    // Examples:\n    // >>> largestSmallestIntegers((new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)1l, (long)3l, (long)5l, (long)7l))))\n    // Pair.with(Optional.of(Optional.empty()), Optional.of(1l))\n    // >>> largestSmallestIntegers((new ArrayList<Long>(Arrays.asList())))\n    // Pair.with(Optional.of(Optional.empty()), Optional.of(Optional.empty()))\n    // >>> largestSmallestIntegers((new ArrayList<Long>(Arrays.asList((long)0l))))\n    // Pair.with(Optional.of(Optional.empty()), Optional.of(Optional.empty()))\n\n### Signature\n    public static Pair<Optional<Long>, Optional<Long>> largestSmallestIntegers(ArrayList<Long> lst) {",
+    "timestamp": "2025-10-31T20:23:32.439787",
+    "response_time": "2.10",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 138,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static boolean isEqualToSumEven(long n) {\n        // A number can be expressed as the sum of 4 positive even numbers if:\n        // 1. It is greater than or equal to 8 (since the smallest sum of 4 positive even numbers is 2+2+2+2 = 8).\n        // 2. It is even (since the sum of even numbers is always even).\n        return n >= 8 && n % 2 == 0;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Evaluate whether the given number n can be written as the sum of exactly 4 positive even numbers\n    // Example\n    // >>> isEqualToSumEven((4l))\n    // (false)\n    // >>> isEqualToSumEven((6l))\n    // (false)\n    // >>> isEqualToSumEven((8l))\n    // (true)\n\n### Signature\n    public static boolean isEqualToSumEven(long n) {",
+    "timestamp": "2025-10-31T20:23:34.966073",
+    "response_time": "2.52",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 139,
+    "solution": "```java\n===START===\nimport java.math.BigInteger;\n\npublic class Problem {\n    public static long specialFactorial(long n) {\n        if (n <= 0) {\n            throw new IllegalArgumentException(\"Input must be greater than 0\");\n        }\n\n        BigInteger result = BigInteger.ONE;\n\n        for (long i = n; i > 0; i--) {\n            result = result.multiply(factorial(i));\n        }\n\n        return result.longValue();\n    }\n\n    private static BigInteger factorial(long num) {\n        BigInteger fact = BigInteger.ONE;\n        for (long i = 1; i <= num; i++) {\n            fact = fact.multiply(BigInteger.valueOf(i));\n        }\n        return fact;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // The Brazilian factorial is defined as:\n    // brazilian_factorial(n) = n! * (n-1)! * (n-2)! * ... * 1!\n    // where n > 0\n    // For example:\n    // >>> specialFactorial((4l))\n    // (288l)\n    // The function will receive an integer as input and should return the special\n    // factorial of this integer.\n\n### Signature\n    public static long specialFactorial(long n) {",
+    "timestamp": "2025-10-31T20:23:36.655547",
+    "response_time": "1.69",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 140,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static String fixSpaces(String text) {\n        if (text == null || text.isEmpty()) {\n            return text;\n        }\n        \n        // Replace all occurrences of 3 or more consecutive spaces with a single '-'\n        text = text.replaceAll(\" {3,}\", \"-\");\n        \n        // Replace all remaining single or double spaces with underscores\n        text = text.replaceAll(\" +\", \"_\");\n        \n        // Trim leading and trailing underscores if they exist\n        if (text.startsWith(\"_\")) {\n            text = text.substring(1);\n        }\n        if (text.endsWith(\"_\")) {\n            text = text.substring(0, text.length() - 1);\n        }\n        \n        return text;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a string text, replace all spaces in it with underscores, \n    // and if a string has more than 2 consecutive spaces, \n    // then replace all consecutive spaces with - \n    // >>> fixSpaces((\" Example\"))\n    // (\"Example\")\n    // >>> fixSpaces((\" Example 1\"))\n    // (\"Example_1\")\n    // >>> fixSpaces((\" Example 2\"))\n    // (\"_Example_2\")\n    // >>> fixSpaces((\" Example 3\"))\n    // (\"_Example-3\")\n\n### Signature\n    public static String fixSpaces(String text) {",
+    "timestamp": "2025-10-31T20:23:38.808166",
+    "response_time": "2.15",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 141,
+    "solution": "```java\n===START===\nimport java.util.regex.*;\n\npublic class Problem {\n    public static String fileNameCheck(String file_name) {\n        // Regular expression to validate the file name\n        String regex = \"^[a-zA-Z][^\\\\.\\\\d]*\\\\d{0,3}\\\\.((txt)|(exe)|(dll))$\";\n        \n        // Compile the regex\n        Pattern pattern = Pattern.compile(regex);\n        \n        // Match the file name against the regex\n        Matcher matcher = pattern.matcher(file_name);\n        \n        // Return \"Yes\" if it matches, otherwise \"No\"\n        return matcher.matches() ? \"Yes\" : \"No\";\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Create a function which takes a string representing a file's name, and returns\n    // 'Yes' if the the file's name is valid, and returns 'No' otherwise.\n    // A file's name is considered to be valid if and only if all the following conditions \n    // are met:\n    // - There should not be more than three digits ('0'-'9') in the file's name.\n    // - The file's name contains exactly one dot '.'\n    // - The substring before the dot should not be empty, and it starts with a letter from \n    // the latin alphapet ('a'-'z' and 'A'-'Z').\n    // - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n    // Examples:\n    // >>> fileNameCheck((\"example.txt\"))\n    // (\"Yes\")\n    // >>> fileNameCheck((\"1example.dll\"))\n    // (\"No\")\n\n### Signature\n    public static String fileNameCheck(String file_name) {",
+    "timestamp": "2025-10-31T20:23:42.518446",
+    "response_time": "3.71",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 142,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long sumSquares(ArrayList<Long> lst) {\n        long sum = 0;\n\n        for (int i = 0; i < lst.size(); i++) {\n            long value = lst.get(i);\n\n            if (i % 3 == 0) {\n                value = value * value; // Square the value if index is a multiple of 3\n            } else if (i % 4 == 0) {\n                value = value * value * value; // Cube the value if index is a multiple of 4 and not a multiple of 3\n            }\n\n            sum += value; // Add the value to the sum\n        }\n\n        return sum;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // \"\n    // This function will take an array array list of integers. For all entries in the array list, the function shall square the integer entry if its index is a \n    // multiple of 3 and will cube the integer entry if its index is a multiple of 4 and not a multiple of 3. The function will not \n    // change the entries in the array list whose indexes are not a multiple of 3 or 4. The function shall then return the sum of all entries. \n    // Examples:\n    // >>> lst\n    // (long)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l))\n    // >>> lst\n    // (long)new ArrayList<Long>(Arrays.asList())\n    // >>> lst\n    // (long)new ArrayList<Long>(Arrays.asList((long)-1l, (long)-5l, (long)2l, (long)-1l, (long)-5l))\n\n### Signature\n    public static long sumSquares(ArrayList<Long> lst) {",
+    "timestamp": "2025-10-31T20:23:43.894731",
+    "response_time": "1.37",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 143,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class Problem {\n    public static String wordsInSentence(String sentence) {\n        // Helper function to check if a number is prime\n        boolean isPrime(int num) {\n            if (num <= 1) return false;\n            for (int i = 2; i * i <= num; i++) {\n                if (num % i == 0) return false;\n            }\n            return true;\n        }\n\n        // Split the sentence into words\n        String[] words = sentence.split(\" \");\n        List<String> result = new ArrayList<>();\n\n        // Iterate through each word and check its length\n        for (String word : words) {\n            if (isPrime(word.length())) {\n                result.add(word);\n            }\n        }\n\n        // Join the words with a space and return the result\n        return String.join(\" \", result);\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given a string representing a sentence,\n    // the sentence contains some words separated by a space,\n    // and you have to return a string that contains the words from the original sentence,\n    // whose lengths are prime numbers,\n    // the order of the words in the new string should be the same as the original one.\n    // Example 1:\n    // >>> wordsInSentence((\"This is a test\"))\n    // (\"is\")\n    // Example 2:\n    // >>> wordsInSentence((\"lets go for swimming\"))\n    // (\"go for\")\n    // Constraints:\n    // * 1 <= len(sentence) <= 100\n    // * sentence contains only letters\n\n### Signature\n    public static String wordsInSentence(String sentence) {",
+    "timestamp": "2025-10-31T20:23:45.638247",
+    "response_time": "1.74",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 144,
+    "solution": "```java\n===START===\nimport java.util.*;\n\npublic class Problem {\n    public static boolean simplify(String x, String n) {\n        // Parse the fractions x and n\n        String[] xParts = x.split(\"/\");\n        String[] nParts = n.split(\"/\");\n\n        // Extract numerators and denominators\n        int xNumerator = Integer.parseInt(xParts[0]);\n        int xDenominator = Integer.parseInt(xParts[1]);\n        int nNumerator = Integer.parseInt(nParts[0]);\n        int nDenominator = Integer.parseInt(nParts[1]);\n\n        // Multiply the fractions: (xNumerator / xDenominator) * (nNumerator / nDenominator)\n        // Resulting numerator and denominator\n        int resultNumerator = xNumerator * nNumerator;\n        int resultDenominator = xDenominator * nDenominator;\n\n        // Check if the result is a whole number\n        return resultNumerator % resultDenominator == 0;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Your task is to implement a function that will simplify the expression\n    // x * n. The function returns true if x * n evaluates to a whole number and false\n    // otherwise. Both x and n, are string representation of a fraction, and have the following format,\n    // <numerator>/<denominator> where both numerator and denominator are positive whole numbers.\n    // You can assume that x, and n are valid fractions, and do not have zero as denominator.\n    // >>> simplify((\"1/5\"), (\"5/1\"))\n    // (true)\n    // >>> simplify((\"1/6\"), (\"2/1\"))\n    // (false)\n    // >>> simplify((\"7/10\"), (\"10/2\"))\n    // (false)\n\n### Signature\n    public static boolean simplify(String x, String n) {",
+    "timestamp": "2025-10-31T20:23:48.315505",
+    "response_time": "2.67",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 145,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.Comparator;\n\npublic class Problem {\n    public static ArrayList<Long> orderByPoints(ArrayList<Long> nums) {\n        // Custom comparator to sort based on the sum of digits\n        Comparator<Long> comparator = new Comparator<Long>() {\n            @Override\n            public int compare(Long a, Long b) {\n                int sumA = digitSum(a);\n                int sumB = digitSum(b);\n                if (sumA != sumB) {\n                    return Integer.compare(sumA, sumB);\n                }\n                // If sums are equal, maintain original order\n                return 0;\n            }\n        };\n\n        // Create a copy of the original list to maintain stability\n        ArrayList<Long> sortedList = new ArrayList<>(nums);\n        Collections.sort(sortedList, comparator);\n        return sortedList;\n    }\n\n    // Helper function to calculate the sum of digits of a number\n    private static int digitSum(Long num) {\n        int sum = 0;\n        long absNum = Math.abs(num); // Work with absolute value for digit sum\n        while (absNum > 0) {\n            sum += absNum % 10;\n            absNum /= 10;\n        }\n        return sum;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function which sorts the given array list of integers\n    // in ascending order according to the sum of their digits.\n    // Note: if there are several items with similar sum of their digits,\n    // order them based on their index in original array list.\n    // For example:\n    // >>> orderByPoints((new ArrayList<Long>(Arrays.asList((long)1l, (long)11l, (long)-1l, (long)-11l, (long)-12l))))\n    // (new ArrayList<Long>(Arrays.asList((long)-1l, (long)-11l, (long)1l, (long)-12l, (long)11l)))\n    // >>> orderByPoints((new ArrayList<Long>(Arrays.asList())))\n    // (new ArrayList<Long>(Arrays.asList()))\n\n### Signature\n    public static ArrayList<Long> orderByPoints(ArrayList<Long> nums) {",
+    "timestamp": "2025-10-31T20:23:51.633347",
+    "response_time": "3.31",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 146,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long specialFilter(ArrayList<Long> nums) {\n        long count = 0;\n        for (Long num : nums) {\n            if (num > 10) {\n                String numStr = Long.toString(num);\n                char firstDigit = numStr.charAt(0);\n                char lastDigit = numStr.charAt(numStr.length() - 1);\n                \n                // Check if both first and last digits are odd\n                if (isOdd(firstDigit) && isOdd(lastDigit)) {\n                    count++;\n                }\n            }\n        }\n        return count;\n    }\n\n    private static boolean isOdd(char digit) {\n        int digitValue = Character.getNumericValue(digit);\n        return digitValue % 2 != 0;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function that takes an array array list of numbers as input and returns \n    // the number of elements in the array array list that are greater than 10 and both \n    // first and last digits of a number are odd (1, 3, 5, 7, 9).\n    // For example:\n    // >>> specialFilter((new ArrayList<Long>(Arrays.asList((long)15l, (long)-73l, (long)14l, (long)-15l))))\n    // (1l)\n    // >>> specialFilter((new ArrayList<Long>(Arrays.asList((long)33l, (long)-2l, (long)-3l, (long)45l, (long)21l, (long)109l))))\n    // (2l)\n\n### Signature\n    public static long specialFilter(ArrayList<Long> nums) {",
+    "timestamp": "2025-10-31T20:23:53.412427",
+    "response_time": "1.78",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 147,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class Problem {\n    public static long getMaxTriples(long n) {\n        // Create the array list `a` based on the formula\n        List<Long> a = new ArrayList<>();\n        for (long i = 1; i <= n; i++) {\n            a.add(i * i - i + 1);\n        }\n\n        // Count the number of triples (a[i], a[j], a[k]) where i < j < k\n        // and a[i] + a[j] + a[k] is a multiple of 3\n        long count = 0;\n\n        for (int i = 0; i < a.size(); i++) {\n            for (int j = i + 1; j < a.size(); j++) {\n                for (int k = j + 1; k < a.size(); k++) {\n                    if ((a.get(i) + a.get(j) + a.get(k)) % 3 == 0) {\n                        count++;\n                    }\n                }\n            }\n        }\n\n        return count;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given a positive integer n. You have to create an integer array array list a of length n.\n    // For each i (1 \u2264 i \u2264 n), the value of a[i] = i * i - i + 1.\n    // Return the number of triples (a[i], a[j], a[k]) of a where i < j < k, \n    // and a[i] + a[j] + a[k] is a multiple of 3.\n    // Example :\n    // >>> getMaxTriples((5l))\n    // (1l)\n    // Explanation: \n    // a = [1, 3, 7, 13, 21]\n    // The only valid triple is (1, 7, 13).\n\n### Signature\n    public static long getMaxTriples(long n) {",
+    "timestamp": "2025-10-31T20:23:56.420372",
+    "response_time": "3.00",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 148,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\npublic class Problem {\n    public static ArrayList<String> bf(String planet1, String planet2) {\n        // List of planets in order of proximity to the Sun\n        ArrayList<String> planets = new ArrayList<>(Arrays.asList(\n            \"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\"\n        ));\n        \n        // Check if both planet1 and planet2 are valid planet names\n        if (!planets.contains(planet1) || !planets.contains(planet2)) {\n            return new ArrayList<>(); // Return empty list if either planet name is invalid\n        }\n        \n        // Get the indices of the two planets\n        int index1 = planets.indexOf(planet1);\n        int index2 = planets.indexOf(planet2);\n        \n        // Ensure index1 is less than index2 for proper range calculation\n        if (index1 > index2) {\n            int temp = index1;\n            index1 = index2;\n            index2 = temp;\n        }\n        \n        // Get the planets between the two indices\n        ArrayList<String> result = new ArrayList<>(planets.subList(index1 + 1, index2));\n        \n        return result;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // There are eight planets in our solar system: the closerst to the Sun \n    // is Mercury, the next one is Venus, then Earth, Mars, Jupiter, Saturn, \n    // Uranus, Neptune.\n    // Write a function that takes two planet names as strings planet1 and planet2. \n    // The function should return a pair containing all planets whose orbits are \n    // located between the orbit of planet1 and the orbit of planet2, sorted by \n    // the proximity to the sun. \n    // The function should return an empty pair if planet1 or planet2\n    // are not correct planet names. \n    // Examples\n    // >>> bf((\"Jupiter\"), (\"Neptune\"))\n    // (new ArrayList<String>(Arrays.asList((String)\"Saturn\", (String)\"Uranus\")))\n    // >>> bf((\"Earth\"), (\"Mercury\"))\n    // (ArrayList<String>(\"Venus\"))\n    // >>> bf((\"Mercury\"), (\"Uranus\"))\n    // (new ArrayList<String>(Arrays.asList((String)\"Venus\", (String)\"Earth\", (String)\"Mars\", (String)\"Jupiter\", (String)\"Saturn\")))\n\n### Signature\n    public static ArrayList<String> bf(String planet1, String planet2) {",
+    "timestamp": "2025-10-31T20:23:59.127467",
+    "response_time": "2.70",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 149,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.Comparator;\n\npublic class Problem {\n    public static ArrayList<String> sortedListSum(ArrayList<String> lst) {\n        // Remove strings with odd lengths\n        lst.removeIf(s -> s.length() % 2 != 0);\n\n        // Sort the list by length, and alphabetically for strings of the same length\n        Collections.sort(lst, new Comparator<String>() {\n            @Override\n            public int compare(String s1, String s2) {\n                if (s1.length() != s2.length()) {\n                    return Integer.compare(s1.length(), s2.length());\n                }\n                return s1.compareTo(s2);\n            }\n        });\n\n        return lst;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function that accepts an array array list of strings as a parameter,\n    // deletes the strings that have odd lengths from it,\n    // and returns the resulted array list with a sorted order,\n    // The array list is always an array array list of strings and never an array array list of numbers,\n    // and it may contain duplicates.\n    // The order of the array list should be ascending by length of each word, and you\n    // should return the array list sorted by that rule.\n    // If two words have the same length, sort the array list alphabetically.\n    // The function should return an array array list of strings in sorted order.\n    // You may assume that all words will have the same length.\n    // For example:\n    // >>> listSort((new ArrayList<String>(Arrays.asList((String)\"aa\", (String)\"a\", (String)\"aaa\"))))\n    // (new ArrayList<String>(Arrays.asList((String)\"aa\")))\n    // >>> listSort((new ArrayList<String>(Arrays.asList((String)\"ab\", (String)\"a\", (String)\"aaa\", (String)\"cd\"))))\n    // (new ArrayList<String>(Arrays.asList((String)\"ab\", (String)\"cd\")))\n\n### Signature\n    public static ArrayList<String> sortedListSum(ArrayList<String> lst) {",
+    "timestamp": "2025-10-31T20:24:01.299106",
+    "response_time": "2.17",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 150,
+    "solution": "```java\n===START===\nimport java.math.BigInteger;\n\npublic class Problem {\n    public static long xOrY(long n, long x, long y) {\n        if (isPrime(n)) {\n            return x;\n        } else {\n            return y;\n        }\n    }\n\n    private static boolean isPrime(long n) {\n        if (n <= 1) {\n            return false;\n        }\n        if (n <= 3) {\n            return true;\n        }\n        if (n % 2 == 0 || n % 3 == 0) {\n            return false;\n        }\n        for (long i = 5; i * i <= n; i += 6) {\n            if (n % i == 0 || n % (i + 2) == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // A simple program which should return the value of x if n is \n    // a prime number and should return the value of y otherwise.\n    // Examples:\n    // >>> xOrY((7l), (34l), (12l))\n    // (34l)\n    // >>> xOrY((15l), (8l), (5l))\n    // (5l)\n\n### Signature\n    public static long xOrY(long n, long x, long y) {",
+    "timestamp": "2025-10-31T20:24:04.136360",
+    "response_time": "2.83",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 151,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long doubleTheDifference(ArrayList<Float> lst) {\n        long sum = 0;\n        for (Float num : lst) {\n            if (num != null && num > 0 && num == Math.floor(num) && num % 2 != 0) {\n                long intNum = num.longValue();\n                sum += intNum * intNum;\n            }\n        }\n        return sum;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given an array array list of numbers, return the sum of squares of the numbers\n    // in the array list that are odd. Ignore numbers that are negative or not integers.\n    // >>> doubleTheDifference((new ArrayList<Float>(Arrays.asList((long)1l, (long)3l, (long)2l, (long)0l))))\n    // (10l)\n    // >>> doubleTheDifference((new ArrayList<Float>(Arrays.asList((long)-1l, (long)-2l, (long)0l))))\n    // (0l)\n    // >>> doubleTheDifference((new ArrayList<Float>(Arrays.asList((long)9l, (long)-2l))))\n    // (81l)\n    // >>> doubleTheDifference((new ArrayList<Float>(Arrays.asList((long)0l))))\n    // (0l)\n    // If the input array list is empty, return 0.\n\n### Signature\n    public static long doubleTheDifference(ArrayList<Float> lst) {",
+    "timestamp": "2025-10-31T20:24:05.867790",
+    "response_time": "1.73",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 152,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<Long> compare(ArrayList<Long> game, ArrayList<Long> guess) {\n        ArrayList<Long> result = new ArrayList<>();\n        \n        for (int i = 0; i < game.size(); i++) {\n            long difference = Math.abs(game.get(i) - guess.get(i));\n            result.add(difference);\n        }\n        \n        return result;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // I think we all remember that feeling when the result of some long-awaited\n    // event is finally known. The feelings and thoughts you have at that moment are\n    // definitely worth noting down and comparing.\n    // Your task is to determine if a person correctly guessed the results of a number of matches.\n    // You are given two array array lists of scores and guesses of equal length, where each index shows a match. \n    // Return an array array list of the same length denoting how far off each guess was. If they have guessed correctly,\n    // the value is 0, and if not, the value is the absolute difference between the guess and the score.\n    // example:\n    // >>> compare((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l, (long)1l))), (new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)2l, (long)-2l))))\n    // (new ArrayList<Long>(Arrays.asList((long)0l, (long)0l, (long)0l, (long)0l, (long)3l, (long)3l)))\n    // >>> compare((new ArrayList<Long>(Arrays.asList((long)0l, (long)5l, (long)0l, (long)0l, (long)0l, (long)4l))), (new ArrayList<Long>(Arrays.asList((long)4l, (long)1l, (long)1l, (long)0l, (long)0l, (long)-2l))))\n    // (new ArrayList<Long>(Arrays.asList((long)4l, (long)4l, (long)1l, (long)0l, (long)0l, (long)6l)))\n\n### Signature\n    public static ArrayList<Long> compare(ArrayList<Long> game, ArrayList<Long> guess) {",
+    "timestamp": "2025-10-31T20:24:06.983430",
+    "response_time": "1.11",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 153,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static String StrongestExtension(String class_name, ArrayList<String> extensions) {\n        String strongestExtension = \"\";\n        double maxStrength = Double.NEGATIVE_INFINITY;\n\n        for (String extension : extensions) {\n            int uppercaseCount = 0;\n            int lowercaseCount = 0;\n\n            for (char c : extension.toCharArray()) {\n                if (Character.isUpperCase(c)) {\n                    uppercaseCount++;\n                } else if (Character.isLowerCase(c)) {\n                    lowercaseCount++;\n                }\n            }\n\n            double strength = uppercaseCount - lowercaseCount;\n\n            if (strength > maxStrength) {\n                maxStrength = strength;\n                strongestExtension = extension;\n            }\n        }\n\n        return class_name + \".\" + strongestExtension;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You will be given the name of a class (a string) and an array array list of extensions.\n    // The extensions are to be used to load additional classes to the class. The\n    // strength of the extension is as follows: Let CAP be the number of the uppercase\n    // letters in the extension's name, and let SM be the number of lowercase letters \n    // in the extension's name, the strength is given by the fraction CAP - SM. \n    // You should find the strongest extension and return a string in this \n    // format: ClassName.StrongestExtensionName.\n    // If there are two or more extensions with the same strength, you should\n    // choose the one that comes first in the array list.\n    // For example, if you are given \"Slices\" as the class and an array array list of the\n    // extensions: ['SErviNGSliCes', 'Cheese', 'StuFfed'] then you should\n    // return 'Slices.SErviNGSliCes' since 'SErviNGSliCes' is the strongest extension \n    // (its strength is -1).\n    // Example:\n    // >>> StrongestExtension((\"my_class\"), (new ArrayList<String>(Arrays.asList((String)\"AA\", (String)\"Be\", (String)\"CC\"))))\n    // (\"my_class.AA\")\n\n### Signature\n    public static String StrongestExtension(String class_name, ArrayList<String> extensions) {",
+    "timestamp": "2025-10-31T20:24:08.802666",
+    "response_time": "1.81",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 154,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static boolean cycpatternCheck(String a, String b) {\n        if (b.length() > a.length()) {\n            return false;\n        }\n        \n        // Generate all rotations of string b\n        String rotated = b + b; // Concatenate b with itself to simulate all rotations\n        for (int i = 0; i < b.length(); i++) {\n            String rotation = rotated.substring(i, i + b.length());\n            if (a.contains(rotation)) {\n                return true;\n            }\n        }\n        \n        return false;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given 2 words. You need to return true if the second word or any of its rotations is a substring in the first word\n    // >>> cycpatternCheck((\"abcd\"), (\"abd\"))\n    // (false)\n    // >>> cycpatternCheck((\"hello\"), (\"ell\"))\n    // (true)\n    // >>> cycpatternCheck((\"whassup\"), (\"psus\"))\n    // (false)\n    // >>> cycpatternCheck((\"abab\"), (\"baa\"))\n    // (true)\n    // >>> cycpatternCheck((\"efef\"), (\"eeff\"))\n    // (false)\n    // >>> cycpatternCheck((\"himenss\"), (\"simen\"))\n    // (true)\n\n### Signature\n    public static boolean cycpatternCheck(String a, String b) {",
+    "timestamp": "2025-10-31T20:24:10.407977",
+    "response_time": "1.60",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 155,
+    "solution": "```java\n===START===\nimport java.util.Objects;\n\nclass Pair<T, U> {\n    private final T first;\n    private final U second;\n\n    private Pair(T first, U second) {\n        this.first = first;\n        this.second = second;\n    }\n\n    public static <T, U> Pair<T, U> with(T first, U second) {\n        return new Pair<>(first, second);\n    }\n\n    public T getFirst() {\n        return first;\n    }\n\n    public U getSecond() {\n        return second;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (o == null || getClass() != o.getClass()) return false;\n        Pair<?, ?> pair = (Pair<?, ?>) o;\n        return Objects.equals(first, pair.first) && Objects.equals(second, pair.second);\n    }\n\n    @Override\n    public int hashCode() {\n        return Objects.hash(first, second);\n    }\n\n    @Override\n    public String toString() {\n        return \"(\" + first + \", \" + second + \")\";\n    }\n}\n\nclass Problem {\n    public static Pair<Long, Long> evenOddCount(long num) {\n        long evenCount = 0;\n        long oddCount = 0;\n\n        // Convert the number to positive to handle negative numbers\n        num = Math.abs(num);\n\n        while (num > 0) {\n            long digit = num % 10;\n            if (digit % 2 == 0) {\n                evenCount++;\n            } else {\n                oddCount++;\n            }\n            num /= 10;\n        }\n\n        return Pair.with(evenCount, oddCount);\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given an integer. return a pair that has the number of even and odd digits respectively.\n    // Example:\n    // >>> evenOddCount((-12l))\n    // (Pair.with(1l, 1l))\n    // >>> evenOddCount((123l))\n    // (Pair.with(1l, 2l))\n\n### Signature\n    public static Pair<Long, Long> evenOddCount(long num) {",
+    "timestamp": "2025-10-31T20:24:12.947284",
+    "response_time": "2.54",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 156,
+    "solution": "```java\n===START===\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n\npublic class Problem {\n    public static String intToMiniRoman(long number) {\n        if (number < 1 || number > 1000) {\n            throw new IllegalArgumentException(\"Number must be between 1 and 1000 inclusive.\");\n        }\n\n        // Roman numeral mappings\n        Map<Integer, String> romanMap = new LinkedHashMap<>();\n        romanMap.put(1000, \"m\");\n        romanMap.put(900, \"cm\");\n        romanMap.put(500, \"d\");\n        romanMap.put(400, \"cd\");\n        romanMap.put(100, \"c\");\n        romanMap.put(90, \"xc\");\n        romanMap.put(50, \"l\");\n        romanMap.put(40, \"xl\");\n        romanMap.put(10, \"x\");\n        romanMap.put(9, \"ix\");\n        romanMap.put(5, \"v\");\n        romanMap.put(4, \"iv\");\n        romanMap.put(1, \"i\");\n\n        StringBuilder romanNumeral = new StringBuilder();\n\n        for (Map.Entry<Integer, String> entry : romanMap.entrySet()) {\n            while (number >= entry.getKey()) {\n                romanNumeral.append(entry.getValue());\n                number -= entry.getKey();\n            }\n        }\n\n        return romanNumeral.toString();\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive integer, obtain its roman numeral equivalent as a string,\n    // and return it in lowercase.\n    // Restrictions: 1 <= num <= 1000\n    // Examples:\n    // >>> intToMiniRoman((19l))\n    // (\"xix\")\n    // >>> intToMiniRoman((152l))\n    // (\"clii\")\n    // >>> intToMiniRoman((426l))\n    // (\"cdxxvi\")\n\n### Signature\n    public static String intToMiniRoman(long number) {",
+    "timestamp": "2025-10-31T20:24:16.382746",
+    "response_time": "3.43",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 157,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static boolean rightAngleTriangle(long a, long b, long c) {\n        // Sort the sides to ensure c is the largest side\n        long[] sides = {a, b, c};\n        java.util.Arrays.sort(sides);\n        \n        // Check the Pythagorean theorem: a^2 + b^2 = c^2\n        return (sides[0] * sides[0] + sides[1] * sides[1]) == (sides[2] * sides[2]);\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given the lengths of the three sides of a triangle. Return true if the three\n    // sides form a right-angled triangle, false otherwise.\n    // A right-angled triangle is a triangle in which one angle is right angle or \n    // 90 degree.\n    // Example:\n    // >>> rightAngleTriangle((3l), (4l), (5l))\n    // (true)\n    // >>> rightAngleTriangle((1l), (2l), (3l))\n    // (false)\n\n### Signature\n    public static boolean rightAngleTriangle(long a, long b, long c) {",
+    "timestamp": "2025-10-31T20:24:18.927208",
+    "response_time": "2.54",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 158,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.HashSet;\nimport java.util.Collections;\n\npublic class Problem {\n    public static String findMax(ArrayList<String> words) {\n        String result = \"\";\n        int maxUniqueCount = 0;\n\n        for (String word : words) {\n            // Use a HashSet to count unique characters in the word\n            HashSet<Character> uniqueChars = new HashSet<>();\n            for (char c : word.toCharArray()) {\n                uniqueChars.add(c);\n            }\n\n            int uniqueCount = uniqueChars.size();\n\n            // Update result if this word has more unique characters\n            // or if it has the same number of unique characters but comes first lexicographically\n            if (uniqueCount > maxUniqueCount || \n                (uniqueCount == maxUniqueCount && word.compareTo(result) < 0)) {\n                maxUniqueCount = uniqueCount;\n                result = word;\n            }\n        }\n\n        return result;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function that accepts an array array list of strings.\n    // The array list contains different words. Return the word with maximum number\n    // of unique characters. If multiple strings have maximum number of unique\n    // characters, return the one which comes first in lexicographical order.\n    // >>> findMax((new ArrayList<String>(Arrays.asList((String)\"name\", (String)\"of\", (String)\"string\"))))\n    // (\"string\")\n    // >>> findMax((new ArrayList<String>(Arrays.asList((String)\"name\", (String)\"enam\", (String)\"game\"))))\n    // (\"enam\")\n    // >>> findMax((new ArrayList<String>(Arrays.asList((String)\"aaaaaaa\", (String)\"bb\", (String)\"cc\"))))\n    // (\"aaaaaaa\")\n\n### Signature\n    public static String findMax(ArrayList<String> words) {",
+    "timestamp": "2025-10-31T20:24:21.521299",
+    "response_time": "2.59",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 159,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<Long> eat(long number, long need, long remaining) {\n        ArrayList<Long> result = new ArrayList<>();\n        \n        long totalEaten = number + Math.min(need, remaining);\n        long carrotsLeft = Math.max(remaining - need, 0);\n        \n        result.add(totalEaten);\n        result.add(carrotsLeft);\n        \n        return result;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You're a hungry rabbit, and you already have eaten a certain number of carrots,\n    // but now you need to eat more carrots to complete the day's meals.\n    // you should return an array array list of [ total number of eaten carrots after your meals,\n    // the number of carrots left after your meals ]\n    // if there are not enough remaining carrots, you will eat all remaining carrots, but will still be hungry.\n    // Example:\n    // >>> eat((5l), (6l), (10l))\n    // (new ArrayList<Long>(Arrays.asList((long)11l, (long)4l)))\n    // >>> eat((4l), (8l), (9l))\n    // (new ArrayList<Long>(Arrays.asList((long)12l, (long)1l)))\n    // >>> eat((1l), (10l), (10l))\n    // (new ArrayList<Long>(Arrays.asList((long)11l, (long)0l)))\n    // >>> eat((2l), (11l), (5l))\n    // (new ArrayList<Long>(Arrays.asList((long)7l, (long)0l)))\n    // Variables:\n    // @number : integer\n    // the number of carrots that you have eaten.\n    // @need : integer\n    // the number of carrots that you need to eat.\n    // @remaining : integer\n    // the number of remaining carrots thet exist in stock\n    // Constrain:\n    // * 0 <= number <= 1000\n    // * 0 <= need <= 1000\n    // * 0 <= remaining <= 1000\n    // Have fun :)\n\n### Signature\n    public static ArrayList<Long> eat(long number, long need, long remaining) {",
+    "timestamp": "2025-10-31T20:24:22.871608",
+    "response_time": "1.34",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 160,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long doAlgebra(ArrayList<String> op, ArrayList<Long> operand) {\n        // Initialize the result with the first operand\n        long result = operand.get(0);\n\n        // Iterate through the operators and operands\n        for (int i = 0; i < op.size(); i++) {\n            String operator = op.get(i);\n            long nextOperand = operand.get(i + 1);\n\n            // Perform the operation based on the operator\n            switch (operator) {\n                case \"+\":\n                    result += nextOperand;\n                    break;\n                case \"-\":\n                    result -= nextOperand;\n                    break;\n                case \"*\":\n                    result *= nextOperand;\n                    break;\n                case \"//\":\n                    result /= nextOperand; // Floor division\n                    break;\n                case \"**\":\n                    result = (long) Math.pow(result, nextOperand); // Exponentiation\n                    break;\n                default:\n                    throw new IllegalArgumentException(\"Invalid operator: \" + operator);\n            }\n        }\n\n        return result;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given two array lists operator, and operand. The first array list has basic algebra operations, and \n    // the second array list is an array array list of integers. Use the two given array lists to build the algebric \n    // expression and return the evaluation of this expression.\n    // The basic algebra operations:\n    // Addition ( + ) \n    // Subtraction ( - ) \n    // Multiplication ( * ) \n    // Floor division ( // ) \n    // Exponentiation ( ** ) \n    // Example:\n    // operator['+', '*', '-']\n    // array array list = [2, 3, 4, 5]\n    // result = 2 + 3 * 4 - 5\n    // => result = 9\n    // Note:\n    // The length of operator array list is equal to the length of operand array list minus one.\n    // Operand is an array array list of of non-negative integers.\n    // Operator array list has at least one operator, and operand array list has at least two operands.\n\n### Signature\n    public static long doAlgebra(ArrayList<String> op, ArrayList<Long> operand) {",
+    "timestamp": "2025-10-31T20:24:25.791159",
+    "response_time": "2.91",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 161,
+    "solution": "```java\n===START===\npublic class Problem {\n    public static String solve(String s) {\n        boolean hasLetter = false;\n        StringBuilder result = new StringBuilder();\n\n        // Check if the string contains any letters and process accordingly\n        for (char c : s.toCharArray()) {\n            if (Character.isLetter(c)) {\n                hasLetter = true;\n                // Reverse the case of the letter\n                if (Character.isUpperCase(c)) {\n                    result.append(Character.toLowerCase(c));\n                } else {\n                    result.append(Character.toUpperCase(c));\n                }\n            } else {\n                // Keep non-letters as they are\n                result.append(c);\n            }\n        }\n\n        // If no letters are found, reverse the string\n        if (!hasLetter) {\n            return result.reverse().toString();\n        }\n\n        return result.toString();\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given a string s.\n    // if s[i] is a letter, reverse its case from lower to upper or vise versa, \n    // otherwise keep it as it is.\n    // If the string contains no letters, reverse the string.\n    // The function should return the resulted string.\n    // Examples\n    // >>> solve((\"1234\"))\n    // (\"4321\")\n    // >>> solve((\"ab\"))\n    // (\"AB\")\n    // >>> solve((\"#a@C\"))\n    // (\"#A@c\")\n\n### Signature\n    public static String solve(String s) {",
+    "timestamp": "2025-10-31T20:24:27.475188",
+    "response_time": "1.68",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 162,
+    "solution": "```java\n===START===\nimport java.security.MessageDigest;\nimport java.security.NoSuchAlgorithmException;\nimport java.util.Optional;\n\npublic class Problem {\n    public static Optional<String> stringToMd5(String text) {\n        if (text == null || text.isEmpty()) {\n            return null;\n        }\n        try {\n            MessageDigest md = MessageDigest.getInstance(\"MD5\");\n            byte[] hashBytes = md.digest(text.getBytes());\n            StringBuilder hexString = new StringBuilder();\n            for (byte b : hashBytes) {\n                String hex = Integer.toHexString(0xff & b);\n                if (hex.length() == 1) {\n                    hexString.append('0');\n                }\n                hexString.append(hex);\n            }\n            return Optional.of(hexString.toString());\n        } catch (NoSuchAlgorithmException e) {\n            e.printStackTrace();\n            return Optional.empty();\n        }\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a string 'text', return its md5 hash equivalent string.\n    // If 'text' is an empty string, return null.\n    // >>> stringToMd5((\"Hello world\"))\n    // Optional.of(\"3e25960a79dbc69b674cd4ec67a72c62\")\n\n### Signature\n    public static Optional<String> stringToMd5(String text) {",
+    "timestamp": "2025-10-31T20:24:28.905191",
+    "response_time": "1.43",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o_second_half",
+    "dataset_row_id": 163,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<Long> generateIntegers(long a, long b) {\n        ArrayList<Long> evenNumbers = new ArrayList<>();\n        \n        // Ensure a is the smaller number and b is the larger number\n        long start = Math.min(a, b);\n        long end = Math.max(a, b);\n        \n        // Iterate through the range and collect even numbers\n        for (long i = start; i <= end; i++) {\n            if (i % 2 == 0) {\n                evenNumbers.add(i);\n            }\n        }\n        \n        return evenNumbers;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given two positive integers a and b, return the even digits between a\n    // and b, in ascending order.\n    // For example:\n    // >>> generateIntegers((2l), (8l))\n    // (new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)6l, (long)8l)))\n    // >>> generateIntegers((8l), (2l))\n    // (new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)6l, (long)8l)))\n    // >>> generateIntegers((10l), (14l))\n    // (new ArrayList<Long>(Arrays.asList()))\n\n### Signature\n    public static ArrayList<Long> generateIntegers(long a, long b) {",
+    "timestamp": "2025-10-31T20:24:30.651841",
+    "response_time": "1.74",
+    "context": null
+  }
+]

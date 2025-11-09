@@ -1,0 +1,283 @@
+{
+  "Qwen/Qwen2.5-Coder-32B-Instruct": [
+    {
+      "task_id": 3,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to identify non-prime numbers.\n\n### Signature\n    public static boolean isNotPrime(long n) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.stream.LongStream;\nclass Problem {\n    // Write a javathon function to identify non-prime numbers.\n\n    public static boolean isNotPrime(long n) {\n        if (n <= 1) return true;\n        if (n <= 3) return false;\n        if (n % 2 == 0 || n % 3 == 0) return true;\n        for (long i = 5; i * i <= n; i += 6) {\n            if (n % i == 0 || n % (i + 2) == 0) return true;\n        }\n        return false;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isNotPrime((2l)) == (false));\n        assert(Problem.isNotPrime((10l)) == (true));\n        assert(Problem.isNotPrime((35l)) == (true));\n        assert(Problem.isNotPrime((37l)) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 4,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the n largest integers from a given array list of numbers, returned in descending order.\n\n### Signature\n    public static ArrayList<Long> heapQueueLargest(ArrayList<Long> nums, long n) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.PriorityQueue;\nclass Problem {\n    // Write a function to find the n largest integers from a given array list of numbers, returned in descending order.\n\n    public static ArrayList<Long> heapQueueLargest(ArrayList<Long> nums, long n) {\n        if (n <= 0 || nums == null || nums.isEmpty()) {\n            return new ArrayList<Long>();\n        }\n\n        PriorityQueue<Long> minHeap = new PriorityQueue<Long>();\n        for (Long num : nums) {\n            minHeap.offer(num);\n            if (minHeap.size() > n) {\n                minHeap.poll();\n            }\n        }\n\n        ArrayList<Long> result = new ArrayList<Long>(minHeap);\n        Collections.sort(result, Collections.reverseOrder());\n        return result;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.heapQueueLargest((new ArrayList<Long>(Arrays.asList((long)25l, (long)35l, (long)22l, (long)85l, (long)14l, (long)65l, (long)75l, (long)22l, (long)58l))), (3l)).equals((new ArrayList<Long>(Arrays.asList((long)85l, (long)75l, (long)65l)))));\n        assert(Problem.heapQueueLargest((new ArrayList<Long>(Arrays.asList((long)25l, (long)35l, (long)22l, (long)85l, (long)14l, (long)65l, (long)75l, (long)22l, (long)58l))), (2l)).equals((new ArrayList<Long>(Arrays.asList((long)85l, (long)75l)))));\n        assert(Problem.heapQueueLargest((new ArrayList<Long>(Arrays.asList((long)25l, (long)35l, (long)22l, (long)85l, (long)14l, (long)65l, (long)75l, (long)22l, (long)58l))), (5l)).equals((new ArrayList<Long>(Arrays.asList((long)85l, (long)75l, (long)65l, (long)58l, (long)35l)))));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 6,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the two numbers differ at one bit position only or not.\n\n### Signature\n    public static boolean differAtOneBitPos(long a, long b) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.lang.Long;\nclass Problem {\n    // Write a javathon function to check whether the two numbers differ at one bit position only or not.\n\n    public static boolean differAtOneBitPos(long a, long b) {\n        long xor = a ^ b;\n        return (xor & (xor - 1)) == 0 && xor != 0;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.differAtOneBitPos((13l), (9l)) == (true));\n        assert(Problem.differAtOneBitPos((15l), (8l)) == (false));\n        assert(Problem.differAtOneBitPos((2l), (4l)) == (false));\n        assert(Problem.differAtOneBitPos((2l), (3l)) == (true));\n        assert(Problem.differAtOneBitPos((5l), (1l)) == (true));\n        assert(Problem.differAtOneBitPos((1l), (5l)) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 8,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find squares of individual elements in an array array list.\n\n### Signature\n    public static ArrayList<Long> squareNums(ArrayList<Long> nums) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    // Write a function to find squares of individual elements in an array array list.\n\n    public static ArrayList<Long> squareNums(ArrayList<Long> nums) {\n        ArrayList<Long> squaredNums = new ArrayList<>();\n        for (Long num : nums) {\n            squaredNums.add(num * num);\n        }\n        return squaredNums;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.squareNums((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l, (long)6l, (long)7l, (long)8l, (long)9l, (long)10l)))).equals((new ArrayList<Long>(Arrays.asList((long)1l, (long)4l, (long)9l, (long)16l, (long)25l, (long)36l, (long)49l, (long)64l, (long)81l, (long)100l)))));\n        assert(Problem.squareNums((new ArrayList<Long>(Arrays.asList((long)10l, (long)20l, (long)30l)))).equals((new ArrayList<Long>(Arrays.asList((long)100l, (long)400l, (long)900l)))));\n        assert(Problem.squareNums((new ArrayList<Long>(Arrays.asList((long)12l, (long)15l)))).equals((new ArrayList<Long>(Arrays.asList((long)144l, (long)225l)))));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 9,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the minimum number of rotations (greater than 0) required to get the same string.\n\n### Signature\n    public static long findRotations(String str) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.*;\nclass Problem {\n    // Write a javathon function to find the minimum number of rotations (greater than 0) required to get the same string.\n\n    public static long findRotations(String str) {\n        int n = str.length();\n        String concatenated = str + str;\n        \n        for (int i = 1; i < n; i++) {\n            if (concatenated.substring(i, i + n).equals(str)) {\n                return i;\n            }\n        }\n        \n        return n;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.findRotations((\"aaaa\")) == (1l));\n        assert(Problem.findRotations((\"ab\")) == (2l));\n        assert(Problem.findRotations((\"abc\")) == (3l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 11,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to remove first and last occurrence of a given character from the string.\n\n### Signature\n    public static String removeOcc(String s, String ch) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.StringJoiner;\nclass Problem {\n    // Write a javathon function to remove first and last occurrence of a given character from the string.\n\n    public static String removeOcc(String s, String ch) {\n        if (s == null || ch == null || ch.length() != 1) {\n            return s;\n        }\n\n        char charToRemove = ch.charAt(0);\n        int firstIndex = s.indexOf(charToRemove);\n        int lastIndex = s.lastIndexOf(charToRemove);\n\n        if (firstIndex == -1) {\n            return s;\n        }\n\n        StringBuilder result = new StringBuilder();\n        result.append(s, 0, firstIndex);\n        if (firstIndex != lastIndex) {\n            result.append(s, firstIndex + 1, lastIndex);\n        }\n        result.append(s.substring(lastIndex + 1));\n\n        return result.toString();\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.removeOcc((\"hello\"), (\"l\")).equals((\"heo\")));\n        assert(Problem.removeOcc((\"abcda\"), (\"a\")).equals((\"bcd\")));\n        assert(Problem.removeOcc((\"PHP\"), (\"P\")).equals((\"H\")));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 14,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the volume of a triangular prism.\n\n### Signature\n    public static long findVolume(long l, long b, long h) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.lang.Math;\nclass Problem {\n    // Write a javathon function to find the volume of a triangular prism.\n\n    public static long findVolume(long l, long b, long h) {\n        // Volume of a triangular prism = (Base Area) * Length\n        // Base Area of a triangle = (base * height) / 2\n        long baseArea = (b * h) / 2;\n        return baseArea * l;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.findVolume((10l), (8l), (6l)) == (240l));\n        assert(Problem.findVolume((3l), (2l), (2l)) == (6l));\n        assert(Problem.findVolume((1l), (2l), (1l)) == (1l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 16,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to that returns true if the input string contains sequences of lowercase letters joined with an underscore and false otherwise.\n\n### Signature\n    public static boolean textLowercaseUnderscore(String text) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.regex.Pattern;\nclass Problem {\n    public static boolean textLowercaseUnderscore(String text) {\n        if (text == null || text.isEmpty()) {\n            return false;\n        }\n        String regex = \"^[a-z]+(_[a-z]+)*$\";\n        Pattern pattern = Pattern.compile(regex);\n        return pattern.matcher(text).matches();\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.textLowercaseUnderscore((\"aab_cbbbc\")) == (true));\n        assert(Problem.textLowercaseUnderscore((\"aab_Abbbc\")) == (false));\n        assert(Problem.textLowercaseUnderscore((\"Aaab_abbbc\")) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 17,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function that returns the perimeter of a square given its side length as input.\n\n### Signature\n    public static long squarePerimeter(long a) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.lang.*;\nclass Problem {\n    // Write a function that returns the perimeter of a square given its side length as input.\n\n    public static long squarePerimeter(long a) {\n        return 4 * a;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.squarePerimeter((10l)) == (40l));\n        assert(Problem.squarePerimeter((5l)) == (20l));\n        assert(Problem.squarePerimeter((4l)) == (16l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 18,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to remove characters from the first string which are present in the second string.\n\n### Signature\n    public static String removeDirtyChars(String string, String second_string) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.HashSet;\nimport java.util.Set;\nclass Problem {\n    // Write a function to remove characters from the first string which are present in the second string.\n\n    public static String removeDirtyChars(String string, String second_string) {\n        Set<Character> dirtyChars = new HashSet<>();\n        for (char c : second_string.toCharArray()) {\n            dirtyChars.add(c);\n        }\n\n        StringBuilder result = new StringBuilder();\n        for (char c : string.toCharArray()) {\n            if (!dirtyChars.contains(c)) {\n                result.append(c);\n            }\n        }\n\n        return result.toString();\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.removeDirtyChars((\"probasscurve\"), (\"pros\")).equals((\"bacuve\")));\n        assert(Problem.removeDirtyChars((\"digitalindia\"), (\"talent\")).equals((\"digiidi\")));\n        assert(Problem.removeDirtyChars((\"exoticmiles\"), (\"toxic\")).equals((\"emles\")));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 19,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find whether a given array array list of integers contains any duplicate element.\n\n### Signature\n    public static boolean testDuplicate(ArrayList<Long> arraynums) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.ArrayList;\nimport java.util.HashSet;\nclass Problem {\n    // Write a function to find whether a given array array list of integers contains any duplicate element.\n\n    public static boolean testDuplicate(ArrayList<Long> arraynums) {\n        HashSet<Long> seen = new HashSet<>();\n        for (Long num : arraynums) {\n            if (seen.contains(num)) {\n                return true;\n            }\n            seen.add(num);\n        }\n        return false;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.testDuplicate((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l)))) == (false));\n        assert(Problem.testDuplicate((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)4l)))) == (true));\n        assert(Problem.testDuplicate((new ArrayList<Long>(Arrays.asList((long)1l, (long)1l, (long)2l, (long)2l, (long)3l, (long)3l, (long)4l, (long)4l, (long)5l)))) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 20,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to check if the given number is woodball or not.\n\n### Signature\n    public static boolean isWoodall(long x) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.*;\nclass Problem {\n    // Write a function to check if the given number is woodball or not.\n\n    public static boolean isWoodall(long x) {\n        if (x < 0) {\n            return false;\n        }\n        long n = 0;\n        while (true) {\n            long woodallNumber = n * (1L << n) - 1;\n            if (woodallNumber == x) {\n                return true;\n            }\n            if (woodallNumber > x) {\n                return false;\n            }\n            n++;\n        }\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isWoodall((383l)) == (true));\n        assert(Problem.isWoodall((254l)) == (false));\n        assert(Problem.isWoodall((200l)) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 56,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check if a given number is one less than twice its reverse.\n\n### Signature\n    public static boolean checks(long n) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.*;\nclass Problem {\n    // Write a javathon function to check if a given number is one less than twice its reverse.\n\n    public static boolean checks(long n) {\n        long reversed = 0;\n        long original = n;\n        \n        while (n != 0) {\n            long digit = n % 10;\n            reversed = reversed * 10 + digit;\n            n /= 10;\n        }\n        \n        return original == 2 * reversed - 1;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.checks((70l)) == (false));\n        assert(Problem.checks((23l)) == (false));\n        assert(Problem.checks((73l)) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 57,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the largest number that can be formed with the given array list of digits.\n\n### Signature\n    public static long findMaxNum(ArrayList<Long> arr) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.ArrayList;\nimport java.util.Collections;\nclass Problem {\n    // Write a javathon function to find the largest number that can be formed with the given array list of digits.\n    public static long findMaxNum(ArrayList<Long> arr) {\n        // Sort the array list in descending order\n        Collections.sort(arr, Collections.reverseOrder());\n        \n        // Build the largest number from the sorted array list\n        StringBuilder largestNum = new StringBuilder();\n        for (Long digit : arr) {\n            largestNum.append(digit);\n        }\n        \n        // Convert the string builder to a long and return\n        return Long.parseLong(largestNum.toString());\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.findMaxNum((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)))) == (321l));\n        assert(Problem.findMaxNum((new ArrayList<Long>(Arrays.asList((long)4l, (long)5l, (long)6l, (long)1l)))) == (6541l));\n        assert(Problem.findMaxNum((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)9l)))) == (9321l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 58,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the given two integers have opposite sign or not.\n\n### Signature\n    public static boolean oppositeSigns(long x, long y) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.lang.*;\nclass Problem {\n    // Write a javathon function to check whether the given two integers have opposite sign or not.\n\n    public static boolean oppositeSigns(long x, long y) {\n        return (x ^ y) < 0;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.oppositeSigns((1l), (-2l)) == (true));\n        assert(Problem.oppositeSigns((3l), (2l)) == (false));\n        assert(Problem.oppositeSigns((-10l), (-10l)) == (false));\n        assert(Problem.oppositeSigns((-2l), (2l)) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 59,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the nth octagonal number.\n\n### Signature\n    public static long isOctagonal(long n) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.lang.Math;\nclass Problem {\n    // Write a function to find the nth octagonal number.\n    public static long isOctagonal(long n) {\n        return n * (3 * n - 2);\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isOctagonal((5l)) == (65l));\n        assert(Problem.isOctagonal((10l)) == (280l));\n        assert(Problem.isOctagonal((15l)) == (645l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 61,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to count the number of substrings with the sum of digits equal to their length.\n\n### Signature\n    public static long countSubstrings(String s) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.HashMap;\nimport java.util.Map;\nclass Problem {\n    public static long countSubstrings(String s) {\n        long count = 0;\n        Map<Integer, Integer> prefixSumCount = new HashMap<>();\n        prefixSumCount.put(0, 1);\n        int sum = 0;\n\n        for (int i = 0; i < s.length(); i++) {\n            sum += s.charAt(i) - '0';\n            int target = sum - (i + 1);\n            count += prefixSumCount.getOrDefault(target, 0);\n            prefixSumCount.put(target, prefixSumCount.getOrDefault(target, 0) + 1);\n        }\n\n        return count;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.countSubstrings((\"112112\")) == (6l));\n        assert(Problem.countSubstrings((\"111\")) == (6l));\n        assert(Problem.countSubstrings((\"1101112\")) == (12l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 62,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find smallest number in an array array list.\n\n### Signature\n    public static long smallestNum(ArrayList<Long> xs) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    // Write a javathon function to find smallest number in an array array list.\n\n    public static long smallestNum(ArrayList<Long> xs) {\n        if (xs == null || xs.isEmpty()) {\n            throw new IllegalArgumentException(\"Array list must not be null or empty\");\n        }\n        \n        long smallest = xs.get(0);\n        for (Long num : xs) {\n            if (num < smallest) {\n                smallest = num;\n            }\n        }\n        return smallest;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.smallestNum((new ArrayList<Long>(Arrays.asList((long)10l, (long)20l, (long)1l, (long)45l, (long)99l)))) == (1l));\n        assert(Problem.smallestNum((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)))) == (1l));\n        assert(Problem.smallestNum((new ArrayList<Long>(Arrays.asList((long)45l, (long)46l, (long)50l, (long)60l)))) == (45l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 66,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to count the number of positive numbers in an array array list.\n\n### Signature\n    public static long posCount(ArrayList<Long> list) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    // Write a javathon function to count the number of positive numbers in an array array list.\n\n    public static long posCount(ArrayList<Long> list) {\n        long count = 0;\n        for (Long number : list) {\n            if (number > 0) {\n                count++;\n            }\n        }\n        return count;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.posCount((new ArrayList<Long>(Arrays.asList((long)1l, (long)-2l, (long)3l, (long)-4l)))) == (2l));\n        assert(Problem.posCount((new ArrayList<Long>(Arrays.asList((long)3l, (long)4l, (long)5l, (long)-1l)))) == (3l));\n        assert(Problem.posCount((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l)))) == (4l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 68,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the given array array list is monotonic or not.\n\n### Signature\n    public static boolean isMonotonic(ArrayList<Long> A) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    // Write a javathon function to check whether the given array array list is monotonic or not.\n\n    public static boolean isMonotonic(ArrayList<Long> A) {\n        if (A == null || A.size() <= 1) {\n            return true;\n        }\n\n        boolean increasing = true;\n        boolean decreasing = true;\n\n        for (int i = 1; i < A.size(); i++) {\n            if (A.get(i) > A.get(i - 1)) {\n                decreasing = false;\n            }\n            if (A.get(i) < A.get(i - 1)) {\n                increasing = false;\n            }\n        }\n\n        return increasing || decreasing;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isMonotonic((new ArrayList<Long>(Arrays.asList((long)6l, (long)5l, (long)4l, (long)4l)))) == (true));\n        assert(Problem.isMonotonic((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)2l, (long)3l)))) == (true));\n        assert(Problem.isMonotonic((new ArrayList<Long>(Arrays.asList((long)1l, (long)3l, (long)2l)))) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 69,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to check whether an array array list contains the given subarray list or not.\n\n### Signature\n    public static boolean isSublist(ArrayList<Long> l, ArrayList<Long> s) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    // Write a function to check whether an array array list contains the given subarray list or not.\n\n    public static boolean isSublist(ArrayList<Long> l, ArrayList<Long> s) {\n        if (s.isEmpty()) {\n            return true;\n        }\n        if (s.size() > l.size()) {\n            return false;\n        }\n        \n        for (int i = 0; i <= l.size() - s.size(); i++) {\n            boolean match = true;\n            for (int j = 0; j < s.size(); j++) {\n                if (!l.get(i + j).equals(s.get(j))) {\n                    match = false;\n                    break;\n                }\n            }\n            if (match) {\n                return true;\n            }\n        }\n        return false;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isSublist((new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)3l, (long)5l, (long)7l))), (new ArrayList<Long>(Arrays.asList((long)3l, (long)7l)))) == (false));\n        assert(Problem.isSublist((new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)3l, (long)5l, (long)7l))), (new ArrayList<Long>(Arrays.asList((long)4l, (long)3l)))) == (true));\n        assert(Problem.isSublist((new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)3l, (long)5l, (long)7l))), (new ArrayList<Long>(Arrays.asList((long)1l, (long)6l)))) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 70,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find whether all the given array lists have equal length or not.\n\n### Signature\n    public static boolean getEqual(ArrayList<ArrayList<Long>> Input) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    // Write a function to find whether all the given array lists have equal length or not.\n\n    public static boolean getEqual(ArrayList<ArrayList<Long>> Input) {\n        if (Input == null || Input.isEmpty()) {\n            return true; // Assuming empty input or null is considered to have equal lengths\n        }\n        \n        int expectedSize = Input.get(0).size();\n        for (ArrayList<Long> list : Input) {\n            if (list.size() != expectedSize) {\n                return false;\n            }\n        }\n        return true;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.getEqual((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)11l, (long)22l, (long)33l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)44l, (long)55l, (long)66l)))))) == (true));\n        assert(Problem.getEqual((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)4l, (long)5l, (long)6l, (long)7l)))))) == (false));\n        assert(Problem.getEqual((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)3l, (long)4l)))))) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 71,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to sort an array array list of elements.\n\n### Signature\n    public static ArrayList<Long> combSort(ArrayList<Long> nums) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    // Write a function to sort an array array list of elements.\n\n    public static ArrayList<Long> combSort(ArrayList<Long> nums) {\n        int n = nums.size();\n        int gap = n;\n        boolean swapped = true;\n\n        while (gap != 1 || swapped) {\n            gap = getNextGap(gap);\n            swapped = false;\n\n            for (int i = 0; i < n - gap; i++) {\n                if (nums.get(i) > nums.get(i + gap)) {\n                    long temp = nums.get(i);\n                    nums.set(i, nums.get(i + gap));\n                    nums.set(i + gap, temp);\n                    swapped = true;\n                }\n            }\n        }\n        return nums;\n    }\n\n    private static int getNextGap(int gap) {\n        gap = (gap * 10) / 13;\n        if (gap < 1) {\n            return 1;\n        }\n        return gap;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.combSort((new ArrayList<Long>(Arrays.asList((long)5l, (long)15l, (long)37l, (long)25l, (long)79l)))).equals((new ArrayList<Long>(Arrays.asList((long)5l, (long)15l, (long)25l, (long)37l, (long)79l)))));\n        assert(Problem.combSort((new ArrayList<Long>(Arrays.asList((long)41l, (long)32l, (long)15l, (long)19l, (long)22l)))).equals((new ArrayList<Long>(Arrays.asList((long)15l, (long)19l, (long)22l, (long)32l, (long)41l)))));\n        assert(Problem.combSort((new ArrayList<Long>(Arrays.asList((long)99l, (long)15l, (long)13l, (long)47l)))).equals((new ArrayList<Long>(Arrays.asList((long)13l, (long)15l, (long)47l, (long)99l)))));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 72,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the given number can be represented as the difference of two squares or not.\n\n### Signature\n    public static boolean difSquare(long n) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.lang.Math;\nclass Problem {\n    // Write a javathon function to check whether the given number can be represented as the difference of two squares or not.\n\n    public static boolean difSquare(long n) {\n        // A number n can be represented as the difference of two squares if and only if n is not of the form 4k+2\n        return n % 4 != 2;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.difSquare((5l)) == (true));\n        assert(Problem.difSquare((10l)) == (false));\n        assert(Problem.difSquare((15l)) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 74,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to check whether it follows the sequence given in the patterns array array list.\n\n### Signature\n    public static boolean isSamepatterns(ArrayList<String> colors, ArrayList<String> patterns) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.ArrayList;\nimport java.util.HashMap;\nclass Problem {\n    public static boolean isSamepatterns(ArrayList<String> colors, ArrayList<String> patterns) {\n        if (colors.size() != patterns.size()) {\n            return false;\n        }\n\n        HashMap<String, String> colorToPattern = new HashMap<>();\n        HashMap<String, String> patternToColor = new HashMap<>();\n\n        for (int i = 0; i < colors.size(); i++) {\n            String color = colors.get(i);\n            String pattern = patterns.get(i);\n\n            if (colorToPattern.containsKey(color)) {\n                if (!colorToPattern.get(color).equals(pattern)) {\n                    return false;\n                }\n            } else {\n                colorToPattern.put(color, pattern);\n            }\n\n            if (patternToColor.containsKey(pattern)) {\n                if (!patternToColor.get(pattern).equals(color)) {\n                    return false;\n                }\n            } else {\n                patternToColor.put(pattern, color);\n            }\n        }\n\n        return true;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isSamepatterns((new ArrayList<String>(Arrays.asList((String)\"red\", (String)\"green\", (String)\"green\"))), (new ArrayList<String>(Arrays.asList((String)\"a\", (String)\"b\", (String)\"b\")))) == (true));\n        assert(Problem.isSamepatterns((new ArrayList<String>(Arrays.asList((String)\"red\", (String)\"green\", (String)\"greenn\"))), (new ArrayList<String>(Arrays.asList((String)\"a\", (String)\"b\", (String)\"b\")))) == (false));\n        assert(Problem.isSamepatterns((new ArrayList<String>(Arrays.asList((String)\"red\", (String)\"green\", (String)\"greenn\"))), (new ArrayList<String>(Arrays.asList((String)\"a\", (String)\"b\")))) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 77,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find whether a number is divisible by 11.\n\n### Signature\n    public static boolean isDiff(long n) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.lang.Math;\nclass Problem {\n    // Write a javathon function to find whether a number is divisible by 11.\n\n    public static boolean isDiff(long n) {\n        long sum = 0;\n        boolean isNegative = n < 0;\n        n = Math.abs(n);\n\n        while (n > 0) {\n            sum += n % 10;\n            n /= 10;\n            if (n > 0) {\n                sum -= n % 10;\n                n /= 10;\n            }\n        }\n\n        return sum % 11 == 0;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isDiff((12345l)) == (false));\n        assert(Problem.isDiff((1212112l)) == (true));\n        assert(Problem.isDiff((1212l)) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 79,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the length of the word is odd or not.\n\n### Signature\n    public static boolean wordLen(String s) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.lang.String;\nclass Problem {\n    // Write a javathon function to check whether the length of the word is odd or not.\n\n    public static boolean wordLen(String s) {\n        return s.length() % 2 != 0;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.wordLen((\"Hadoop\")) == (false));\n        assert(Problem.wordLen((\"great\")) == (true));\n        assert(Problem.wordLen((\"structure\")) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 80,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the nth tetrahedral number.\n\n### Signature\n    public static long tetrahedralNumber(long n) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.lang.Math;\nclass Problem {\n    // Write a function to find the nth tetrahedral number.\n\n    public static long tetrahedralNumber(long n) {\n        // The formula for the nth tetrahedral number is: T(n) = n * (n + 1) * (n + 2) / 6\n        return (n * (n + 1) * (n + 2)) / 6;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.tetrahedralNumber((5l)) == (35l));\n        assert(Problem.tetrahedralNumber((6l)) == (56l));\n        assert(Problem.tetrahedralNumber((7l)) == (84l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 84,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the nth number in the newman conway sequence.\n\n### Signature\n    public static long sequence(long n) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.HashMap;\nimport java.util.Map;\nclass Problem {\n    // Write a function to find the nth number in the newman conway sequence.\n\n    public static long sequence(long n) {\n        if (n == 0) {\n            throw new IllegalArgumentException(\"n must be a positive integer\");\n        }\n        if (n == 1 || n == 2) {\n            return 1;\n        }\n        \n        Map<Long, Long> memo = new HashMap<>();\n        memo.put(1L, 1L);\n        memo.put(2L, 1L);\n        \n        return findSequence(n, memo);\n    }\n    \n    private static long findSequence(long n, Map<Long, Long> memo) {\n        if (memo.containsKey(n)) {\n            return memo.get(n);\n        }\n        \n        long result = findSequence(findSequence(n - 1, memo), memo) + findSequence(n - findSequence(n - 1, memo), memo);\n        memo.put(n, result);\n        \n        return result;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.sequence((10l)) == (6l));\n        assert(Problem.sequence((2l)) == (1l));\n        assert(Problem.sequence((3l)) == (2l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 86,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find nth centered hexagonal number.\n\n### Signature\n    public static long centeredHexagonalNumber(long n) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.lang.Math;\nclass Problem {\n    // Write a function to find nth centered hexagonal number.\n    public static long centeredHexagonalNumber(long n) {\n        return 3 * n * (n - 1) + 1;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.centeredHexagonalNumber((10l)) == (271l));\n        assert(Problem.centeredHexagonalNumber((2l)) == (7l));\n        assert(Problem.centeredHexagonalNumber((9l)) == (217l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 88,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to get the frequency of all the elements in an array array list, returned as a hash map.\n\n### Signature\n    public static HashMap<Long,Long> freqCount(ArrayList<Long> list1) {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import java.util.HashMap;\nimport java.util.ArrayList;\nclass Problem {\n    public static HashMap<Long, Long> freqCount(ArrayList<Long> list1) {\n        HashMap<Long, Long> frequencyMap = new HashMap<>();\n        for (Long number : list1) {\n            frequencyMap.put(number, frequencyMap.getOrDefault(number, 0L) + 1);\n        }\n        return frequencyMap;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.freqCount((new ArrayList<Long>(Arrays.asList((long)10l, (long)10l, (long)10l, (long)10l, (long)20l, (long)20l, (long)20l, (long)20l, (long)40l, (long)40l, (long)50l, (long)50l, (long)30l)))).equals((new HashMap<Long,Long>(Map.of(10l, 4l, 20l, 4l, 40l, 2l, 50l, 2l, 30l, 1l)))));\n        assert(Problem.freqCount((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)3l, (long)2l, (long)4l, (long)1l, (long)3l, (long)1l, (long)4l)))).equals((new HashMap<Long,Long>(Map.of(1l, 3l, 2l, 2l, 3l, 3l, 4l, 3l)))));\n        assert(Problem.freqCount((new ArrayList<Long>(Arrays.asList((long)5l, (long)6l, (long)7l, (long)4l, (long)9l, (long)10l, (long)4l, (long)5l, (long)6l, (long)7l, (long)9l, (long)5l)))).equals((new HashMap<Long,Long>(Map.of(10l, 1l, 5l, 3l, 6l, 2l, 7l, 2l, 4l, 2l, 9l, 2l)))));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    }
+  ]
+}

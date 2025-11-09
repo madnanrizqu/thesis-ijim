@@ -1,0 +1,1582 @@
+[
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 0,
+    "solution": "===START===\nimport Foundation\n\nfunc has_close_elements(numbers: [Double], threshold: Double) -> Bool {\n    for i in 0..<numbers.count {\n        for j in i+1..<numbers.count {\n            if abs(numbers[i] - numbers[j]) < threshold {\n                return true\n            }\n        }\n    }\n    return false\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Check if in given array of numbers, are any two numbers closer to each other than\n/// given threshold.\n/// >>> has_close_elements(numbers: [1.0, 2.0, 3.0], threshold: 0.5)\n/// false\n/// >>> has_close_elements(numbers: [1.0, 2.8, 3.0, 4.0, 5.0, 2.0], threshold: 0.3)\n/// true\n\n### Signature\nfunc has_close_elements(numbers: [Double], threshold: Double) -> Bool {",
+    "timestamp": "2025-10-27T18:58:13.868412",
+    "response_time": "5.00",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 1,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc separate_paren_groups(paren_string: String) -> [String] {\n    var result: [String] = []\n    var currentGroup: String = \"\"\n    var balance: Int = 0\n    \n    for char in paren_string {\n        if char == \" \" {\n            continue\n        }\n        \n        currentGroup.append(char)\n        \n        if char == \"(\" {\n            balance += 1\n        } else if char == \")\" {\n            balance -= 1\n        }\n        \n        if balance == 0 && !currentGroup.isEmpty {\n            result.append(currentGroup)\n            currentGroup = \"\"\n        }\n    }\n    \n    return result\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n/// separate those group into separate strings and return the array of those.\n/// Separate groups are balanced (each open brace is properly closed) and not nested within each other\n/// Ignore any spaces in the input string.\n/// >>> separate_paren_groups(paren_string: \"( ) (( )) (( )( ))\")\n/// [\"()\", \"(())\", \"(()())\"]\n\n### Signature\nfunc separate_paren_groups(paren_string: String) -> [String] {",
+    "timestamp": "2025-10-27T18:58:20.259087",
+    "response_time": "6.38",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 2,
+    "solution": "===START===\nimport Foundation\n\nfunc truncate_number(number: Double) -> Double {\n    let integerPart = floor(number)\n    let decimalPart = number - integerPart\n    return decimalPart\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a positive floating point number, it can be decomposed into\n/// and integer part (largest integer smaller than given number) and decimals\n/// (leftover part always smaller than 1).\n/// Return the decimal part of the number.\n/// >>> truncate_number(number: 3.5)\n/// 0.5\n\n### Signature\nfunc truncate_number(number: Double) -> Double {",
+    "timestamp": "2025-10-27T18:58:22.335112",
+    "response_time": "2.07",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 3,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc below_zero(operations: [Int]) -> Bool {\n    var balance = 0\n    for operation in operations {\n        balance += operation\n        if balance < 0 {\n            return true\n        }\n    }\n    return false\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You're given an array of deposit and withdrawal operations on a bank account that starts with\n/// zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n/// at that point function should return true. Otherwise it should return false.\n/// >>> below_zero(operations: [1, 2, 3])\n/// false\n/// >>> below_zero(operations: [1, 2, -4, 5])\n/// true\n\n### Signature\nfunc below_zero(operations: [Int]) -> Bool {",
+    "timestamp": "2025-10-27T18:58:25.331483",
+    "response_time": "2.99",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 4,
+    "solution": "===START===\nimport Foundation\n\nfunc mean_absolute_deviation(numbers: [Double]) -> Double {\n    guard !numbers.isEmpty else { return 0.0 }\n    \n    let mean = numbers.reduce(0, +) / Double(numbers.count)\n    let deviations = numbers.map { abs($0 - mean) }\n    let mad = deviations.reduce(0, +) / Double(deviations.count)\n    \n    return mad\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// For a given array of input numbers, calculate Mean Absolute Deviation\n/// around the mean of this dataset.\n/// Mean Absolute Deviation is the average absolute difference between each\n/// element and a centerpoint (mean in this case):\n/// MAD = average | x - x_mean |\n/// >>> mean_absolute_deviation(numbers: [1.0, 2.0, 3.0, 4.0])\n/// 1.0\n\n### Signature\nfunc mean_absolute_deviation(numbers: [Double]) -> Double {",
+    "timestamp": "2025-10-27T18:58:29.377353",
+    "response_time": "4.04",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 5,
+    "solution": "===START===\n```swift\nfunc intersperse(numbers: [Int], delimeter: Int) -> [Int] {\n    guard !numbers.isEmpty else { return [] }\n    \n    var result: [Int] = []\n    for (index, number) in numbers.enumerated() {\n        result.append(number)\n        if index < numbers.count - 1 {\n            result.append(delimeter)\n        }\n    }\n    return result\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Insert a number 'delimeter' between every two consecutive elements of input array `numbers'\n/// >>> intersperse(numbers: [] as [Int], delimeter: 4)\n/// [] as [Int]\n/// >>> intersperse(numbers: [1, 2, 3], delimeter: 4)\n/// [1, 4, 2, 4, 3]\n\n### Signature\nfunc intersperse(numbers: [Int], delimeter: Int) -> [Int] {",
+    "timestamp": "2025-10-27T18:58:33.547438",
+    "response_time": "4.17",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 6,
+    "solution": "===START===\nimport Foundation\n\nfunc parse_nested_parens(paren_string: String) -> [Int] {\n    let groups = paren_string.split(separator: \" \")\n    var nestingLevels: [Int] = []\n    \n    for group in groups {\n        var maxDepth = 0\n        var currentDepth = 0\n        \n        for char in group {\n            if char == \"(\" {\n                currentDepth += 1\n                if currentDepth > maxDepth {\n                    maxDepth = currentDepth\n                }\n            } else if char == \")\" {\n                currentDepth -= 1\n            }\n        }\n        \n        nestingLevels.append(maxDepth)\n    }\n    \n    return nestingLevels\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n/// For each of the group, output the deepest level of nesting of parentheses.\n/// E.g. (()()) has maximum two levels of nesting while ((())) has three.\n/// >>> parse_nested_parens(paren_string: \"(()()) ((())) () ((())()())\")\n/// [2, 3, 1, 3]\n\n### Signature\nfunc parse_nested_parens(paren_string: String) -> [Int] {",
+    "timestamp": "2025-10-27T18:58:39.781031",
+    "response_time": "6.23",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 7,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc filter_by_substring(strings: [String], substring: String) -> [String] {\n    return strings.filter { $0.contains(substring) }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Filter an input array of strings only for ones that contain given substring\n/// >>> filter_by_substring(strings: [] as [String], substring: \"a\")\n/// [] as [String]\n/// >>> filter_by_substring(strings: [\"abc\", \"bacd\", \"cde\", \"array\"], substring: \"a\")\n/// [\"abc\", \"bacd\", \"array\"]\n\n### Signature\nfunc filter_by_substring(strings: [String], substring: String) -> [String] {",
+    "timestamp": "2025-10-27T18:58:41.994358",
+    "response_time": "2.21",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 8,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc sum_product(numbers: [Int]) -> (Int, Int) {\n    let sum = numbers.reduce(0, +)\n    let product = numbers.reduce(1, *)\n    return (sum, product)\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// For a given array of integers, return a tuple consisting of a sum and a product of all the integers in an array.\n/// Empty sum should be equal to 0 and empty product should be equal to 1.\n/// >>> sum_product(numbers: [] as [Int])\n/// (0, 1)\n/// >>> sum_product(numbers: [1, 2, 3, 4])\n/// (10, 24)\n\n### Signature\nfunc sum_product(numbers: [Int]) -> (Int, Int) {",
+    "timestamp": "2025-10-27T18:58:44.713444",
+    "response_time": "2.72",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 9,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc rolling_max(numbers: [Int]) -> [Int] {\n    guard !numbers.isEmpty else { return [] }\n    \n    var result = [numbers[0]]\n    var currentMax = numbers[0]\n    \n    for number in numbers.dropFirst() {\n        if number > currentMax {\n            currentMax = number\n        }\n        result.append(currentMax)\n    }\n    \n    return result\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// From a given array of integers, generate an array of rolling maximum element found until given moment\n/// in the sequence.\n/// >>> rolling_max(numbers: [1, 2, 3, 2, 3, 4, 2])\n/// [1, 2, 3, 3, 3, 4, 4]\n\n### Signature\nfunc rolling_max(numbers: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T18:58:49.057736",
+    "response_time": "4.34",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 10,
+    "solution": "===START===\nimport Foundation\n\nfunc make_palindrome(string: String) -> String {\n    if string.isEmpty {\n        return \"\"\n    }\n    \n    func isPalindrome(_ s: String) -> Bool {\n        return s == String(s.reversed())\n    }\n    \n    var longestPalindromicSuffixLength = 0\n    for i in stride(from: string.count, through: 0, by: -1) {\n        let suffix = String(string.suffix(i))\n        if isPalindrome(suffix) {\n            longestPalindromicSuffixLength = i\n            break\n        }\n    }\n    \n    let prefix = String(string.prefix(string.count - longestPalindromicSuffixLength))\n    let reversedPrefix = String(prefix.reversed())\n    \n    return string + reversedPrefix\n}\n\n// Test cases\nprint(make_palindrome(string: \"\")) // \"\"\nprint(make_palindrome(string: \"cat\")) // \"catac\"\nprint(make_palindrome(string: \"cata\")) // \"catac\"\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Find the shortest palindrome that begins with a supplied string.\n/// Algorithm idea is simple:\n/// - Find the longest postfix of supplied string that is a palindrome.\n/// - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n/// >>> make_palindrome(string: \"\")\n/// \"\"\n/// >>> make_palindrome(string: \"cat\")\n/// \"catac\"\n/// >>> make_palindrome(string: \"cata\")\n/// \"catac\"\n\n### Signature\nfunc make_palindrome(string: String) -> String {",
+    "timestamp": "2025-10-27T18:58:58.081118",
+    "response_time": "9.02",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 11,
+    "solution": "===START===\nimport Foundation\n\nfunc string_xor(a: String, b: String) -> String {\n    let maxLength = max(a.count, b.count)\n    let aPadded = String(repeating: \"0\", count: maxLength - a.count) + a\n    let bPadded = String(repeating: \"0\", count: maxLength - b.count) + b\n    \n    var result = \"\"\n    \n    for (charA, charB) in zip(aPadded, bPadded) {\n        if charA == charB {\n            result.append(\"0\")\n        } else {\n            result.append(\"1\")\n        }\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Input are two strings a and b consisting only of 1s and 0s.\n/// Perform binary XOR on these inputs and return result also as a string.\n/// >>> string_xor(a: \"010\", b: \"110\")\n/// \"100\"\n\n### Signature\nfunc string_xor(a: String, b: String) -> String {",
+    "timestamp": "2025-10-27T18:59:04.254413",
+    "response_time": "6.17",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 12,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc longest(strings: [String]) -> String? {\n    guard !strings.isEmpty else {\n        return nil\n    }\n    \n    var longestString = strings[0]\n    \n    for string in strings {\n        if string.count > longestString.count {\n            longestString = string\n        }\n    }\n    \n    return longestString\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Out of array of strings, return the longest one. Return the first one in case of multiple\n/// strings of the same length. Return nil in case the input array is empty.\n/// >>> longest(strings: [] as [String])\n/// nil\n/// >>> longest(strings: [\"a\", \"b\", \"c\"])\n/// \"a\"\n/// >>> longest(strings: [\"a\", \"bb\", \"ccc\"])\n/// \"ccc\"\n\n### Signature\nfunc longest(strings: [String]) -> String? {",
+    "timestamp": "2025-10-27T18:59:07.953022",
+    "response_time": "3.69",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 13,
+    "solution": "===START===\nimport Foundation\n\nfunc greatest_common_divisor(a: Int, b: Int) -> Int {\n    var a = a\n    var b = b\n    while b != 0 {\n        let temp = b\n        b = a % b\n        a = temp\n    }\n    return abs(a)\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return a greatest common divisor of two integers a and b\n/// >>> greatest_common_divisor(a: 3, b: 5)\n/// 1\n/// >>> greatest_common_divisor(a: 25, b: 15)\n/// 5\n\n### Signature\nfunc greatest_common_divisor(a: Int, b: Int) -> Int {",
+    "timestamp": "2025-10-27T18:59:11.171494",
+    "response_time": "3.22",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 14,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc all_prefixes(string: String) -> [String] {\n    var prefixes: [String] = []\n    for i in 1...string.count {\n        let index = string.index(string.startIndex, offsetBy: i)\n        prefixes.append(String(string[..<index]))\n    }\n    return prefixes\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return array of all prefixes from shortest to longest of the input string\n/// >>> all_prefixes(string: \"abc\")\n/// [\"a\", \"ab\", \"abc\"]\n\n### Signature\nfunc all_prefixes(string: String) -> [String] {",
+    "timestamp": "2025-10-27T18:59:14.719096",
+    "response_time": "3.54",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 15,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc string_sequence(n: Int) -> String {\n    return (0...n).map { String($0) }.joined(separator: \" \")\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n/// >>> string_sequence(n: 0)\n/// \"0\"\n/// >>> string_sequence(n: 5)\n/// \"0 1 2 3 4 5\"\n\n### Signature\nfunc string_sequence(n: Int) -> String {",
+    "timestamp": "2025-10-27T18:59:16.957703",
+    "response_time": "2.23",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 16,
+    "solution": "===START===\nimport Foundation\n\nfunc count_distinct_characters(string: String) -> Int {\n    let lowercasedString = string.lowercased()\n    let characterSet = Set(lowercasedString)\n    return characterSet.count\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a string, find out how many distinct characters (regardless of case) does it consist of\n/// >>> count_distinct_characters(string: \"xyzXYZ\")\n/// 3\n/// >>> count_distinct_characters(string: \"Jerry\")\n/// 4\n\n### Signature\nfunc count_distinct_characters(string: String) -> Int {",
+    "timestamp": "2025-10-27T18:59:19.316721",
+    "response_time": "2.36",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 17,
+    "solution": "===START===\nimport Foundation\n\nfunc parse_music(music_string: String) -> [Int] {\n    let notes = music_string.split(separator: \" \")\n    var beats: [Int] = []\n    \n    for note in notes {\n        switch String(note) {\n        case \"o\":\n            beats.append(4)\n        case \"o|\":\n            beats.append(2)\n        case \".|\":\n            beats.append(1)\n        default:\n            break\n        }\n    }\n    \n    return beats\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Input to this function is a string representing musical notes in a special ASCII format.\n/// Your task is to parse this string and return array of integers corresponding to how many beats does each\n/// not last.\n/// Here is a legend:\n/// 'o' - whole note, lasts four beats\n/// 'o|' - half note, lasts two beats\n/// '.|' - quater note, lasts one beat\n/// >>> parse_music(music_string: \"o o| .| o| o| .| .| .| .| o o\")\n/// [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n\n### Signature\nfunc parse_music(music_string: String) -> [Int] {",
+    "timestamp": "2025-10-27T18:59:24.087568",
+    "response_time": "4.77",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 18,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc how_many_times(string: String, substring: String) -> Int {\n    guard !substring.isEmpty else { return 0 }\n    \n    var count = 0\n    var index = string.startIndex\n    \n    while let range = string.range(of: substring, range: index..<string.endIndex) {\n        count += 1\n        index = range.lowerBound.advanced(by: 1)\n    }\n    \n    return count\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Find how many times a given substring can be found in the original string. Count overlaping cases.\n/// >>> how_many_times(string: \"\", substring: \"a\")\n/// 0\n/// >>> how_many_times(string: \"aaa\", substring: \"a\")\n/// 3\n/// >>> how_many_times(string: \"aaaa\", substring: \"aa\")\n/// 3\n\n### Signature\nfunc how_many_times(string: String, substring: String) -> Int {",
+    "timestamp": "2025-10-27T18:59:28.707013",
+    "response_time": "4.61",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 19,
+    "solution": "===START===\nimport Foundation\n\nfunc sort_numbers(numbers: String) -> String {\n    let numberWords = [\"zero\", \"one\", \"two\", \"three\", \"four\", \"five\", \"six\", \"seven\", \"eight\", \"nine\"]\n    let numberDict = Dictionary(uniqueKeysWithValues: zip(numberWords, 0...9))\n    \n    let sortedNumbers = numbers.split(separator: \" \")\n        .compactMap { numberDict[$0] }\n        .sorted()\n        .compactMap { numberWords.firstIndex(of: numberWords[$0]) }\n        .map { numberWords[$0] }\n    \n    return sortedNumbers.joined(separator: \" \")\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Input is a space-delimited string of numberals from 'zero' to 'nine'.\n/// Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n/// Return the string with numbers sorted from smallest to largest\n/// >>> sort_numbers(numbers: \"three one five\")\n/// \"one three five\"\n\n### Signature\nfunc sort_numbers(numbers: String) -> String {",
+    "timestamp": "2025-10-27T18:59:34.896815",
+    "response_time": "6.19",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 20,
+    "solution": "===START===\nimport Foundation\n\nfunc find_closest_elements(numbers: [Double]) -> (Double, Double) {\n    guard numbers.count >= 2 else {\n        fatalError(\"Array must contain at least two elements\")\n    }\n    \n    var sortedNumbers = numbers.sorted()\n    var minDifference = Double.greatestFiniteMagnitude\n    var closestPair: (Double, Double) = (0.0, 0.0)\n    \n    for i in 0..<sortedNumbers.count - 1 {\n        let difference = sortedNumbers[i + 1] - sortedNumbers[i]\n        if difference < minDifference {\n            minDifference = difference\n            closestPair = (sortedNumbers[i], sortedNumbers[i + 1])\n        }\n    }\n    \n    return closestPair\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// From a supplied array of numbers (of length at least two) select and return two that are the closest to each\n/// other and return them in order (smaller number, larger number).\n/// >>> find_closest_elements(numbers: [1.0, 2.0, 3.0, 4.0, 5.0, 2.2])\n/// (2.0, 2.2)\n/// >>> find_closest_elements(numbers: [1.0, 2.0, 3.0, 4.0, 5.0, 2.0])\n/// (2.0, 2.0)\n\n### Signature\nfunc find_closest_elements(numbers: [Double]) -> (Double, Double) {",
+    "timestamp": "2025-10-27T18:59:41.916665",
+    "response_time": "7.02",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 21,
+    "solution": "===START===\nimport Foundation\n\nfunc rescale_to_unit(numbers: [Double]) -> [Double] {\n    guard let minNumber = numbers.min(), let maxNumber = numbers.max(), minNumber != maxNumber else {\n        return numbers\n    }\n    \n    return numbers.map { ($0 - minNumber) / (maxNumber - minNumber) }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given array of numbers (of at least two elements), apply a linear transform to that array,\n/// such that the smallest number will become 0 and the largest will become 1\n/// >>> rescale_to_unit(numbers: [1.0, 2.0, 3.0, 4.0, 5.0])\n/// [0.0, 0.25, 0.5, 0.75, 1.0]\n\n### Signature\nfunc rescale_to_unit(numbers: [Double]) -> [Double] {",
+    "timestamp": "2025-10-27T18:59:45.331525",
+    "response_time": "3.41",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 22,
+    "solution": "===START===\nimport Foundation\n\nfunc filter_integers(values: [AnyHashable]) -> [Int] {\n    return values.compactMap { $0 as? Int }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Filter given array of any swiftthon values only for integers\n/// >>> filter_integers(values: [\"a\", 3.14, 5])\n/// [5]\n/// >>> filter_integers(values: [1, 2, 3, \"abc\", [:] as [AnyHashable : AnyHashable], [] as [AnyHashable]])\n/// [1, 2, 3]\n\n### Signature\nfunc filter_integers(values: [AnyHashable]) -> [Int] {",
+    "timestamp": "2025-10-27T18:59:47.274973",
+    "response_time": "1.93",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 23,
+    "solution": "===START===\n```swift\nfunc strlen(string: String) -> Int {\n    return string.count\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return length of given string\n/// >>> strlen(string: \"\")\n/// 0\n/// >>> strlen(string: \"abc\")\n/// 3\n\n### Signature\nfunc strlen(string: String) -> Int {",
+    "timestamp": "2025-10-27T18:59:48.629478",
+    "response_time": "1.35",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 24,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc largest_divisor(n: Int) -> Int {\n    for i in stride(from: n - 1, through: 1, by: -1) {\n        if n % i == 0 {\n            return i\n        }\n    }\n    return 1 // This line should never be reached for n > 1\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// For a given number n, find the largest number that divides n evenly, smaller than n\n/// >>> largest_divisor(n: 15)\n/// 5\n\n### Signature\nfunc largest_divisor(n: Int) -> Int {",
+    "timestamp": "2025-10-27T18:59:52.392864",
+    "response_time": "3.75",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 25,
+    "solution": "===START===\nimport Foundation\n\nfunc factorize(n: Int) -> [Int] {\n    var number = n\n    var factors: [Int] = []\n    var divisor = 2\n    \n    while number > 1 {\n        while number % divisor == 0 {\n            factors.append(divisor)\n            number /= divisor\n        }\n        divisor += 1\n    }\n    \n    return factors\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return array of prime factors of given integer in the order from smallest to largest.\n/// Each of the factors should be arrayed number of times corresponding to how many times it appeares in factorization.\n/// Input number should be equal to the product of all factors\n/// >>> factorize(n: 8)\n/// [2, 2, 2]\n/// >>> factorize(n: 25)\n/// [5, 5]\n/// >>> factorize(n: 70)\n/// [2, 5, 7]\n\n### Signature\nfunc factorize(n: Int) -> [Int] {",
+    "timestamp": "2025-10-27T18:59:56.313130",
+    "response_time": "3.92",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 26,
+    "solution": "===START===\nimport Foundation\n\nfunc remove_duplicates(numbers: [Int]) -> [Int] {\n    var countDict = [Int: Int]()\n    var result = [Int]()\n    \n    // Count occurrences of each number\n    for number in numbers {\n        countDict[number, default: 0] += 1\n    }\n    \n    // Add numbers that occur only once to the result\n    for number in numbers {\n        if countDict[number] == 1 {\n            result.append(number)\n        }\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// From an array of integers, remove all elements that occur more than once.\n/// Keep order of elements left the same as in the input.\n/// >>> remove_duplicates(numbers: [1, 2, 3, 2, 4])\n/// [1, 3, 4]\n\n### Signature\nfunc remove_duplicates(numbers: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:00:01.421448",
+    "response_time": "5.10",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 27,
+    "solution": "===START===\nimport Foundation\n\nfunc flip_case(string: String) -> String {\n    var result = \"\"\n    for char in string {\n        if char.isLowercase {\n            result.append(char.uppercased())\n        } else if char.isUppercase {\n            result.append(char.lowercased())\n        } else {\n            result.append(char)\n        }\n    }\n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n/// >>> flip_case(string: \"Hello\")\n/// \"hELLO\"\n\n### Signature\nfunc flip_case(string: String) -> String {",
+    "timestamp": "2025-10-27T19:00:05.052459",
+    "response_time": "3.62",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 28,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc concatenate(strings: [String]) -> String {\n    return strings.joined()\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Concatenate array of strings into a single string\n/// >>> concatenate(strings: [] as [String])\n/// \"\"\n/// >>> concatenate(strings: [\"a\", \"b\", \"c\"])\n/// \"abc\"\n\n### Signature\nfunc concatenate(strings: [String]) -> String {",
+    "timestamp": "2025-10-27T19:00:06.644905",
+    "response_time": "1.59",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 29,
+    "solution": "===START===\nimport Foundation\n\nfunc filter_by_prefix(strings: [String], prefix: String) -> [String] {\n    return strings.filter { $0.hasPrefix(prefix) }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Filter an input array of strings only for ones that start with a given prefix.\n/// >>> filter_by_prefix(strings: [] as [String], prefix: \"a\")\n/// [] as [String]\n/// >>> filter_by_prefix(strings: [\"abc\", \"bcd\", \"cde\", \"array\"], prefix: \"a\")\n/// [\"abc\", \"array\"]\n\n### Signature\nfunc filter_by_prefix(strings: [String], prefix: String) -> [String] {",
+    "timestamp": "2025-10-27T19:00:08.603672",
+    "response_time": "1.96",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 30,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc get_positive(l: [Int]) -> [Int] {\n    return l.filter { $0 > 0 }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return only positive numbers in the array.\n/// >>> get_positive(l: [-1, 2, -4, 5, 6])\n/// [2, 5, 6]\n/// >>> get_positive(l: [5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n/// [5, 3, 2, 3, 9, 123, 1]\n\n### Signature\nfunc get_positive(l: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:00:10.509016",
+    "response_time": "1.90",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 31,
+    "solution": "===START===\nimport Foundation\n\nfunc is_prime(n: Int) -> Bool {\n    if n <= 1 {\n        return false\n    }\n    if n <= 3 {\n        return true\n    }\n    if n % 2 == 0 || n % 3 == 0 {\n        return false\n    }\n    var i = 5\n    while i * i <= n {\n        if n % i == 0 || n % (i + 2) == 0 {\n            return false\n        }\n        i += 6\n    }\n    return true\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return true if a given number is prime, and false otherwise.\n/// >>> is_prime(n: 6)\n/// false\n/// >>> is_prime(n: 101)\n/// true\n/// >>> is_prime(n: 11)\n/// true\n/// >>> is_prime(n: 13441)\n/// true\n/// >>> is_prime(n: 61)\n/// true\n/// >>> is_prime(n: 4)\n/// false\n/// >>> is_prime(n: 1)\n/// false\n\n### Signature\nfunc is_prime(n: Int) -> Bool {",
+    "timestamp": "2025-10-27T19:00:16.001331",
+    "response_time": "5.49",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 33,
+    "solution": "===START===\nimport Foundation\n\nfunc sort_third(l: [Int]) -> [Int] {\n    var result = l\n    let indicesToSort = l.indices.filter { $0 % 3 == 0 }\n    let valuesToSort = indicesToSort.map { l[$0] }.sorted()\n    \n    for (index, value) in zip(indicesToSort, valuesToSort) {\n        result[index] = value\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// This function takes an array l and returns an array l' such that\n/// l' is identical to l in the indicies that are not divisible by three, while its values at the indicies that are divisible by three are equal\n/// to the values of the corresponding indicies of l, but sorted.\n/// >>> sort_third(l: [1, 2, 3])\n/// [1, 2, 3]\n/// >>> sort_third(l: [5, 6, 3, 4, 8, 9, 2])\n/// [2, 6, 3, 4, 8, 9, 5]\n\n### Signature\nfunc sort_third(l: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:00:20.480844",
+    "response_time": "4.48",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 34,
+    "solution": "===START===\nimport Foundation\n\nfunc unique(l: [Int]) -> [Int] {\n    return Array(Set(l)).sorted()\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return sorted unique elements in an array\n/// >>> unique(l: [5, 3, 5, 2, 3, 3, 9, 0, 123])\n/// [0, 2, 3, 5, 9, 123]\n\n### Signature\nfunc unique(l: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:00:22.005268",
+    "response_time": "1.52",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 35,
+    "solution": "===START===\nimport Foundation\n\nfunc max_element(l: [Int]) -> Int {\n    guard !l.isEmpty else {\n        fatalError(\"Array must not be empty\")\n    }\n    \n    var max = l[0]\n    for element in l {\n        if element > max {\n            max = element\n        }\n    }\n    return max\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return maximum element in the array.\n/// >>> max_element(l: [1, 2, 3])\n/// 3\n/// >>> max_element(l: [5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n/// 123\n\n### Signature\nfunc max_element(l: [Int]) -> Int {",
+    "timestamp": "2025-10-27T19:00:25.367224",
+    "response_time": "3.36",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 36,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc fizz_buzz(n: Int) -> Int {\n    var count = 0\n    for i in 0..<n {\n        if i % 11 == 0 || i % 13 == 0 {\n            count += String(i).filter { $0 == \"7\" }.count\n        }\n    }\n    return count\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return the number of times the digit 7 appears in integers less than n which are divisible by 11 or 13.\n/// >>> fizz_buzz(n: 50)\n/// 0\n/// >>> fizz_buzz(n: 78)\n/// 2\n/// >>> fizz_buzz(n: 79)\n/// 3\n\n### Signature\nfunc fizz_buzz(n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:00:29.303427",
+    "response_time": "3.93",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 37,
+    "solution": "===START===\nimport Foundation\n\nfunc sort_even(l: [Int]) -> [Int] {\n    var evenIndicesValues = l.enumerated().compactMap { index, value in\n        index % 2 == 0 ? value : nil\n    }\n    evenIndicesValues.sort()\n    \n    var result = l\n    var evenIndex = 0\n    for index in 0..<result.count {\n        if index % 2 == 0 {\n            result[index] = evenIndicesValues[evenIndex]\n            evenIndex += 1\n        }\n    }\n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// This function takes an array l and returns an array l' such that\n/// l' is identical to l in the odd indicies, while its values at the even indicies are equal\n/// to the values of the even indicies of l, but sorted.\n/// >>> sort_even(l: [1, 2, 3])\n/// [1, 2, 3]\n/// >>> sort_even(l: [5, 6, 3, 4])\n/// [3, 6, 5, 4]\n\n### Signature\nfunc sort_even(l: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:00:34.778440",
+    "response_time": "5.47",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 39,
+    "solution": "===START===\nimport Foundation\n\nfunc prime_fib(n: Int) -> Int {\n    func isPrime(_ num: Int) -> Bool {\n        if num <= 1 { return false }\n        if num <= 3 { return true }\n        if num % 2 == 0 || num % 3 == 0 { return false }\n        var i = 5\n        while i * i <= num {\n            if num % i == 0 || num % (i + 2) == 0 { return false }\n            i += 6\n        }\n        return true\n    }\n    \n    func fibonacci(_ num: Int) -> Int {\n        var a = 0, b = 1\n        for _ in 0..<num {\n            let temp = a\n            a = b\n            b = temp + b\n        }\n        return a\n    }\n    \n    var count = 0\n    var i = 0\n    while true {\n        let fibNum = fibonacci(i)\n        if isPrime(fibNum) {\n            count += 1\n            if count == n {\n                return fibNum\n            }\n        }\n        i += 1\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// prime_fib returns n-th number that is a Fibonacci number and it's also prime.\n/// >>> prime_fib(n: 1)\n/// 2\n/// >>> prime_fib(n: 2)\n/// 3\n/// >>> prime_fib(n: 3)\n/// 5\n/// >>> prime_fib(n: 4)\n/// 13\n/// >>> prime_fib(n: 5)\n/// 89\n\n### Signature\nfunc prime_fib(n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:00:45.700707",
+    "response_time": "10.92",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 40,
+    "solution": "===START===\nimport Foundation\n\nfunc triples_sum_to_zero(l: [Int]) -> Bool {\n    let n = l.count\n    if n < 3 {\n        return false\n    }\n    \n    let sortedArray = l.sorted()\n    \n    for i in 0..<n-2 {\n        var left = i + 1\n        var right = n - 1\n        \n        while left < right {\n            let sum = sortedArray[i] + sortedArray[left] + sortedArray[right]\n            \n            if sum == 0 {\n                return true\n            } else if sum < 0 {\n                left += 1\n            } else {\n                right -= 1\n            }\n        }\n    }\n    \n    return false\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// triples_sum_to_zero takes an array of integers as an input.\n/// it returns true if there are three distinct elements in the array that\n/// sum to zero, and false otherwise.\n/// >>> triples_sum_to_zero(l: [1, 3, 5, 0])\n/// false\n/// >>> triples_sum_to_zero(l: [1, 3, -2, 1])\n/// true\n/// >>> triples_sum_to_zero(l: [1, 2, 3, 7])\n/// false\n/// >>> triples_sum_to_zero(l: [2, 4, -5, 3, 9, 7])\n/// true\n/// >>> triples_sum_to_zero(l: [1])\n/// false\n\n### Signature\nfunc triples_sum_to_zero(l: [Int]) -> Bool {",
+    "timestamp": "2025-10-27T19:00:52.578913",
+    "response_time": "6.87",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 41,
+    "solution": "===START===\n```swift\nfunc car_race_collision(n: Int) -> Int {\n    return n * n\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Imagine a road that's a perfectly straight infinitely long line.\n/// n cars are driving left to right;  simultaneously, a different set of n cars\n/// are driving right to left.   The two sets of cars start out being very far from\n/// each other.  All cars move in the same speed.  Two cars are said to collide\n/// when a car that's moving left to right hits a car that's moving right to left.\n/// However, the cars are infinitely sturdy and strong; as a result, they continue moving\n/// in their trajectory as if they did not collide.\n/// This function outputs the number of such collisions.\n\n### Signature\nfunc car_race_collision(n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:00:54.060933",
+    "response_time": "1.48",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 42,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc incr_list(l: [Int]) -> [Int] {\n    return l.map { $0 + 1 }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return array with elements incremented by 1.\n/// >>> incr_list(l: [1, 2, 3])\n/// [2, 3, 4]\n/// >>> incr_list(l: [5, 3, 5, 2, 3, 3, 9, 0, 123])\n/// [6, 4, 6, 3, 4, 4, 10, 1, 124]\n\n### Signature\nfunc incr_list(l: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:00:55.969217",
+    "response_time": "1.90",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 43,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc pairs_sum_to_zero(l: [Int]) -> Bool {\n    var seenNumbers = Set<Int>()\n    \n    for number in l {\n        if seenNumbers.contains(-number) {\n            return true\n        }\n        seenNumbers.insert(number)\n    }\n    \n    return false\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// pairs_sum_to_zero takes an array of integers as an input.\n/// it returns true if there are two distinct elements in the array that\n/// sum to zero, and false otherwise.\n/// >>> pairs_sum_to_zero(l: [1, 3, 5, 0])\n/// false\n/// >>> pairs_sum_to_zero(l: [1, 3, -2, 1])\n/// false\n/// >>> pairs_sum_to_zero(l: [1, 2, 3, 7])\n/// false\n/// >>> pairs_sum_to_zero(l: [2, 4, -5, 3, 5, 7])\n/// true\n/// >>> pairs_sum_to_zero(l: [1])\n/// false\n\n### Signature\nfunc pairs_sum_to_zero(l: [Int]) -> Bool {",
+    "timestamp": "2025-10-27T19:00:59.239426",
+    "response_time": "3.26",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 44,
+    "solution": "===START===\nimport Foundation\n\nfunc change_base(x: Int, base: Int) -> String {\n    var number = x\n    var result = \"\"\n    \n    while number > 0 {\n        let remainder = number % base\n        result = String(remainder) + result\n        number /= base\n    }\n    \n    return result.isEmpty ? \"0\" : result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Change numerical base of input number x to base.\n/// return string representation after the conversion.\n/// base numbers are less than 10.\n/// >>> change_base(x: 8, base: 3)\n/// \"22\"\n/// >>> change_base(x: 8, base: 2)\n/// \"1000\"\n/// >>> change_base(x: 7, base: 2)\n/// \"111\"\n\n### Signature\nfunc change_base(x: Int, base: Int) -> String {",
+    "timestamp": "2025-10-27T19:01:02.879222",
+    "response_time": "3.64",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 45,
+    "solution": "===START===\n```swift\nfunc triangle_area(a: Int, h: Int) -> Double {\n    return 0.5 * Double(a) * Double(h)\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given length of a side and high return area for a triangle.\n/// >>> triangle_area(a: 5, h: 3)\n/// 7.5\n\n### Signature\nfunc triangle_area(a: Int, h: Int) -> Double {",
+    "timestamp": "2025-10-27T19:01:04.809806",
+    "response_time": "1.93",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 46,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc fib4(n: Int) -> Int {\n    guard n >= 0 else { return 0 }\n    \n    if n == 0 || n == 1 || n == 3 {\n        return 0\n    } else if n == 2 {\n        return 2\n    }\n    \n    var fib4Numbers = [0, 0, 2, 0]\n    \n    for i in 4...n {\n        let nextValue = fib4Numbers[i-1] + fib4Numbers[i-2] + fib4Numbers[i-3] + fib4Numbers[i-4]\n        fib4Numbers.append(nextValue)\n    }\n    \n    return fib4Numbers[n]\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// The Fib4 number sequence is a sequence similar to the Fibbonacci sequnece that's defined as follows:\n/// fib4(0) -> 0\n/// fib4(1) -> 0\n/// fib4(2) -> 2\n/// fib4(3) -> 0\n/// fib4(n) -> fib4(n-1) + fib4(n-2) + fib4(n-3) + fib4(n-4).\n/// Please write a function to efficiently compute the n-th element of the fib4 number sequence.  Do not use recursion.\n/// >>> fib4(n: 5)\n/// 4\n/// >>> fib4(n: 6)\n/// 8\n/// >>> fib4(n: 7)\n/// 14\n\n### Signature\nfunc fib4(n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:01:11.862744",
+    "response_time": "7.05",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 47,
+    "solution": "===START===\nimport Foundation\n\nfunc median(l: [Int]) -> Double {\n    let sortedArray = l.sorted()\n    let count = sortedArray.count\n    if count % 2 == 1 {\n        return Double(sortedArray[count / 2])\n    } else {\n        let mid1 = sortedArray[count / 2 - 1]\n        let mid2 = sortedArray[count / 2]\n        return Double(mid1 + mid2) / 2.0\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return median of elements in the array l.\n/// >>> median(l: [3, 1, 2, 4, 5])\n/// 3\n/// >>> median(l: [-10, 4, 6, 1000, 10, 20])\n/// 15.0\n\n### Signature\nfunc median(l: [Int]) -> Double {",
+    "timestamp": "2025-10-27T19:01:16.544182",
+    "response_time": "4.68",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 48,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc is_palindrome(text: String) -> Bool {\n    let cleanedText = text.lowercased().filter { $0.isLetter }\n    return cleanedText == String(cleanedText.reversed())\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Checks if given string is a palindrome\n/// >>> is_palindrome(text: \"\")\n/// true\n/// >>> is_palindrome(text: \"aba\")\n/// true\n/// >>> is_palindrome(text: \"aaaaa\")\n/// true\n/// >>> is_palindrome(text: \"zbcd\")\n/// false\n\n### Signature\nfunc is_palindrome(text: String) -> Bool {",
+    "timestamp": "2025-10-27T19:01:19.081147",
+    "response_time": "2.53",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 49,
+    "solution": "===START===\nimport Foundation\n\nfunc modp(n: Int, p: Int) -> Int {\n    return Int(pow(Double(n), Double(p))) % p\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return 2^n modulo p (be aware of numerics).\n/// >>> modp(n: 3, p: 5)\n/// 3\n/// >>> modp(n: 1101, p: 101)\n/// 2\n/// >>> modp(n: 0, p: 101)\n/// 1\n/// >>> modp(n: 3, p: 11)\n/// 8\n/// >>> modp(n: 100, p: 101)\n/// 1\n\n### Signature\nfunc modp(n: Int, p: Int) -> Int {",
+    "timestamp": "2025-10-27T19:01:20.907306",
+    "response_time": "1.82",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 51,
+    "solution": "===START===\nimport Foundation\n\nfunc remove_vowels(text: String) -> String {\n    let vowels: Set<Character> = [\"a\", \"e\", \"i\", \"o\", \"u\", \"A\", \"E\", \"I\", \"O\", \"U\"]\n    return String(text.filter { !vowels.contains($0) })\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// remove_vowels is a function that takes string and returns string without vowels.\n/// >>> remove_vowels(text: \"\")\n/// \"\"\n/// >>> remove_vowels(text: \"abcdef\")\n/// \"bcdf\"\n/// >>> remove_vowels(text: \"aaaaa\")\n/// \"\"\n/// >>> remove_vowels(text: \"aaBAA\")\n/// \"B\"\n/// >>> remove_vowels(text: \"zbcd\")\n/// \"zbcd\"\n\n### Signature\nfunc remove_vowels(text: String) -> String {",
+    "timestamp": "2025-10-27T19:01:24.359924",
+    "response_time": "3.44",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 52,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc below_threshold(l: [Int], t: Int) -> Bool {\n    return l.allSatisfy { $0 < t }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return true if all numbers in the array l are below threshold t.\n/// >>> below_threshold(l: [1, 2, 4, 10], t: 100)\n/// true\n/// >>> below_threshold(l: [1, 20, 4, 10], t: 5)\n/// false\n\n### Signature\nfunc below_threshold(l: [Int], t: Int) -> Bool {",
+    "timestamp": "2025-10-27T19:01:26.443284",
+    "response_time": "2.08",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 53,
+    "solution": "===START===\n```swift\nfunc add(x: Int, y: Int) -> Int {\n    return x + y\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Add two numbers x and y\n/// >>> add(x: 2, y: 3)\n/// 5\n/// >>> add(x: 5, y: 7)\n/// 12\n\n### Signature\nfunc add(x: Int, y: Int) -> Int {",
+    "timestamp": "2025-10-27T19:01:28.137601",
+    "response_time": "1.69",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 54,
+    "solution": "===START===\nimport Foundation\n\nfunc same_chars(s0: String, s1: String) -> Bool {\n    let set0 = Set(s0)\n    let set1 = Set(s1)\n    return set0 == set1\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Check if two words have the same characters.\n/// >>> same_chars(s0: \"eabcdzzzz\", s1: \"dddzzzzzzzddeddabc\")\n/// true\n/// >>> same_chars(s0: \"abcd\", s1: \"dddddddabc\")\n/// true\n/// >>> same_chars(s0: \"dddddddabc\", s1: \"abcd\")\n/// true\n/// >>> same_chars(s0: \"eabcd\", s1: \"dddddddabc\")\n/// false\n/// >>> same_chars(s0: \"abcd\", s1: \"dddddddabce\")\n/// false\n/// >>> same_chars(s0: \"eabcdzzzz\", s1: \"dddzzzzzzzddddabc\")\n/// false\n\n### Signature\nfunc same_chars(s0: String, s1: String) -> Bool {",
+    "timestamp": "2025-10-27T19:01:30.593994",
+    "response_time": "2.45",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 55,
+    "solution": "===START===\n```swift\nfunc fib(n: Int) -> Int {\n    guard n > 0 else { return 0 }\n    var a = 0\n    var b = 1\n    for _ in 1..<n {\n        let temp = a + b\n        a = b\n        b = temp\n    }\n    return b\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return n-th Fibonacci number.\n/// >>> fib(n: 10)\n/// 55\n/// >>> fib(n: 1)\n/// 1\n/// >>> fib(n: 8)\n/// 21\n\n### Signature\nfunc fib(n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:01:34.236691",
+    "response_time": "3.64",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 56,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc correct_bracketing(brackets: String) -> Bool {\n    var balance = 0\n    for char in brackets {\n        if char == \"<\" {\n            balance += 1\n        } else if char == \">\" {\n            balance -= 1\n        }\n        if balance < 0 {\n            return false\n        }\n    }\n    return balance == 0\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// brackets is a string of \"<\" and \">\".\n/// return true if every opening bracket has a corresponding closing bracket.\n/// >>> correct_bracketing(brackets: \"<\")\n/// false\n/// >>> correct_bracketing(brackets: \"<>\")\n/// true\n/// >>> correct_bracketing(brackets: \"<<><>>\")\n/// true\n/// >>> correct_bracketing(brackets: \"><<>\")\n/// false\n\n### Signature\nfunc correct_bracketing(brackets: String) -> Bool {",
+    "timestamp": "2025-10-27T19:01:38.384991",
+    "response_time": "4.14",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 57,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc monotonic(l: [Int]) -> Bool {\n    if l.count <= 1 {\n        return true\n    }\n    \n    var isIncreasing = true\n    var isDecreasing = true\n    \n    for i in 1..<l.count {\n        if l[i] > l[i - 1] {\n            isDecreasing = false\n        }\n        if l[i] < l[i - 1] {\n            isIncreasing = false\n        }\n    }\n    \n    return isIncreasing || isDecreasing\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return true is array elements are monotonically increasing or decreasing.\n/// >>> monotonic(l: [1, 2, 4, 20])\n/// true\n/// >>> monotonic(l: [1, 20, 4, 10])\n/// false\n/// >>> monotonic(l: [4, 1, 0, -10])\n/// true\n\n### Signature\nfunc monotonic(l: [Int]) -> Bool {",
+    "timestamp": "2025-10-27T19:01:43.890084",
+    "response_time": "5.50",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 58,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc common(l1: [Int], l2: [Int]) -> [Int] {\n    let set1 = Set(l1)\n    let set2 = Set(l2)\n    let commonElements = set1.intersection(set2).sorted()\n    return commonElements\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return sorted unique common elements for two arrays.\n/// >>> common(l1: [1, 4, 3, 34, 653, 2, 5], l2: [5, 7, 1, 5, 9, 653, 121])\n/// [1, 5, 653]\n/// >>> common(l1: [5, 3, 2, 8], l2: [3, 2])\n/// [2, 3]\n\n### Signature\nfunc common(l1: [Int], l2: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:01:47.125856",
+    "response_time": "3.23",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 59,
+    "solution": "===START===\nimport Foundation\n\nfunc largest_prime_factor(n: Int) -> Int {\n    var number = n\n    var factor = 2\n    \n    while number > 1 {\n        if number % factor == 0 {\n            number /= factor\n        } else {\n            factor += 1\n        }\n    }\n    \n    return factor\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Return the largest prime factor of n. Assume n > 1 and is not a prime.\n/// >>> largest_prime_factor(n: 13195)\n/// 29\n/// >>> largest_prime_factor(n: 2048)\n/// 2\n\n### Signature\nfunc largest_prime_factor(n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:01:50.546526",
+    "response_time": "3.41",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 60,
+    "solution": "===START===\n```swift\nfunc sum_to_n(n: Int) -> Int {\n    return (n * (n + 1)) / 2\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// sum_to_n is a function that sums numbers from 1 to n.\n/// >>> sum_to_n(n: 30)\n/// 465\n/// >>> sum_to_n(n: 100)\n/// 5050\n/// >>> sum_to_n(n: 5)\n/// 15\n/// >>> sum_to_n(n: 10)\n/// 55\n/// >>> sum_to_n(n: 1)\n/// 1\n\n### Signature\nfunc sum_to_n(n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:01:52.434622",
+    "response_time": "1.88",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 61,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc correct_bracketing(brackets: String) -> Bool {\n    var balance = 0\n    for char in brackets {\n        if char == \"(\" {\n            balance += 1\n        } else if char == \")\" {\n            balance -= 1\n        }\n        if balance < 0 {\n            return false\n        }\n    }\n    return balance == 0\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// brackets is a string of \"(\" and \")\".\n/// return true if every opening bracket has a corresponding closing bracket.\n/// >>> correct_bracketing(brackets: \"(\")\n/// false\n/// >>> correct_bracketing(brackets: \"()\")\n/// true\n/// >>> correct_bracketing(brackets: \"(()())\")\n/// true\n/// >>> correct_bracketing(brackets: \")(()\")\n/// false\n\n### Signature\nfunc correct_bracketing(brackets: String) -> Bool {",
+    "timestamp": "2025-10-27T19:01:56.612211",
+    "response_time": "4.17",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 62,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc derivative(xs: [Int]) -> [Int] {\n    guard xs.count > 1 else { return [] }\n    return xs.enumerated().compactMap { index, value in\n        index > 0 ? value * index : nil\n    }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// xs represent coefficients of a polynomial.\n/// xs[0] + xs[1] * x + xs[2] * x^2 + ....\n/// Return derivative of this polynomial in the same form.\n/// >>> derivative(xs: [3, 1, 2, 4, 5])\n/// [1, 4, 12, 20]\n/// >>> derivative(xs: [1, 2, 3])\n/// [2, 6]\n\n### Signature\nfunc derivative(xs: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:01:59.705643",
+    "response_time": "3.09",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 63,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc fibfib(n: Int) -> Int {\n    guard n >= 0 else { return 0 }\n    \n    if n == 0 || n == 1 {\n        return 0\n    } else if n == 2 {\n        return 1\n    }\n    \n    var fibfibNumbers = [0, 0, 1]\n    \n    for i in 3...n {\n        let nextValue = fibfibNumbers[i-1] + fibfibNumbers[i-2] + fibfibNumbers[i-3]\n        fibfibNumbers.append(nextValue)\n    }\n    \n    return fibfibNumbers[n]\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// The FibFib number sequence is a sequence similar to the Fibbonacci sequnece that's defined as follows:\n/// fibfib(0) == 0\n/// fibfib(1) == 0\n/// fibfib(2) == 1\n/// fibfib(n) == fibfib(n-1) + fibfib(n-2) + fibfib(n-3).\n/// Please write a function to efficiently compute the n-th element of the fibfib number sequence.\n/// >>> fibfib(n: 1)\n/// 0\n/// >>> fibfib(n: 5)\n/// 4\n/// >>> fibfib(n: 8)\n/// 24\n\n### Signature\nfunc fibfib(n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:02:06.048045",
+    "response_time": "6.34",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 64,
+    "solution": "===START===\nimport Foundation\n\nfunc vowels_count(s: String) -> Int {\n    let vowels: Set<Character> = [\"a\", \"e\", \"i\", \"o\", \"u\"]\n    var count = 0\n    \n    for (index, char) in s.lowercased().enumerated() {\n        if vowels.contains(char) {\n            count += 1\n        } else if char == \"y\" && index == s.count - 1 {\n            count += 1\n        }\n    }\n    \n    return count\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function vowels_count which takes a string representing\n/// a word as input and returns the number of vowels in the string.\n/// Vowels in this case are 'a', 'e', 'i', 'o', 'u'. Here, 'y' is also a\n/// vowel, but only when it is at the end of the given word.\n/// Example:\n/// >>> vowels_count(s: \"abcde\")\n/// 2\n/// >>> vowels_count(s: \"ACEDY\")\n/// 3\n\n### Signature\nfunc vowels_count(s: String) -> Int {",
+    "timestamp": "2025-10-27T19:02:11.021346",
+    "response_time": "4.97",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 65,
+    "solution": "===START===\nimport Foundation\n\nfunc circular_shift(x: Int, shift: Int) -> String {\n    let digits = String(x)\n    let count = digits.count\n    \n    if shift >= count {\n        return String(digits.reversed())\n    }\n    \n    let shiftIndex = count - shift\n    let startIndex = digits.index(digits.startIndex, offsetBy: shiftIndex)\n    let endIndex = digits.endIndex\n    \n    let shiftedPart = digits[startIndex..<endIndex]\n    let remainingPart = digits[digits.startIndex..<startIndex]\n    \n    return shiftedPart + remainingPart\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Circular shift the digits of the integer x, shift the digits right by shift\n/// and return the result as a string.\n/// If shift > number of digits, return digits reversed.\n/// >>> circular_shift(x: 12, shift: 1)\n/// \"21\"\n/// >>> circular_shift(x: 12, shift: 2)\n/// \"12\"\n\n### Signature\nfunc circular_shift(x: Int, shift: Int) -> String {",
+    "timestamp": "2025-10-27T19:02:16.437016",
+    "response_time": "5.41",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 66,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc digitSum(s: String) -> Int {\n    return s.filter { $0.isUppercase }.reduce(0) { $0 + Int($1.asciiValue ?? 0) }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Task\n/// Write a function that takes a string as input and returns the sum of the upper characters only'\n/// ASCII codes.\n/// Examples:\n/// >>> digitSum(s: \"\")\n/// 0\n/// >>> digitSum(s: \"abAB\")\n/// 131\n/// >>> digitSum(s: \"abcCd\")\n/// 67\n/// >>> digitSum(s: \"helloE\")\n/// 69\n/// >>> digitSum(s: \"woArBld\")\n/// 131\n/// >>> digitSum(s: \"aAaaaXa\")\n/// 153\n\n### Signature\nfunc digitSum(s: String) -> Int {",
+    "timestamp": "2025-10-27T19:02:19.102112",
+    "response_time": "2.66",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 67,
+    "solution": "===START===\nimport Foundation\n\nfunc fruit_distribution(s: String, n: Int) -> Int {\n    let components = s.components(separatedBy: \" \")\n    guard components.count == 4 else { return 0 }\n    \n    if let apples = Int(components[0]), let oranges = Int(components[3]) {\n        return n - (apples + oranges)\n    }\n    \n    return 0\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// In this task, you will be given a string that represents a number of apples and oranges \n/// that are distributed in a basket of fruit this basket contains \n/// apples, oranges, and mango fruits. Given the string that represents the total number of \n/// the oranges and apples and an integer that represent the total number of the fruits \n/// in the basket return the number of the mango fruits in the basket.\n/// for examble:\n/// >>> fruit_distribution(s: \"5 apples and 6 oranges\", n: 19)\n/// 8\n/// >>> fruit_distribution(s: \"0 apples and 1 oranges\", n: 3)\n/// 2\n/// >>> fruit_distribution(s: \"2 apples and 3 oranges\", n: 100)\n/// 95\n/// >>> fruit_distribution(s: \"100 apples and 1 oranges\", n: 120)\n/// 19\n\n### Signature\nfunc fruit_distribution(s: String, n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:02:23.082610",
+    "response_time": "3.98",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 68,
+    "solution": "===START===\n```swift\nfunc pluck(arr: [Int]) -> [Int] {\n    var smallestEvenValue: Int? = nil\n    var smallestIndex: Int? = nil\n    \n    for (index, value) in arr.enumerated() {\n        if value % 2 == 0 { // Check if the value is even\n            if smallestEvenValue == nil || value < smallestEvenValue! {\n                smallestEvenValue = value\n                smallestIndex = index\n            }\n        }\n    }\n    \n    if let value = smallestEvenValue, let index = smallestIndex {\n        return [value, index]\n    } else {\n        return []\n    }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// \"Given an array representing a branch of a tree that has non-negative integer nodes\n/// your task is to pluck one of the nodes and return it.\n/// The plucked node should be the node with the smallest even value.\n/// If multiple nodes with the same smallest even value are found return the node that has smallest index.\n/// The plucked node should be returned in an array, [ smalest_value, its index ],\n/// If there are no even values or the given array is empty, return [].\n/// Example 1:\n/// >>> pluck(arr: [4, 2, 3])\n/// [2, 1]\n/// Explanation: 2 has the smallest even value, and 2 has the smallest index.\n/// Example 2:\n/// >>> pluck(arr: [1, 2, 3])\n/// [2, 1]\n/// Explanation: 2 has the smallest even value, and 2 has the smallest index.\n/// Example 3:\n/// >>> pluck(arr: [] as [Int])\n/// [] as [Int]\n/// Example 4:\n/// >>> pluck(arr: [5, 0, 3, 0, 4, 2])\n/// [0, 1]\n/// Explanation: 0 is the smallest value, but  there are two zeros,\n/// so we will choose the first zero, which has the smallest index.\n/// Constraints:\n/// * 1 <= nodes.length <= 10000\n/// * 0 <= node.value\n\n### Signature\nfunc pluck(arr: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:02:29.448027",
+    "response_time": "6.36",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 69,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc search(lst: [Int]) -> Int {\n    var frequencyDict: [Int: Int] = [:]\n    \n    // Count the frequency of each integer in the array\n    for num in lst {\n        frequencyDict[num, default: 0] += 1\n    }\n    \n    // Find the greatest integer that meets the condition\n    var result = -1\n    for (num, frequency) in frequencyDict {\n        if num > 0 && frequency >= num {\n            result = max(result, num)\n        }\n    }\n    \n    return result\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given a non-empty array of positive integers. Return the greatest integer that is greater than \n/// zero, and has a frequency greater than or equal to the value of the integer itself. \n/// The frequency of an integer is the number of times it appears in the array.\n/// If no such a value exist, return -1.\n/// Examples:\n/// >>> search(lst: [4, 1, 2, 2, 3, 1])\n/// 2\n/// >>> search(lst: [1, 2, 2, 3, 3, 3, 4, 4, 4])\n/// 3\n/// >>> search(lst: [5, 5, 4, 4, 4])\n/// -1\n\n### Signature\nfunc search(lst: [Int]) -> Int {",
+    "timestamp": "2025-10-27T19:02:35.269577",
+    "response_time": "5.81",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 70,
+    "solution": "===START===\nimport Foundation\n\nfunc strange_sort_list(lst: [Int]) -> [Int] {\n    var sortedList = lst.sorted()\n    var result: [Int] = []\n    \n    while !sortedList.isEmpty {\n        if let minElement = sortedList.first {\n            result.append(minElement)\n            sortedList.removeFirst()\n        }\n        \n        if let maxElement = sortedList.last {\n            result.append(maxElement)\n            sortedList.removeLast()\n        }\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given array of integers, return array in strange order.\n/// Strange sorting, is when you start with the minimum value,\n/// then maximum of the remaining integers, then minimum and so on.\n/// Examples:\n/// >>> strange_sort_list(lst: [1, 2, 3, 4])\n/// [1, 4, 2, 3]\n/// >>> strange_sort_list(lst: [5, 5, 5, 5])\n/// [5, 5, 5, 5]\n/// >>> strange_sort_list(lst: [] as [Int])\n/// [] as [Int]\n\n### Signature\nfunc strange_sort_list(lst: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:02:39.988565",
+    "response_time": "4.71",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 71,
+    "solution": "===START===\nimport Foundation\n\nfunc triangle_area(a: Int, b: Int, c: Int) -> Double {\n    // Check if the sides form a valid triangle\n    if a + b > c && a + c > b && b + c > a {\n        // Calculate the semi-perimeter\n        let s = Double(a + b + c) / 2.0\n        // Calculate the area using Heron's formula\n        let area = sqrt(s * (s - Double(a)) * (s - Double(b)) * (s - Double(c)))\n        // Return the area rounded to 2 decimal points\n        return round(area * 100) / 100\n    } else {\n        // Return -1 if the sides do not form a valid triangle\n        return -1\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given the lengths of the three sides of a triangle. Return the area of\n/// the triangle rounded to 2 decimal points if the three sides form a valid triangle. \n/// Otherwise return -1\n/// Three sides make a valid triangle when the sum of any two sides is greater \n/// than the third side.\n/// Example:\n/// >>> triangle_area(a: 3, b: 4, c: 5)\n/// 6.0\n/// >>> triangle_area(a: 1, b: 2, c: 10)\n/// -1\n\n### Signature\nfunc triangle_area(a: Int, b: Int, c: Int) -> Double {",
+    "timestamp": "2025-10-27T19:02:47.724631",
+    "response_time": "7.73",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 72,
+    "solution": "===START===\nimport Foundation\n\nfunc will_it_fly(q: [Int], w: Int) -> Bool {\n    let isBalanced = q == q.reversed()\n    let sum = q.reduce(0, +)\n    return isBalanced && sum <= w\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that returns true if the object q will fly, and false otherwise.\n/// The object q will fly if it's balanced (it is a palindromic array) and the sum of its elements is less than or equal the maximum possible weight w.\n/// Example:\n/// >>> will_it_fly(q: [1, 2], w: 5)\n/// false\n/// # 1+2 is less than the maximum possible weight, but it's unbalanced.\n/// >>> will_it_fly(q: [3, 2, 3], w: 1)\n/// false\n/// # it's balanced, but 3+2+3 is more than the maximum possible weight.\n/// >>> will_it_fly(q: [3, 2, 3], w: 9)\n/// true\n/// # 3+2+3 is less than the maximum possible weight, and it's balanced.\n/// >>> will_it_fly(q: [3], w: 5)\n/// true\n/// # 3 is less than the maximum possible weight, and it's balanced.\n\n### Signature\nfunc will_it_fly(q: [Int], w: Int) -> Bool {",
+    "timestamp": "2025-10-27T19:02:50.541741",
+    "response_time": "2.80",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 73,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc smallest_change(arr: [Int]) -> Int {\n    var changes = 0\n    let n = arr.count\n    for i in 0..<n / 2 {\n        if arr[i] != arr[n - i - 1] {\n            changes += 1\n        }\n    }\n    return changes\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given an array arr of integers, find the minimum number of elements that\n/// need to be changed to make the array palindromic. A palindromic array is an array that\n/// is read the same backwards and forwards. In one change, you can change one element to any other element.\n/// For example:\n/// >>> smallest_change(arr: [1, 2, 3, 5, 4, 7, 9, 6])\n/// 4\n/// >>> smallest_change(arr: [1, 2, 3, 4, 3, 2, 2])\n/// 1\n/// >>> smallest_change(arr: [1, 2, 3, 2, 1])\n/// 0\n\n### Signature\nfunc smallest_change(arr: [Int]) -> Int {",
+    "timestamp": "2025-10-27T19:02:54.307002",
+    "response_time": "3.76",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 74,
+    "solution": "===START===\n```swift\nfunc total_match(lst1: [String], lst2: [String]) -> [String] {\n    let totalChars1 = lst1.reduce(0) { $0 + $1.count }\n    let totalChars2 = lst2.reduce(0) { $0 + $1.count }\n    \n    if totalChars1 < totalChars2 {\n        return lst1\n    } else {\n        return lst2\n    }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that accepts two arrays of strings and returns the array that has \n/// total number of chars in the all strings of the array less than the other array.\n/// if the two arrays have the same number of chars, return the first array.\n/// Examples\n/// >>> total_match(lst1: [] as [String], lst2: [] as [String])\n/// [] as [String]\n/// >>> total_match(lst1: [\"hi\", \"admin\"], lst2: [\"hI\", \"Hi\"])\n/// [\"hI\", \"Hi\"]\n/// >>> total_match(lst1: [\"hi\", \"admin\"], lst2: [\"hi\", \"hi\", \"admin\", \"project\"])\n/// [\"hi\", \"admin\"]\n/// >>> total_match(lst1: [\"hi\", \"admin\"], lst2: [\"hI\", \"hi\", \"hi\"])\n/// [\"hI\", \"hi\", \"hi\"]\n/// >>> total_match(lst1: [\"4\"], lst2: [\"1\", \"2\", \"3\", \"4\", \"5\"])\n/// [\"4\"]\n\n### Signature\nfunc total_match(lst1: [String], lst2: [String]) -> [String] {",
+    "timestamp": "2025-10-27T19:02:58.758885",
+    "response_time": "4.45",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 75,
+    "solution": "===START===\nimport Foundation\n\nfunc is_multiply_prime(a: Int) -> Bool {\n    guard a < 100 else { return false }\n    \n    func isPrime(_ num: Int) -> Bool {\n        if num <= 1 { return false }\n        if num <= 3 { return true }\n        if num % 2 == 0 || num % 3 == 0 { return false }\n        for i in stride(from: 5, through: Int(sqrt(Double(num))), by: 6) {\n            if num % i == 0 || num % (i + 2) == 0 { return false }\n        }\n        return true\n    }\n    \n    var count = 0\n    for i in 2...a {\n        if a % i == 0 && isPrime(i) {\n            count += 1\n            if count > 3 {\n                return false\n            }\n        }\n    }\n    \n    return count == 3\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that returns true if the given number is the multiplication of 3 prime numbers\n/// and false otherwise.\n/// Knowing that (a) is less then 100. \n/// Example:\n/// >>> is_multiply_prime(a: 30)\n/// true\n/// 30 = 2 * 3 * 5\n\n### Signature\nfunc is_multiply_prime(a: Int) -> Bool {",
+    "timestamp": "2025-10-27T19:03:07.734330",
+    "response_time": "8.97",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 76,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc is_simple_power(x: Int, n: Int) -> Bool {\n    guard n > 1 else {\n        return x == 1\n    }\n    \n    var current = 1\n    while current < x {\n        current *= n\n    }\n    \n    return current == x\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Your task is to write a function that returns true if a number x is a simple\n/// power of n and false in other cases.\n/// x is a simple power of n if n**int=x\n/// For example:\n/// >>> is_simple_power(x: 1, n: 4)\n/// true\n/// >>> is_simple_power(x: 2, n: 2)\n/// true\n/// >>> is_simple_power(x: 8, n: 2)\n/// true\n/// >>> is_simple_power(x: 3, n: 2)\n/// false\n/// >>> is_simple_power(x: 3, n: 1)\n/// false\n/// >>> is_simple_power(x: 5, n: 3)\n/// false\n\n### Signature\nfunc is_simple_power(x: Int, n: Int) -> Bool {",
+    "timestamp": "2025-10-27T19:03:11.206563",
+    "response_time": "3.46",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 77,
+    "solution": "===START===\nimport Foundation\n\nfunc iscube(a: Int) -> Bool {\n    if a == 0 {\n        return true\n    }\n    \n    let absA = abs(a)\n    let cubeRoot = Int(pow(Double(absA), 1.0 / 3.0))\n    \n    return cubeRoot * cubeRoot * cubeRoot == absA\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes an integer a and returns true \n/// if this ingeger is a cube of some integer number.\n/// Note: you may assume the input is always valid.\n/// Examples:\n/// >>> iscube(a: 1)\n/// true\n/// >>> iscube(a: 2)\n/// false\n/// >>> iscube(a: -1)\n/// true\n/// >>> iscube(a: 64)\n/// true\n/// >>> iscube(a: 0)\n/// true\n/// >>> iscube(a: 180)\n/// false\n\n### Signature\nfunc iscube(a: Int) -> Bool {",
+    "timestamp": "2025-10-27T19:03:14.809781",
+    "response_time": "3.60",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 78,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc hex_key(num: String) -> Int {\n    let primeHexDigits: Set<Character> = [\"2\", \"3\", \"5\", \"7\", \"B\", \"D\"]\n    var count = 0\n    \n    for digit in num {\n        if primeHexDigits.contains(digit) {\n            count += 1\n        }\n    }\n    \n    return count\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You have been tasked to write a function that receives \n/// a hexadecimal number as a string and counts the number of hexadecimal \n/// digits that are primes (prime number, or a prime, is a natural number \n/// greater than 1 that is not a product of two smaller natural numbers).\n/// Hexadecimal digits are 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E, F.\n/// Prime numbers are 2, 3, 5, 7, 11, 13, 17,...\n/// So you have to determine a number of the following digits: 2, 3, 5, 7, \n/// B (=decimal 11), D (=decimal 13).\n/// Note: you may assume the input is always correct or empty string, \n/// and symbols A,B,C,D,E,F are always uppercase.\n/// Examples:\n/// >>> hex_key(num: \"AB\")\n/// 1\n/// >>> hex_key(num: \"1077E\")\n/// 2\n/// >>> hex_key(num: \"ABED1A33\")\n/// 4\n/// >>> hex_key(num: \"123456789ABCDEF0\")\n/// 6\n/// >>> hex_key(num: \"2020\")\n/// 2\n\n### Signature\nfunc hex_key(num: String) -> Int {",
+    "timestamp": "2025-10-27T19:03:19.134175",
+    "response_time": "4.31",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 79,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc decimal_to_binary(decimal: Int) -> String {\n    let binaryString = String(decimal, radix: 2)\n    return \"db\" + binaryString + \"db\"\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You will be given a number in decimal form and your task is to convert it to\n/// binary format. The function should return a string, with each character representing a binary\n/// number. Each character in the string will be '0' or '1'.\n/// There will be an extra couple of characters 'db' at the beginning and at the end of the string.\n/// The extra characters are there to help with the format.\n/// Examples:\n/// >>> decimal_to_binary(decimal: 15)\n/// \"db1111db\"\n/// >>> decimal_to_binary(decimal: 32)\n/// \"db100000db\"\n\n### Signature\nfunc decimal_to_binary(decimal: Int) -> String {",
+    "timestamp": "2025-10-27T19:03:21.556344",
+    "response_time": "2.42",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 80,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc is_happy(s: String) -> Bool {\n    guard s.count >= 3 else {\n        return false\n    }\n    \n    let characters = Array(s)\n    \n    for i in 0...(characters.count - 3) {\n        if characters[i] == characters[i + 1] || characters[i] == characters[i + 2] || characters[i + 1] == characters[i + 2] {\n            return false\n        }\n    }\n    \n    return true\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given a string s.\n/// Your task is to check if the string is hapswift or not.\n/// A string is hapswift if its length is at least 3 and every 3 consecutive letters are distinct\n/// For example:\n/// >>> is_happy(s: \"a\")\n/// false\n/// >>> is_happy(s: \"aa\")\n/// false\n/// >>> is_happy(s: \"abcd\")\n/// true\n/// >>> is_happy(s: \"aabb\")\n/// false\n/// >>> is_happy(s: \"adb\")\n/// true\n/// >>> is_happy(s: \"xyy\")\n/// false\n\n### Signature\nfunc is_happy(s: String) -> Bool {",
+    "timestamp": "2025-10-27T19:03:26.761976",
+    "response_time": "5.20",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b",
+    "dataset_row_id": 81,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc numerical_letter_grade(grades: [Double]) -> [String] {\n    return grades.map { gpa in\n        switch gpa {\n        case 4.0:\n            return \"A+\"\n        case 3.7..<4.0:\n            return \"A\"\n        case 3.3..<3.7:\n            return \"A-\"\n        case 3.0..<3.3:\n            return \"B+\"\n        case 2.7..<3.0:\n            return \"B\"\n        case 2.3..<2.7:\n            return \"B-\"\n        case 2.0..<2.3:\n            return \"C+\"\n        case 1.7..<2.0:\n            return \"C\"\n        case 1.3..<1.7:\n            return \"C-\"\n        case 1.0..<1.3:\n            return \"D+\"\n        case 0.7..<1.0:\n            return \"D\"\n        case 0.0..<0.7:\n            return \"D-\"\n        default:\n            return \"E\"\n        }\n    }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// It is the last week of the semester and the teacher has to give the grades\n/// to students. The teacher has been making her own algorithm for grading.\n/// The only problem is, she has lost the code she used for grading.\n/// She has given you an array of GPAs for some students and you have to write \n/// a function that can output an array of letter grades using the following table:\n/// GPA       |    Letter grade\n/// 4.0                A+\n/// > 3.7                A \n/// > 3.3                A- \n/// > 3.0                B+\n/// > 2.7                B \n/// > 2.3                B-\n/// > 2.0                C+\n/// > 1.7                C\n/// > 1.3                C-\n/// > 1.0                D+ \n/// > 0.7                D \n/// > 0.0                D-\n/// 0.0                E\n/// Example:\n/// >>> numerical_letter_grade(grades: [4.0, 3, 1.7, 2, 3.5])\n/// [\"A+\", \"B\", \"C-\", \"C\", \"A-\"]\n\n### Signature\nfunc numerical_letter_grade(grades: [Double]) -> [String] {",
+    "timestamp": "2025-10-27T19:03:37.774922",
+    "response_time": "11.01",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 82,
+    "solution": "===START===\nimport Foundation\n\nfunc prime_length(string: String) -> Bool {\n    let length = string.count\n    if length < 2 { return false }\n    for i in 2..<length {\n        if length % i == 0 {\n            return false\n        }\n    }\n    return true\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes a string and returns true if the string\n/// length is a prime number or false otherwise\n/// Examples\n/// >>> prime_length(string: \"Hello\")\n/// true\n/// >>> prime_length(string: \"abcdcba\")\n/// true\n/// >>> prime_length(string: \"kittens\")\n/// true\n/// >>> prime_length(string: \"orange\")\n/// false\n\n### Signature\nfunc prime_length(string: String) -> Bool {",
+    "timestamp": "2025-10-27T19:32:09.683673",
+    "response_time": "4.48",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 83,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc starts_one_ends(n: Int) -> Int {\n    if n == 1 {\n        return 1 // Only the number 1 itself\n    }\n    \n    // Count of numbers starting with 1: 10^(n-1)\n    let startWithOne = Int(pow(10.0, Double(n - 1)))\n    \n    // Count of numbers ending with 1: 10^(n-1)\n    let endWithOne = Int(pow(10.0, Double(n - 1)))\n    \n    // Count of numbers both starting and ending with 1: 10^(n-2)\n    let startAndEndWithOne = Int(pow(10.0, Double(n - 2)))\n    \n    // Total count = startWithOne + endWithOne - startAndEndWithOne\n    return startWithOne + endWithOne - startAndEndWithOne\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a positive integer n, return the count of the numbers of n-digit\n/// positive integers that start or end with 1.\n\n### Signature\nfunc starts_one_ends(n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:32:18.294202",
+    "response_time": "8.60",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 84,
+    "solution": "===START===\nimport Foundation\n\nfunc solve(N: Int) -> String {\n    let sumOfDigits = String(N).compactMap { $0.wholeNumberValue }.reduce(0, +)\n    return String(sumOfDigits, radix: 2)\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a positive integer N, return the total sum of its digits in binary.\n/// Example\n/// >>> solve(N: 1000)\n/// \"1\"\n/// >>> solve(N: 150)\n/// \"110\"\n/// >>> solve(N: 147)\n/// \"1100\"\n/// Variables:\n/// @N integer\n/// Constraints: 0 \u2264 N \u2264 10000.\n/// Output:\n/// a string of binary number\n\n### Signature\nfunc solve(N: Int) -> String {",
+    "timestamp": "2025-10-27T19:32:20.856108",
+    "response_time": "2.52",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 85,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc add(lst: [Int]) -> Int {\n    var sum = 0\n    for (index, value) in lst.enumerated() {\n        if index % 2 != 0 && value % 2 == 0 {\n            sum += value\n        }\n    }\n    return sum\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a non-empty array of integers lst. add the even elements that are at odd indices..\n/// Examples:\n/// >>> add(lst: [4, 2, 6, 7])\n/// 2\n\n### Signature\nfunc add(lst: [Int]) -> Int {",
+    "timestamp": "2025-10-27T19:32:24.238583",
+    "response_time": "3.38",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 86,
+    "solution": "===START===\nimport Foundation\n\nfunc anti_shuffle(s: String) -> String {\n    return s.split(separator: \" \").map { word in\n        String(word.sorted())\n    }.joined(separator: \" \")\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes a string and returns an ordered version of it.\n/// Ordered version of string, is a string where all words (separated by space)\n/// are replaced by a new word where all the characters arranged in\n/// ascending order based on ascii value.\n/// Note: You should keep the order of words and blank spaces in the sentence.\n/// For example:\n/// >>> anti_shuffle(s: \"Hi\")\n/// \"Hi\"\n/// >>> anti_shuffle(s: \"hello\")\n/// \"ehllo\"\n/// >>> anti_shuffle(s: \"Hello World!!!\")\n/// \"Hello !!!Wdlor\"\n\n### Signature\nfunc anti_shuffle(s: String) -> String {",
+    "timestamp": "2025-10-27T19:32:26.376568",
+    "response_time": "2.13",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 87,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc get_row(lst: [[Int]], x: Int) -> [(Int, Int)] {\n    var coordinates: [(Int, Int)] = []\n    \n    for (rowIndex, row) in lst.enumerated() {\n        for (colIndex, value) in row.enumerated() where value == x {\n            coordinates.append((rowIndex, colIndex))\n        }\n    }\n    \n    // Sort by row in ascending order, and by column in descending order within each row\n    coordinates.sort { (a, b) -> Bool in\n        if a.0 == b.0 {\n            return a.1 > b.1\n        }\n        return a.0 < b.0\n    }\n    \n    return coordinates\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given a 2 dimensional data, as a nested arrays,\n/// which is similar to matrix, however, unlike matrices,\n/// each row may contain a different number of columns.\n/// Given lst, and integer x, find integers x in the array,\n/// and return array of tuples, [(x1, y1), (x2, y2) ...] such that\n/// each tuple is a coordinate - (row, columns), starting with 0.\n/// Sort coordinates initially by rows in ascending order.\n/// Also, sort coordinates of the row by columns in descending order.\n/// Examples:\n/// >>> get_row(lst: [[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 1, 6], [1, 2, 3, 4, 5, 1]], x: 1)\n/// [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n/// >>> get_row(lst: [] as [[Int]], x: 1)\n/// [] as [(Int, Int)]\n/// >>> get_row(lst: [[] as [Int], [1], [1, 2, 3]], x: 3)\n/// [(2, 2)]\n\n### Signature\nfunc get_row(lst: [[Int]], x: Int) -> [(Int, Int)] {",
+    "timestamp": "2025-10-27T19:32:33.355951",
+    "response_time": "6.97",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 88,
+    "solution": "===START===\nimport Foundation\n\nfunc sort_array(array: [Int]) -> [Int] {\n    guard !array.isEmpty else { return array }\n    \n    let sum = array.first! + array.last!\n    if sum % 2 == 0 {\n        return array.sorted(by: >)\n    } else {\n        return array.sorted(by: <)\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given an array of non-negative integers, return a coswift of the given array after sorting,\n/// you will sort the given array in ascending order if the sum( first index value, last index value) is odd,\n/// or sort it in descending order if the sum( first index value, last index value) is even.\n/// Note:\n/// * don't change the given array.\n/// Examples:\n/// >>> sort_array(array: [] as [Int])\n/// [] as [Int]\n/// >>> sort_array(array: [5])\n/// [5]\n/// >>> sort_array(array: [2, 4, 3, 0, 1, 5])\n/// [0, 1, 2, 3, 4, 5]\n/// >>> sort_array(array: [2, 4, 3, 0, 1, 5, 6])\n/// [6, 5, 4, 3, 2, 1, 0]\n\n### Signature\nfunc sort_array(array: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:32:36.729725",
+    "response_time": "3.37",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 89,
+    "solution": "===START===\nimport Foundation\n\nfunc encrypt(s: String) -> String {\n    let shift = 2 * 2 // The alphabet should be rotated by 4 places\n    let a = UnicodeScalar(\"a\").value\n    let z = UnicodeScalar(\"z\").value\n    \n    return s.map { char in\n        if let asciiValue = char.asciiValue {\n            let shiftedValue = asciiValue + UInt8(shift)\n            if shiftedValue > z {\n                return Character(UnicodeScalar(a + (shiftedValue - z - 1))!)\n            } else {\n                return Character(UnicodeScalar(shiftedValue)!)\n            }\n        } else {\n            return char\n        }\n    }.joined()\n}\n\n// Test cases\nprint(encrypt(s: \"hi\")) // \"lm\"\nprint(encrypt(s: \"asdfghjkl\")) // \"ewhjklnop\"\nprint(encrypt(s: \"gf\")) // \"kj\"\nprint(encrypt(s: \"et\")) // \"ix\"\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Create a function encrypt that takes a string as an argument and\n/// returns a string encrypted with the alphabet being rotated. \n/// The alphabet should be rotated in a manner such that the letters \n/// shift down by two multiplied to two places.\n/// For example:\n/// >>> encrypt(s: \"hi\")\n/// \"lm\"\n/// >>> encrypt(s: \"asdfghjkl\")\n/// \"ewhjklnop\"\n/// >>> encrypt(s: \"gf\")\n/// \"kj\"\n/// >>> encrypt(s: \"et\")\n/// \"ix\"\n\n### Signature\nfunc encrypt(s: String) -> String {",
+    "timestamp": "2025-10-27T19:32:45.383088",
+    "response_time": "8.65",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 90,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc next_smallest(lst: [Int]) -> Int? {\n    guard lst.count > 1 else {\n        return nil\n    }\n    \n    var sortedList = lst.sorted()\n    var smallest = sortedList[0]\n    \n    for num in sortedList {\n        if num > smallest {\n            return num\n        }\n    }\n    \n    return nil\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given an array of integers.\n/// Write a function next_smallest() that returns the 2nd smallest element of the array.\n/// Return nil if there is no such element.\n/// >>> next_smallest(lst: [1, 2, 3, 4, 5])\n/// 2\n/// >>> next_smallest(lst: [5, 1, 4, 3, 2])\n/// 2\n/// >>> next_smallest(lst: [] as [Int])\n/// nil\n/// >>> next_smallest(lst: [1, 1])\n/// nil\n\n### Signature\nfunc next_smallest(lst: [Int]) -> Int? {",
+    "timestamp": "2025-10-27T19:32:49.215617",
+    "response_time": "3.82",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 91,
+    "solution": "===START===\nimport Foundation\n\nfunc is_bored(S: String) -> Int {\n    let sentences = S.split(separator: CharacterSet(charactersIn: \".!?\"))\n    let boredomCount = sentences.filter { sentence in\n        sentence.trimmingCharacters(in: .whitespaces).hasPrefix(\"I\")\n    }.count\n    return boredomCount\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You'll be given a string of words, and your task is to count the number\n/// of boredoms. A boredom is a sentence that starts with the word \"I\".\n/// Sentences are delimited by '.', '?' or '!'.\n/// For example:\n/// >>> is_bored(S: \"Hello world\")\n/// 0\n/// >>> is_bored(S: \"The sky is blue. The sun is shining. I love this weather\")\n/// 1\n\n### Signature\nfunc is_bored(S: String) -> Int {",
+    "timestamp": "2025-10-27T19:32:52.542226",
+    "response_time": "3.32",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 92,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc any_int(x: Double, y: Double, z: Double) -> Bool {\n    // Check if all numbers are integers\n    guard x.isInt, y.isInt, z.isInt else {\n        return false\n    }\n    \n    // Check if one of the numbers is equal to the sum of the other two\n    return x == y + z || y == x + z || z == x + y\n}\n\nextension Double {\n    var isInt: Bool {\n        return self.truncatingRemainder(dividingBy: 1) == 0\n    }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Create a function that takes 3 numbers.\n/// Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n/// Returns false in any other cases.\n/// Examples\n/// >>> any_int(x: 5, y: 2, z: 7)\n/// true\n/// >>> any_int(x: 3, y: 2, z: 2)\n/// false\n/// >>> any_int(x: 3, y: -2, z: 1)\n/// true\n/// >>> any_int(x: 3.6, y: -2.2, z: 2)\n/// false\n\n### Signature\nfunc any_int(x: Double, y: Double, z: Double) -> Bool {",
+    "timestamp": "2025-10-27T19:32:58.338873",
+    "response_time": "5.79",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 93,
+    "solution": "===START===\nimport Foundation\n\nfunc encode(message: String) -> String {\n    let vowels: Set<Character> = [\"a\", \"e\", \"i\", \"o\", \"u\", \"A\", \"E\", \"I\", \"O\", \"U\"]\n    let alphabet = \"abcdefghijklmnopqrstuvwxyz\"\n    \n    return message.map { char in\n        if vowels.contains(char) {\n            if let index = alphabet.firstIndex(of: char.lowercased()) {\n                let newIndex = (index + 2) % alphabet.count\n                let newChar = alphabet[newIndex]\n                return char.isUppercase ? newChar.uppercased() : newChar\n            }\n        }\n        return char.isUppercase ? char.lowercased() : char.uppercased()\n    }.joined()\n}\n\n// Test cases\nprint(encode(message: \"test\")) // \"TGST\"\nprint(encode(message: \"This is a message\")) // \"tHKS KS C MGSSCGG\"\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes a message, and encodes in such a \n/// way that it swaps case of all letters, replaces all vowels in \n/// the message with the letter that appears 2 places ahead of that \n/// vowel in the english alphabet. \n/// Assume only letters. \n/// Examples:\n/// >>> encode(message: \"test\")\n/// \"TGST\"\n/// >>> encode(message: \"This is a message\")\n/// \"tHKS KS C MGSSCGG\"\n\n### Signature\nfunc encode(message: String) -> String {",
+    "timestamp": "2025-10-27T19:33:06.837272",
+    "response_time": "8.49",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 94,
+    "solution": "===START===\nimport Foundation\n\nfunc skjkasdkd(lst: [Int]) -> Int {\n    func isPrime(_ num: Int) -> Bool {\n        if num <= 1 { return false }\n        if num <= 3 { return true }\n        if num % 2 == 0 || num % 3 == 0 { return false }\n        var i = 5\n        while i * i <= num {\n            if num % i == 0 || num % (i + 2) == 0 { return false }\n            i += 6\n        }\n        return true\n    }\n    \n    func sumOfDigits(_ num: Int) -> Int {\n        return String(num).compactMap { $0.wholeNumberValue }.reduce(0, +)\n    }\n    \n    let largestPrime = lst.filter { isPrime($0) }.max() ?? 0\n    return sumOfDigits(largestPrime)\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given an array of integers.\n/// You need to find the largest prime value and return the sum of its digits.\n/// Examples:\n/// >>> skjkasdkd(lst: [0, 3, 2, 1, 3, 5, 7, 4, 5, 5, 5, 2, 181, 32, 4, 32, 3, 2, 32, 324, 4, 3])\n/// 10\n/// >>> skjkasdkd(lst: [1, 0, 1, 8, 2, 4597, 2, 1, 3, 40, 1, 2, 1, 2, 4, 2, 5, 1])\n/// 25\n/// >>> skjkasdkd(lst: [1, 3, 1, 32, 5107, 34, 83278, 109, 163, 23, 2323, 32, 30, 1, 9, 3])\n/// 13\n/// >>> skjkasdkd(lst: [0, 724, 32, 71, 99, 32, 6, 0, 5, 91, 83, 0, 5, 6])\n/// 11\n/// >>> skjkasdkd(lst: [0, 81, 12, 3, 1, 21])\n/// 3\n/// >>> skjkasdkd(lst: [0, 8, 1, 2, 1, 7])\n/// 7\n\n### Signature\nfunc skjkasdkd(lst: [Int]) -> Int {",
+    "timestamp": "2025-10-27T19:33:15.205603",
+    "response_time": "8.36",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 96,
+    "solution": "===START===\nimport Foundation\n\nfunc count_up_to(n: Int) -> [Int] {\n    func isPrime(_ num: Int) -> Bool {\n        if num <= 1 { return false }\n        if num <= 3 { return true }\n        if num % 2 == 0 || num % 3 == 0 { return false }\n        var i = 5\n        while i * i <= num {\n            if num % i == 0 || num % (i + 2) == 0 { return false }\n            i += 6\n        }\n        return true\n    }\n    \n    var primes: [Int] = []\n    for num in 2..<n {\n        if isPrime(num) {\n            primes.append(num)\n        }\n    }\n    return primes\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Implement a function that takes an non-negative integer and returns an array of the first n\n/// integers that are prime numbers and less than n.\n/// for example:\n/// >>> count_up_to(n: 5)\n/// [2, 3]\n/// >>> count_up_to(n: 11)\n/// [2, 3, 5, 7]\n/// >>> count_up_to(n: 0)\n/// [] as [Int]\n/// >>> count_up_to(n: 20)\n/// [2, 3, 5, 7, 11, 13, 17, 19]\n/// >>> count_up_to(n: 1)\n/// [] as [Int]\n/// >>> count_up_to(n: 18)\n/// [2, 3, 5, 7, 11, 13, 17]\n\n### Signature\nfunc count_up_to(n: Int) -> [Int] {",
+    "timestamp": "2025-10-27T19:33:22.405135",
+    "response_time": "7.20",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 97,
+    "solution": "===START===\n```swift\nfunc multiply(a: Int, b: Int) -> Int {\n    let unitDigitA = abs(a) % 10\n    let unitDigitB = abs(b) % 10\n    return unitDigitA * unitDigitB\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Complete the function that takes two integers and returns \n/// the product of their unit digits.\n/// Assume the input is always valid.\n/// Examples:\n/// >>> multiply(a: 148, b: 412)\n/// 16\n/// >>> multiply(a: 19, b: 28)\n/// 72\n/// >>> multiply(a: 2020, b: 1851)\n/// 0\n/// >>> multiply(a: 14, b: -15)\n/// 20\n\n### Signature\nfunc multiply(a: Int, b: Int) -> Int {",
+    "timestamp": "2025-10-27T19:33:25.252809",
+    "response_time": "2.84",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 98,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc count_upper(s: String) -> Int {\n    let vowels: Set<Character> = [\"A\", \"E\", \"I\", \"O\", \"U\"]\n    var count = 0\n    \n    for (index, char) in s.enumerated() {\n        if index % 2 == 0 && vowels.contains(char) {\n            count += 1\n        }\n    }\n    \n    return count\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a string s, count the number of uppercase vowels in even indices.\n/// For example:\n/// >>> count_upper(s: \"aBCdEf\")\n/// 1\n/// >>> count_upper(s: \"abcdefg\")\n/// 0\n/// >>> count_upper(s: \"dBBE\")\n/// 0\n\n### Signature\nfunc count_upper(s: String) -> Int {",
+    "timestamp": "2025-10-27T19:33:29.561175",
+    "response_time": "4.30",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 99,
+    "solution": "===START===\nimport Foundation\n\nfunc closest_integer(value: String) -> Int {\n    guard let number = Double(value) else {\n        fatalError(\"Invalid input: \\(value) is not a valid number\")\n    }\n    \n    if number > 0 {\n        return Int(number.rounded())\n    } else {\n        return Int(number.rounded(.down))\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Create a function that takes a value (string) representing a number\n/// and returns the closest integer to it. If the number is equidistant\n/// from two integers, round it away from zero.\n/// Examples\n/// >>> closest_integer(value: \"10\")\n/// 10\n/// >>> closest_integer(value: \"15.3\")\n/// 15\n/// Note:\n/// Rounding away from zero means that if the given number is equidistant\n/// from two integers, the one you should return is the one that is the\n/// farthest from zero. For example closest_integer(\"14.5\") should\n/// return 15 and closest_integer(\"-14.5\") should return -15.\n\n### Signature\nfunc closest_integer(value: String) -> Int {",
+    "timestamp": "2025-10-27T19:33:32.961581",
+    "response_time": "3.39",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 100,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc make_a_pile(n: Int) -> [Int] {\n    var stones = [Int]()\n    var currentStones = n\n    \n    for _ in 0..<n {\n        stones.append(currentStones)\n        if n % 2 == 0 {\n            currentStones += 2\n        } else {\n            currentStones += 2\n        }\n    }\n    \n    return stones\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a positive integer n, you have to make a pile of n levels of stones.\n/// The first level has n stones.\n/// The number of stones in the next level is:\n/// - the next odd number if n is odd.\n/// - the next even number if n is even.\n/// Return the number of stones in each level in an array, where element at index\n/// i represents the number of stones in the level (i+1).\n/// Examples:\n/// >>> make_a_pile(n: 3)\n/// [3, 5, 7]\n\n### Signature\nfunc make_a_pile(n: Int) -> [Int] {",
+    "timestamp": "2025-10-27T19:33:37.248674",
+    "response_time": "4.28",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 101,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc words_string(s: String) -> [String] {\n    let delimiters = CharacterSet(charactersIn: \", \")\n    return s.components(separatedBy: delimiters).filter { !$0.isEmpty }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You will be given a string of words separated by commas or spaces. Your task is\n/// to split the string into words and return an array of the words.\n/// For example:\n/// >>> words_string(s: \"Hi, my name is John\")\n/// [\"Hi\", \"my\", \"name\", \"is\", \"John\"]\n/// >>> words_string(s: \"One, two, three, four, five, six\")\n/// [\"One\", \"two\", \"three\", \"four\", \"five\", \"six\"]\n\n### Signature\nfunc words_string(s: String) -> [String] {",
+    "timestamp": "2025-10-27T19:33:39.797503",
+    "response_time": "2.54",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 102,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc choose_num(x: Int, y: Int) -> Int {\n    if x > y {\n        return -1\n    }\n    \n    var largestEven = -1\n    for num in stride(from: y, through: x, by: -1) {\n        if num % 2 == 0 {\n            largestEven = num\n            break\n        }\n    }\n    \n    return largestEven\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// This function takes two positive numbers x and y and returns the\n/// biggest even integer number that is in the range [x, y] inclusive. If \n/// there's no such number, then the function should return -1.\n/// For example:\n/// >>> choose_num(x: 12, y: 15)\n/// 14\n/// >>> choose_num(x: 13, y: 12)\n/// -1\n\n### Signature\nfunc choose_num(x: Int, y: Int) -> Int {",
+    "timestamp": "2025-10-27T19:33:44.032953",
+    "response_time": "4.23",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 103,
+    "solution": "===START===\nimport Foundation\n\nfunc rounded_avg(n: Int, m: Int) -> Result<String, Int> {\n    if n > m {\n        return .failure(-1)\n    }\n    \n    let sum = (n...m).reduce(0, +)\n    let count = m - n + 1\n    let average = sum / count\n    \n    let roundedAverage = Int(round(Double(average)))\n    let binaryString = String(roundedAverage, radix: 2)\n    \n    return .success(\"0b\" + binaryString)\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nextension Int: Error {}\n/// You are given two positive integers n and m, and your task is to compute the\n/// average of the integers from n through m (including n and m). \n/// Round the answer to the nearest integer and convert that to binary.\n/// If n is greater than m, return -1.\n/// Example:\n/// >>> rounded_avg(n: 1, m: 5)\n/// .success(\"0b11\")\n/// >>> rounded_avg(n: 7, m: 5)\n/// .failure(-1)\n/// >>> rounded_avg(n: 10, m: 20)\n/// .success(\"0b1111\")\n/// >>> rounded_avg(n: 20, m: 33)\n/// .success(\"0b11010\")\n\n### Signature\nfunc rounded_avg(n: Int, m: Int) -> Result<String, Int> {",
+    "timestamp": "2025-10-27T19:33:49.020178",
+    "response_time": "4.98",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 104,
+    "solution": "===START===\nimport Foundation\n\nfunc unique_digits(x: [Int]) -> [Int] {\n    func hasNoEvenDigit(_ number: Int) -> Bool {\n        let digits = String(number)\n        for digit in digits {\n            if let digitInt = Int(String(digit)), digitInt % 2 == 0 {\n                return false\n            }\n        }\n        return true\n    }\n    \n    let filtered = x.filter(hasNoEvenDigit)\n    return filtered.sorted()\n}\n\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given an array of positive integers x. return a sorted array of all \n/// elements that hasn't any even digit.\n/// Note: Returned array should be sorted in increasing order.\n/// For example:\n/// >>> unique_digits(x: [15, 33, 1422, 1])\n/// [1, 15, 33]\n/// >>> unique_digits(x: [152, 323, 1422, 10])\n/// [] as [Int]\n\n### Signature\nfunc unique_digits(x: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:33:53.389483",
+    "response_time": "4.34",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 105,
+    "solution": "===START===\nimport Foundation\n\nfunc by_length(arr: [Int]) -> [String] {\n    let digitNames = [\"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\"]\n    \n    return arr\n        .filter { $0 >= 1 && $0 <= 9 }\n        .sorted()\n        .reversed()\n        .compactMap { digitNames[$0 - 1] }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given an array of integers, sort the integers that are between 1 and 9 inclusive,\n/// reverse the resulting array, and then replace each digit by its corresponding name from\n/// \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\".\n/// For example:\n/// >>> by_length(arr: [2, 1, 1, 4, 5, 8, 2, 3])\n/// [\"Eight\", \"Five\", \"Four\", \"Three\", \"Two\", \"Two\", \"One\", \"One\"]\n/// If the array is empty, return an empty array:\n/// >>> by_length(arr: [] as [Int])\n/// [] as [String]\n/// If the array has any strange number ignore it:\n/// >>> by_length(arr: [1, -1, 55])\n/// [\"One\"]\n\n### Signature\nfunc by_length(arr: [Int]) -> [String] {",
+    "timestamp": "2025-10-27T19:33:57.752410",
+    "response_time": "4.36",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 106,
+    "solution": "===START===\nimport Foundation\n\nfunc f(n: Int) -> [Int] {\n    var result = [Int]()\n    \n    for i in 1...n {\n        if i % 2 == 0 {\n            // Calculate factorial for even i\n            result.append(factorial(of: i))\n        } else {\n            // Calculate sum of numbers from 1 to i for odd i\n            result.append(sumUpTo(i))\n        }\n    }\n    \n    return result\n}\n\nfunc factorial(of number: Int) -> Int {\n    var product = 1\n    for i in 1...number {\n        product *= i\n    }\n    return product\n}\n\nfunc sumUpTo(_ number: Int) -> Int {\n    return (1...number).reduce(0, +)\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Implement the function f that takes n as a parameter,\n/// and returns an array of size n, such that the value of the element at index i is the factorial of i if i is even\n/// or the sum of numbers from 1 to i otherwise.\n/// i starts from 1.\n/// the factorial of i is the multiplication of the numbers from 1 to i (1 * 2 * ... * i).\n/// Example:\n/// >>> f(n: 5)\n/// [1, 2, 6, 24, 15]\n\n### Signature\nfunc f(n: Int) -> [Int] {",
+    "timestamp": "2025-10-27T19:34:04.830038",
+    "response_time": "7.07",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 107,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc even_odd_palindrome(n: Int) -> (Int, Int) {\n    var evenCount = 0\n    var oddCount = 0\n    \n    for i in 1...n {\n        if isPalindrome(number: i) {\n            if i % 2 == 0 {\n                evenCount += 1\n            } else {\n                oddCount += 1\n            }\n        }\n    }\n    \n    return (evenCount, oddCount)\n}\n\nfunc isPalindrome(number: Int) -> Bool {\n    let string = String(number)\n    let reversedString = String(string.reversed())\n    return string == reversedString\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a positive integer n, return a tuple that has the number of even and odd\n/// integer palindromes that fall within the range(1, n), inclusive.\n/// Example 1:\n/// >>> even_odd_palindrome(n: 3)\n/// (1, 2)\n/// Explanation:\n/// Integer palindrome are 1, 2, 3. one of them is even, and two of them are odd.\n/// Example 2:\n/// >>> even_odd_palindrome(n: 12)\n/// (4, 6)\n/// Explanation:\n/// Integer palindrome are 1, 2, 3, 4, 5, 6, 7, 8, 9, 11. four of them are even, and 6 of them are odd.\n/// Note:\n/// 1. 1 <= n <= 10^3\n/// 2. returned tuple has the number of even and odd integer palindromes respectively.\n\n### Signature\nfunc even_odd_palindrome(n: Int) -> (Int, Int) {",
+    "timestamp": "2025-10-27T19:34:10.945529",
+    "response_time": "6.07",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 108,
+    "solution": "===START===\nimport Foundation\n\nfunc count_nums(arr: [Int]) -> Int {\n    func sumOfDigits(_ num: Int) -> Int {\n        var n = num\n        var sum = 0\n        var isFirstDigit = true\n        \n        while n != 0 {\n            let digit = n % 10\n            if isFirstDigit && num < 0 {\n                sum += digit\n            } else {\n                sum += abs(digit)\n            }\n            n /= 10\n            isFirstDigit = false\n        }\n        \n        return sum\n    }\n    \n    return arr.filter { sumOfDigits($0) > 0 }.count\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function count_nums which takes an array of integers and returns\n/// the number of elements which has a sum of digits > 0.\n/// If a number is negative, then its first signed digit will be negative:\n/// e.g. -123 has signed digits -1, 2, and 3.\n/// >>> count_nums(arr: [] as [Int])\n/// 0\n/// >>> count_nums(arr: [-1, 11, -11])\n/// 1\n/// >>> count_nums(arr: [1, 1, 2])\n/// 3\n\n### Signature\nfunc count_nums(arr: [Int]) -> Int {",
+    "timestamp": "2025-10-27T19:34:16.807775",
+    "response_time": "5.86",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 109,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc move_one_ball(arr: [Int]) -> Bool {\n    if arr.isEmpty {\n        return true\n    }\n    \n    let n = arr.count\n    var count = 0\n    \n    for i in 1..<n {\n        if arr[i] < arr[i - 1] {\n            count += 1\n        }\n    }\n    \n    if arr[n - 1] > arr[0] {\n        count += 1\n    }\n    \n    return count <= 1\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// We have an array 'arr' of N integers arr[1], arr[2], ..., arr[N].The\n/// numbers in the array will be randomly ordered. Your task is to determine if\n/// it is possible to get an array sorted in non-decreasing order by performing \n/// the following operation on the given array:\n/// You are allowed to perform right shift operation any number of times.\n/// One right shift operation means shifting all elements of the array by one\n/// position in the right direction. The last element of the array will be moved to\n/// the starting position in the array i.e. 0th index. \n/// If it is possible to obtain the sorted array by performing the above operation\n/// then return true else return false.\n/// If the given array is empty then return true.\n/// Note: The given array is guaranteed to have unique elements.\n/// For Example:\n/// >>> move_one_ball(arr: [3, 4, 5, 1, 2])\n/// true\n/// Explanation: By performin 2 right shift operations, non-decreasing order can\n/// be achieved for the given array.\n/// >>> move_one_ball(arr: [3, 5, 4, 1, 2])\n/// false\n/// Explanation:It is not possible to get non-decreasing order for the given\n/// array by performing any number of right shift operations.\n\n### Signature\nfunc move_one_ball(arr: [Int]) -> Bool {",
+    "timestamp": "2025-10-27T19:34:21.767429",
+    "response_time": "4.95",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 110,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc exchange(lst1: [Int], lst2: [Int]) -> String {\n    // Check if lst1 already contains only even numbers\n    if lst1.allSatisfy({ $0 % 2 == 0 }) {\n        return \"YES\"\n    }\n    \n    // Check if there is at least one even number in lst2\n    if lst2.contains(where: { $0 % 2 == 0 }) {\n        return \"YES\"\n    }\n    \n    // If lst1 contains odd numbers and lst2 contains no even numbers, return \"NO\"\n    return \"NO\"\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// In this problem, you will implement a function that takes two arrays of numbers,\n/// and determines whether it is possible to perform an exchange of elements\n/// between them to make lst1 an array of only even numbers.\n/// There is no limit on the number of exchanged elements between lst1 and lst2.\n/// If it is possible to exchange elements between the lst1 and lst2 to make\n/// all the elements of lst1 to be even, return \"YES\".\n/// Otherwise, return \"NO\".\n/// For example:\n/// >>> exchange(lst1: [1, 2, 3, 4], lst2: [1, 2, 3, 4])\n/// \"YES\"\n/// >>> exchange(lst1: [1, 2, 3, 4], lst2: [1, 5, 3, 4])\n/// \"NO\"\n/// It is assumed that the input arrays will be non-empty.\n\n### Signature\nfunc exchange(lst1: [Int], lst2: [Int]) -> String {",
+    "timestamp": "2025-10-27T19:34:27.578367",
+    "response_time": "5.80",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 111,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc histogram(test: String) -> [String : Int] {\n    let letterCounts = test.split(separator: \" \").reduce(into: [String: Int]()) { counts, letter in\n        let letterString = String(letter)\n        counts[letterString, default: 0] += 1\n    }\n    \n    guard let maxCount = letterCounts.values.max() else {\n        return [:]\n    }\n    \n    return letterCounts.filter { $0.value == maxCount }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a string representing a space separated lowercase letters, return a dictionary\n/// of the letter with the most repetition and containing the corresponding count.\n/// If several letters have the same occurrence, return all of them.\n/// Example:\n/// >>> histogram(test: \"a b c\")\n/// [\"a\" : 1, \"b\" : 1, \"c\" : 1]\n/// >>> histogram(test: \"a b b a\")\n/// [\"a\" : 2, \"b\" : 2]\n/// >>> histogram(test: \"a b c a b\")\n/// [\"a\" : 2, \"b\" : 2]\n/// >>> histogram(test: \"b b b b a\")\n/// [\"b\" : 4]\n/// >>> histogram(test: \"\")\n/// [:] as [String : Int]\n\n### Signature\nfunc histogram(test: String) -> [String : Int] {",
+    "timestamp": "2025-10-27T19:34:32.586641",
+    "response_time": "5.00",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 112,
+    "solution": "===START===\nimport Foundation\n\nfunc reverse_delete(s: String, c: String) -> (String, Bool) {\n    let filteredString = s.filter { !c.contains($0) }\n    let isPalindrome = filteredString == String(filteredString.reversed())\n    return (filteredString, isPalindrome)\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Task\n/// We are given two strings s and c, you have to deleted all the characters in s that are equal to any character in c\n/// then check if the result string is palindrome.\n/// A string is called palindrome if it reads the same backward as forward.\n/// You should return a tuple containing the result string and true/false for the check.\n/// Example\n/// >>> reverse_delete(s: \"abcde\", c: \"ae\")\n/// (\"bcd\", false)\n/// >>> reverse_delete(s: \"abcdef\", c: \"b\")\n/// (\"acdef\", false)\n/// >>> reverse_delete(s: \"abcdedcba\", c: \"ab\")\n/// (\"cdedc\", true)\n\n### Signature\nfunc reverse_delete(s: String, c: String) -> (String, Bool) {",
+    "timestamp": "2025-10-27T19:34:35.570080",
+    "response_time": "2.94",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 113,
+    "solution": "===START===\nimport Foundation\n\nfunc odd_count(lst: [String]) -> [String] {\n    return lst.map { str in\n        let oddCount = str.filter { \"13579\".contains($0) }.count\n        return \"the number of odd elements \\(oddCount)n the str\\(oddCount)ng \\(oddCount) of the \\(oddCount)nput.\"\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given an array of strings, where each string consists of only digits, return an array.\n/// Each element i of the output should be \"the number of odd elements in the\n/// string i of the input.\" where all the i's should be replaced by the number\n/// of odd digits in the i'th string of the input.\n/// >>> odd_count(lst: [\"1234567\"])\n/// [\"the number of odd elements 4n the str4ng 4 of the 4nput.\"]\n/// >>> odd_count(lst: [\"3\", \"11111111\"])\n/// [\"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 8n the str8ng 8 of the 8nput.\"]\n\n### Signature\nfunc odd_count(lst: [String]) -> [String] {",
+    "timestamp": "2025-10-27T19:34:39.324022",
+    "response_time": "3.75",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 114,
+    "solution": "===START===\nimport Foundation\n\nfunc minSubArraySum(nums: [Int]) -> Int {\n    guard !nums.isEmpty else { return 0 }\n    \n    var minSum = nums[0]\n    var currentSum = nums[0]\n    \n    for num in nums.dropFirst() {\n        currentSum = min(num, currentSum + num)\n        minSum = min(minSum, currentSum)\n    }\n    \n    return minSum\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given an array of integers nums, find the minimum sum of any non-empty sub-array\n/// of nums.\n/// Example\n/// >>> minSubArraySum(nums: [2, 3, 4, 1, 2, 4])\n/// 1\n/// >>> minSubArraySum(nums: [-1, -2, -3])\n/// -6\n\n### Signature\nfunc minSubArraySum(nums: [Int]) -> Int {",
+    "timestamp": "2025-10-27T19:34:43.444594",
+    "response_time": "4.11",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 115,
+    "solution": "===START===\n```swift\nfunc max_fill(grid: [[Int]], capacity: Int) -> Int {\n    var totalWaterUnits = 0\n    \n    for row in grid {\n        for cell in row {\n            totalWaterUnits += cell\n        }\n    }\n    \n    return (totalWaterUnits + capacity - 1) / capacity\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given a rectangular grid of wells. Each row represents a single well,\n/// and each 1 in a row represents a single unit of water.\n/// Each well has a corresponding bucket that can be used to extract water from it, \n/// and all buckets have the same capacity.\n/// Your task is to use the buckets to empty the wells.\n/// Output the number of times you need to lower the buckets.\n/// Example 1:\n/// >>> max_fill(grid: [[0, 0, 1, 0], [0, 1, 0, 0], [1, 1, 1, 1]], capacity: 1)\n/// 6\n/// Example 2:\n/// >>> max_fill(grid: [[0, 0, 1, 1], [0, 0, 0, 0], [1, 1, 1, 1], [0, 1, 1, 1]], capacity: 2)\n/// 5\n/// Example 3:\n/// >>> max_fill(grid: [[0, 0, 0], [0, 0, 0]], capacity: 5)\n/// 0\n/// Constraints:\n/// * all wells have the same length\n/// * 1 <= grid.length <= 10^2\n/// * 1 <= grid[:,1].length <= 10^2\n/// * grid[i][j] -> 0 | 1\n/// * 1 <= capacity <= 10\n\n### Signature\nfunc max_fill(grid: [[Int]], capacity: Int) -> Int {",
+    "timestamp": "2025-10-27T19:34:46.764617",
+    "response_time": "3.31",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 116,
+    "solution": "===START===\nimport Foundation\n\nfunc sort_array(arr: [Int]) -> [Int] {\n    return arr.sorted { (a, b) -> Bool in\n        let countA = a.nonzeroBitCount\n        let countB = b.nonzeroBitCount\n        if countA == countB {\n            return a < b\n        }\n        return countA < countB\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// In this Kata, you have to sort an array of non-negative integers according to\n/// number of ones in their binary representation in ascending order.\n/// For similar number of ones, sort based on decimal value.\n/// It must be implemented like this:\n/// >>> sort_array(arr: [1, 5, 2, 3, 4])\n/// [1, 2, 3, 4, 5]\n/// >>> sort_array(arr: [-2, -3, -4, -5, -6])\n/// [-6, -5, -4, -3, -2]\n/// >>> sort_array(arr: [1, 0, 2, 3, 4])\n/// [0, 1, 2, 3, 4]\n\n### Signature\nfunc sort_array(arr: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:34:50.457264",
+    "response_time": "3.66",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 117,
+    "solution": "===START===\nimport Foundation\n\nfunc select_words(s: String, n: Int) -> [String] {\n    let consonants = \"bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ\"\n    let words = s.split(separator: \" \")\n    var result: [String] = []\n    \n    for word in words {\n        let consonantCount = word.filter { consonants.contains($0) }.count\n        if consonantCount == n {\n            result.append(String(word))\n        }\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a string s and a natural number n, you have been tasked to implement \n/// a function that returns an array of all words from string s that contain exactly \n/// n consonants, in order these words appear in the string s.\n/// If the string s is empty then the function should return an empty array.\n/// Note: you may assume the input string contains only letters and spaces.\n/// Examples:\n/// >>> select_words(s: \"Mary had a little lamb\", n: 4)\n/// [\"little\"]\n/// >>> select_words(s: \"Mary had a little lamb\", n: 3)\n/// [\"Mary\", \"lamb\"]\n/// >>> select_words(s: \"simple white space\", n: 2)\n/// [] as [String]\n/// >>> select_words(s: \"Hello world\", n: 4)\n/// [\"world\"]\n/// >>> select_words(s: \"Uncle sam\", n: 3)\n/// [\"Uncle\"]\n\n### Signature\nfunc select_words(s: String, n: Int) -> [String] {",
+    "timestamp": "2025-10-27T19:34:55.692847",
+    "response_time": "5.23",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 118,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc get_closest_vowel(word: String) -> String {\n    let vowels: Set<Character> = [\"a\", \"e\", \"i\", \"o\", \"u\", \"A\", \"E\", \"I\", \"O\", \"U\"]\n    let characters = Array(word)\n    \n    // Start from the second last character and move to the second character\n    for i in stride(from: characters.count - 2, through: 1, by: -1) {\n        if vowels.contains(characters[i]) && !vowels.contains(characters[i - 1]) && !vowels.contains(characters[i + 1]) {\n            return String(characters[i])\n        }\n    }\n    \n    return \"\"\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given a word. Your task is to find the closest vowel that stands between \n/// two consonants from the right side of the word (case sensitive).\n/// Vowels in the beginning and ending doesn't count. Return empty string if you didn't\n/// find any vowel met the above condition. \n/// You may assume that the given string contains English letter only.\n/// Example:\n/// >>> get_closest_vowel(word: \"yogurt\")\n/// \"u\"\n/// >>> get_closest_vowel(word: \"FULL\")\n/// \"U\"\n/// >>> get_closest_vowel(word: \"quick\")\n/// \"\"\n/// >>> get_closest_vowel(word: \"ab\")\n/// \"\"\n\n### Signature\nfunc get_closest_vowel(word: String) -> String {",
+    "timestamp": "2025-10-27T19:35:02.674745",
+    "response_time": "6.98",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 119,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc match_parens(lst: [String]) -> String {\n    func isBalanced(_ s: String) -> Bool {\n        var balance = 0\n        for char in s {\n            if char == \"(\" {\n                balance += 1\n            } else {\n                balance -= 1\n            }\n            if balance < 0 {\n                return false\n            }\n        }\n        return balance == 0\n    }\n    \n    let first = lst[0]\n    let second = lst[1]\n    \n    if isBalanced(first + second) || isBalanced(second + first) {\n        return \"Yes\"\n    } else {\n        return \"No\"\n    }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given an array of two strings, both strings consist of open\n/// parentheses '(' or close parentheses ')' only.\n/// Your job is to check if it is possible to concatenate the two strings in\n/// some order, that the resulting string will be good.\n/// A string S is considered to be good if and only if all parentheses in S\n/// are balanced. For example: the string '(())()' is good, while the string\n/// '())' is not.\n/// Return 'Yes' if there's a way to make a good string, and return 'No' otherwise.\n/// Examples:\n/// >>> match_parens(lst: [\"()(\", \")\"])\n/// \"Yes\"\n/// >>> match_parens(lst: [\")\", \")\"])\n/// \"No\"\n\n### Signature\nfunc match_parens(lst: [String]) -> String {",
+    "timestamp": "2025-10-27T19:35:09.300937",
+    "response_time": "6.61",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 120,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc maximum(arr: [Int], k: Int) -> [Int] {\n    if k == 0 {\n        return []\n    }\n    \n    let sortedArray = arr.sorted()\n    let startIndex = sortedArray.count - k\n    let result = Array(sortedArray[startIndex...])\n    return result\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given an array arr of integers and a positive integer k, return a sorted array \n/// of length k with the maximum k numbers in arr.\n/// Example 1:\n/// >>> maximum(arr: [-3, -4, 5], k: 3)\n/// [-4, -3, 5]\n/// Example 2:\n/// >>> maximum(arr: [4, -4, 4], k: 2)\n/// [4, 4]\n/// Example 3:\n/// >>> maximum(arr: [-3, 2, 1, 2, -1, -2, 1], k: 1)\n/// [2]\n/// Note:\n/// 1. The length of the array will be in the range of [1, 1000].\n/// 2. The elements in the array will be in the range of [-1000, 1000].\n/// 3. 0 <= k <= len(arr)\n\n### Signature\nfunc maximum(arr: [Int], k: Int) -> [Int] {",
+    "timestamp": "2025-10-27T19:35:12.646498",
+    "response_time": "3.34",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 121,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc solution(lst: [Int]) -> Int {\n    var sum = 0\n    for (index, value) in lst.enumerated() {\n        if index % 2 == 0 && value % 2 != 0 {\n            sum += value\n        }\n    }\n    return sum\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a non-empty array of integers, return the sum of all of the odd elements that are in even positions.\n/// Examples\n/// >>> solution(lst: [5, 8, 7, 1])\n/// 12\n/// >>> solution(lst: [3, 3, 3, 3, 3])\n/// 9\n/// >>> solution(lst: [30, 13, 24, 321])\n/// 0\n\n### Signature\nfunc solution(lst: [Int]) -> Int {",
+    "timestamp": "2025-10-27T19:35:16.056265",
+    "response_time": "3.41",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 122,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc add_elements(arr: [Int], k: Int) -> Int {\n    var sum = 0\n    for i in 0..<k {\n        if arr[i] >= -99 && arr[i] <= 99 {\n            sum += arr[i]\n        }\n    }\n    return sum\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a non-empty array of integers arr and an integer k, return\n/// the sum of the elements with at most two digits from the first k elements of arr.\n/// Example:\n/// >>> add_elements(arr: [111, 21, 3, 4000, 5, 6, 7, 8, 9], k: 4)\n/// 24\n/// Constraints:\n/// 1. 1 <= len(arr) <= 100\n/// 2. 1 <= k <= len(arr)\n\n### Signature\nfunc add_elements(arr: [Int], k: Int) -> Int {",
+    "timestamp": "2025-10-27T19:35:19.466170",
+    "response_time": "3.40",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 123,
+    "solution": "===START===\nimport Foundation\n\nfunc get_odd_collatz(n: Int) -> [Int] {\n    var sequence = [Int]()\n    var current = n\n    \n    while current != 1 {\n        if current % 2 != 0 {\n            sequence.append(current)\n        }\n        if current % 2 == 0 {\n            current /= 2\n        } else {\n            current = 3 * current + 1\n        }\n    }\n    \n    sequence.append(1) // Add the final 1 to the sequence\n    return sequence.sorted()\n}\n\n// Example usage:\n// print(get_odd_collatz(n: 5)) // Output: [1, 5]\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a positive integer n, return a sorted array that has the odd numbers in collatz sequence.\n/// The Collatz conjecture is a conjecture in mathematics that concerns a sequence defined\n/// as follows: start with any positive integer n. Then each term is obtained from the \n/// previous term as follows: if the previous term is even, the next term is one half of \n/// the previous term. If the previous term is odd, the next term is 3 times the previous\n/// term plus 1. The conjecture is that no matter what value of n, the sequence will always reach 1.\n/// Note: \n/// 1. Collatz(1) is [1].\n/// 2. returned array sorted in increasing order.\n/// For example:\n/// get_odd_collatz(5) returns [1, 5] # The collatz sequence for 5 is [5, 16, 8, 4, 2, 1], so the odd numbers are only 1, and 5.\n/// >>> get_odd_collatz(n: 5)\n/// [1, 5]\n\n### Signature\nfunc get_odd_collatz(n: Int) -> [Int] {",
+    "timestamp": "2025-10-27T19:35:25.485240",
+    "response_time": "6.00",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 124,
+    "solution": "===START===\nimport Foundation\n\nfunc valid_date(date: String) -> Bool {\n    // Check if the date string is empty\n    guard !date.isEmpty else { return false }\n    \n    // Check if the date format is mm-dd-yyyy\n    let dateFormatter = DateFormatter()\n    dateFormatter.dateFormat = \"MM-dd-yyyy\"\n    dateFormatter.locale = Locale(identifier: \"en_US_POSIX\")\n    \n    if dateFormatter.date(from: date) == nil {\n        return false\n    }\n    \n    // Split the date string into components\n    let components = date.split(separator: \"-\")\n    guard components.count == 3 else { return false }\n    \n    // Convert components to integers\n    guard let month = Int(components[0]), let day = Int(components[1]), let year = Int(components[2]) else {\n        return false\n    }\n    \n    // Check if the month is valid\n    guard month >= 1 && month <= 12 else { return false }\n    \n    // Check if the day is valid based on the month\n    switch month {\n    case 1, 3, 5, 7, 8, 10, 12:\n        guard day >= 1 && day <= 31 else { return false }\n    case 4, 6, 9, 11:\n        guard day >= 1 && day <= 30 else { return false }\n    case 2:\n        // Check for leap year\n        let isLeapYear = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)\n        guard day >= 1 && day <= (isLeapYear ? 29 : 28) else { return false }\n    default:\n        return false\n    }\n    \n    return true\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You have to write a function which validates a given date string and\n/// returns true if the date is valid otherwise false.\n/// The date is valid if all of the following rules are satisfied:\n/// 1. The date string is not empty.\n/// 2. The number of days is not less than 1 or higher than 31 days for months 1,3,5,7,8,10,12. And the number of days is not less than 1 or higher than 30 days for months 4,6,9,11. And, the number of days is not less than 1 or higher than 29 for the month 2.\n/// 3. The months should not be less than 1 or higher than 12.\n/// 4. The date should be in the format: mm-dd-yyyy\n/// >>> valid_date(date: \"03-11-2000\")\n/// true\n/// >>> valid_date(date: \"15-01-2012\")\n/// false\n/// >>> valid_date(date: \"04-0-2040\")\n/// false\n/// >>> valid_date(date: \"06-04-2020\")\n/// true\n/// >>> valid_date(date: \"06/04/2020\")\n/// false\n\n### Signature\nfunc valid_date(date: String) -> Bool {",
+    "timestamp": "2025-10-27T19:35:41.277755",
+    "response_time": "15.79",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 125,
+    "solution": "===START===\nimport Foundation\n\nfunc split_words(txt: String) -> Result<[String], Int> {\n    if let words = txt.split(separator: \" \").map(String.init), words.count > 1 {\n        return .success(words)\n    } else if let words = txt.split(separator: \",\").map(String.init), words.count > 1 {\n        return .success(words)\n    } else {\n        let oddOrderCount = txt.filter { $0.isLowercase && ($0.asciiValue! - Character(\"a\").asciiValue!) % 2 == 1 }.count\n        return .failure(oddOrderCount)\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nextension Int: Error {}\n/// Given a string of words, return an array of words split on whitespace, if no whitespaces exists in the text you\n/// should split on commas ',' if no commas exists you should return the number of lower-case letters with odd order in the\n/// alphabet, ord('a') = 0, ord('b') = 1, ... ord('z') = 25\n/// Examples\n/// >>> split_words(txt: \"Hello world!\")\n/// .success([\"Hello\", \"world!\"])\n/// >>> split_words(txt: \"Hello,world!\")\n/// .success([\"Hello\", \"world!\"])\n/// >>> split_words(txt: \"abcdef\")\n/// .failure(3)\n\n### Signature\nfunc split_words(txt: String) -> Result<[String], Int> {",
+    "timestamp": "2025-10-27T19:35:46.927947",
+    "response_time": "5.64",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 126,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc is_sorted(lst: [Int]) -> Bool {\n    guard lst.count > 1 else { return true }\n    \n    var duplicateCount = 0\n    for i in 1..<lst.count {\n        if lst[i] < lst[i - 1] {\n            return false\n        } else if lst[i] == lst[i - 1] {\n            duplicateCount += 1\n            if duplicateCount > 1 {\n                return false\n            }\n        } else {\n            duplicateCount = 0\n        }\n    }\n    \n    return true\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given an array of numbers, return whether or not they are sorted\n/// in ascending order. If array has more than 1 duplicate of the same\n/// number, return false. Assume no negative numbers and only integers.\n/// Examples\n/// >>> is_sorted(lst: [5])\n/// true\n/// >>> is_sorted(lst: [1, 2, 3, 4, 5])\n/// true\n/// >>> is_sorted(lst: [1, 3, 2, 4, 5])\n/// false\n/// >>> is_sorted(lst: [1, 2, 3, 4, 5, 6])\n/// true\n/// >>> is_sorted(lst: [1, 2, 3, 4, 5, 6, 7])\n/// true\n/// >>> is_sorted(lst: [1, 3, 2, 4, 5, 6, 7])\n/// false\n/// >>> is_sorted(lst: [1, 2, 2, 3, 3, 4])\n/// true\n/// >>> is_sorted(lst: [1, 2, 2, 2, 3, 4])\n/// false\n\n### Signature\nfunc is_sorted(lst: [Int]) -> Bool {",
+    "timestamp": "2025-10-27T19:35:52.516053",
+    "response_time": "5.58",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 127,
+    "solution": "===START===\nimport Foundation\n\nfunc intersection(interval1: (Int, Int), interval2: (Int, Int)) -> String {\n    let start1 = interval1.0\n    let end1 = interval1.1\n    let start2 = interval2.0\n    let end2 = interval2.1\n    \n    // Calculate the intersection\n    let intersectionStart = max(start1, start2)\n    let intersectionEnd = min(end1, end2)\n    \n    // Check if there is an intersection\n    if intersectionStart > intersectionEnd {\n        return \"NO\"\n    }\n    \n    // Calculate the length of the intersection\n    let intersectionLength = intersectionEnd - intersectionStart + 1\n    \n    // Helper function to check if a number is prime\n    func isPrime(_ num: Int) -> Bool {\n        if num <= 1 { return false }\n        if num <= 3 { return true }\n        if num % 2 == 0 || num % 3 == 0 { return false }\n        var i = 5\n        while i * i <= num {\n            if num % i == 0 || num % (i + 2) == 0 { return false }\n            i += 6\n        }\n        return true\n    }\n    \n    // Check if the length of the intersection is a prime number\n    return isPrime(intersectionLength) ? \"YES\" : \"NO\"\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given two intervals,\n/// where each interval is a pair of integers. For example, interval = (start, end) = (1, 2).\n/// The given intervals are closed which means that the interval (start, end)\n/// includes both start and end.\n/// For each given interval, it is assumed that its start is less or equal its end.\n/// Your task is to determine whether the length of intersection of these two \n/// intervals is a prime number.\n/// Example, the intersection of the intervals (1, 3), (2, 4) is (2, 3)\n/// which its length is 1, which not a prime number.\n/// If the length of the intersection is a prime number, return \"YES\",\n/// otherwise, return \"NO\".\n/// If the two intervals don't intersect, return \"NO\".\n/// [input/output] samples:\n/// >>> intersection(interval1: (1, 2), interval2: (2, 3))\n/// \"NO\"\n/// >>> intersection(interval1: (-1, 1), interval2: (0, 4))\n/// \"NO\"\n/// >>> intersection(interval1: (-3, -1), interval2: (-5, 5))\n/// \"YES\"\n\n### Signature\nfunc intersection(interval1: (Int, Int), interval2: (Int, Int)) -> String {",
+    "timestamp": "2025-10-27T19:36:04.930040",
+    "response_time": "12.41",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 128,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc prod_signs(arr: [Int]) -> Int? {\n    guard !arr.isEmpty else {\n        return nil\n    }\n    \n    var productOfSigns = 1\n    var sumOfMagnitudes = 0\n    \n    for num in arr {\n        sumOfMagnitudes += abs(num)\n        if num == 0 {\n            productOfSigns = 0\n        } else if num < 0 {\n            productOfSigns *= -1\n        }\n    }\n    \n    return sumOfMagnitudes * productOfSigns\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given an array arr of integers and you need to return\n/// sum of magnitudes of integers multiplied by product of all signs\n/// of each number in the array, represented by 1, -1 or 0.\n/// Note: return nil for empty arr.\n/// Example:\n/// >>> prod_signs(arr: [1, 2, 2, -4])\n/// 9\n/// >>> prod_signs(arr: [0, 1])\n/// 0\n/// >>> prod_signs(arr: [] as [Int])\n/// nil\n\n### Signature\nfunc prod_signs(arr: [Int]) -> Int? {",
+    "timestamp": "2025-10-27T19:36:10.384824",
+    "response_time": "5.44",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 129,
+    "solution": "===START===\nimport Foundation\n\nfunc minPath(grid: [[Int]], k: Int) -> [Int] {\n    let N = grid.count\n    var directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]\n    var minPath = [Int](repeating: Int.max, count: k)\n    \n    func dfs(_ x: Int, _ y: Int, _ path: [Int]) {\n        if path.count == k {\n            if path < minPath {\n                minPath = path\n            }\n            return\n        }\n        \n        for (dx, dy) in directions {\n            let nx = x + dx\n            let ny = y + dy\n            if nx >= 0 && nx < N && ny >= 0 && ny < N {\n                dfs(nx, ny, path + [grid[nx][ny]])\n            }\n        }\n    }\n    \n    for i in 0..<N {\n        for j in 0..<N {\n            dfs(i, j, [grid[i][j]])\n        }\n    }\n    \n    return minPath\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a grid with N rows and N columns (N >= 2) and a positive integer k, \n/// each cell of the grid contains a value. Every integer in the range [1, N * N]\n/// inclusive appears exactly once on the cells of the grid.\n/// You have to find the minimum path of length k in the grid. You can start\n/// from any cell, and in each step you can move to any of the neighbor cells,\n/// in other words, you can go to cells which share an edge with you current\n/// cell.\n/// Please note that a path of length k means visiting exactly k cells (not\n/// necessarily distinct).\n/// You CANNOT go off the grid.\n/// A path A (of length k) is considered less than a path B (of length k) if\n/// after making the ordered arrays of the values on the cells that A and B go\n/// through (let's call them lst_A and lst_B), lst_A is lexicographically less\n/// than lst_B, in other words, there exist an integer index i (1 <= i <= k)\n/// such that lst_A[i] < lst_B[i] and for any j (1 <= j < i) we have\n/// lst_A[j] = lst_B[j].\n/// It is guaranteed that the answer is unique.\n/// Return an ordered array of the values on the cells that the minimum path go through.\n/// Examples:    \n/// >>> minPath(grid: [[1, 2, 3], [4, 5, 6], [7, 8, 9]], k: 3)\n/// [1, 2, 1]\n/// >>> minPath(grid: [[5, 9, 3], [4, 1, 6], [7, 8, 2]], k: 1)\n/// [1]\n\n### Signature\nfunc minPath(grid: [[Int]], k: Int) -> [Int] {",
+    "timestamp": "2025-10-27T19:36:20.336869",
+    "response_time": "9.95",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 130,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc tri(n: Int) -> [Int] {\n    var sequence = [Int](repeating: 0, count: n + 1)\n    \n    for i in 0...n {\n        if i == 0 {\n            sequence[i] = 1\n        } else if i == 1 {\n            sequence[i] = 3\n        } else if i % 2 == 0 {\n            sequence[i] = 1 + i / 2\n        } else {\n            sequence[i] = sequence[i - 1] + sequence[i - 2] + (i + 1 <= n ? sequence[i + 1] : 0)\n        }\n    }\n    \n    return sequence\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Everyone knows Fibonacci sequence, it was studied deeply by mathematicians in \n/// the last couple centuries. However, what people don't know is Tribonacci sequence.\n/// Tribonacci sequence is defined by the recurrence:\n/// tri(1) = 3\n/// tri(n) = 1 + n / 2, if n is even.\n/// tri(n) =  tri(n - 1) + tri(n - 2) + tri(n + 1), if n is odd.\n/// For example:\n/// tri(2) = 1 + (2 / 2) = 2\n/// tri(4) = 3\n/// tri(3) = tri(2) + tri(1) + tri(4)\n/// = 2 + 3 + 3 = 8 \n/// You are given a non-negative integer number n, you have to a return an array of the \n/// first n + 1 numbers of the Tribonacci sequence.\n/// Examples:\n/// >>> tri(n: 3)\n/// [1, 3, 2, 8]\n\n### Signature\nfunc tri(n: Int) -> [Int] {",
+    "timestamp": "2025-10-27T19:36:27.227780",
+    "response_time": "6.87",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 131,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc digits(n: Int) -> Int {\n    let digits = String(n).compactMap { $0.wholeNumberValue }\n    let oddDigits = digits.filter { $0 % 2 != 0 }\n    \n    if oddDigits.isEmpty {\n        return 0\n    } else {\n        return oddDigits.reduce(1, *)\n    }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a positive integer n, return the product of the odd digits.\n/// Return 0 if all digits are even.\n/// For example:\n/// >>> digits(n: 1)\n/// 1\n/// >>> digits(n: 4)\n/// 0\n/// >>> digits(n: 235)\n/// 15\n\n### Signature\nfunc digits(n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:36:30.908103",
+    "response_time": "3.68",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 132,
+    "solution": "===START===\nimport Foundation\n\nfunc is_nested(string: String) -> Bool {\n    var stack = [Character]()\n    var hasNested = false\n    \n    for char in string {\n        if char == \"[\" {\n            stack.append(char)\n        } else if char == \"]\" {\n            if !stack.isEmpty {\n                stack.removeLast()\n                if !stack.isEmpty {\n                    hasNested = true\n                }\n            } else {\n                // Unmatched closing bracket\n                return false\n            }\n        }\n    }\n    \n    // If stack is not empty, there are unmatched opening brackets\n    return hasNested && stack.isEmpty\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Create a function that takes a string as input which contains only square brackets.\n/// The function should return true if and only if there is a valid subsequence of brackets \n/// where at least one bracket in the subsequence is nested.\n/// >>> is_nested(string: \"[[]]\")\n/// true\n/// >>> is_nested(string: \"[]]]]]]][[[[[]\")\n/// false\n/// >>> is_nested(string: \"[][]\")\n/// false\n/// >>> is_nested(string: \"[]\")\n/// false\n/// >>> is_nested(string: \"[[][]]\")\n/// true\n/// >>> is_nested(string: \"[[]][[\")\n/// true\n\n### Signature\nfunc is_nested(string: String) -> Bool {",
+    "timestamp": "2025-10-27T19:36:36.334462",
+    "response_time": "5.42",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 133,
+    "solution": "===START===\nimport Foundation\n\nfunc sum_squares(lst: [Double]) -> Int {\n    return lst.map { Int(ceil($0)) }.map { $0 * $0 }.reduce(0, +)\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given an array of numbers.\n/// You need to return the sum of squared numbers in the given array,\n/// round each element in the array to the upper int(Ceiling) first.\n/// Examples:\n/// >>> sum_squares(lst: [1.0, 2.0, 3.0])\n/// 14\n/// >>> sum_squares(lst: [1.0, 4.0, 9.0])\n/// 98\n/// >>> sum_squares(lst: [1.0, 3.0, 5.0, 7.0])\n/// 84\n/// >>> sum_squares(lst: [1.4, 4.2, 0.0])\n/// 29\n/// >>> sum_squares(lst: [-2.4, 1.0, 1.0])\n/// 6\n\n### Signature\nfunc sum_squares(lst: [Double]) -> Int {",
+    "timestamp": "2025-10-27T19:36:38.706727",
+    "response_time": "2.36",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 134,
+    "solution": "===START===\nimport Foundation\n\nfunc check_if_last_char_is_a_letter(txt: String) -> Bool {\n    // Trim any trailing whitespace\n    let trimmedTxt = txt.trimmingCharacters(in: .whitespaces)\n    \n    // Check if the trimmed string is empty\n    if trimmedTxt.isEmpty {\n        return false\n    }\n    \n    // Split the string into words\n    let words = trimmedTxt.split(separator: \" \")\n    \n    // Get the last word\n    guard let lastWord = words.last else {\n        return false\n    }\n    \n    // Check if the last word is a single character and is alphabetical\n    return lastWord.count == 1 && lastWord.first?.isLetter == true\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Create a function that returns true if the last character\n/// of a given string is an alphabetical character and is not\n/// a part of a word, and false otherwise.\n/// Note: \"word\" is a group of characters separated by space.\n/// Examples:\n/// >>> check_if_last_char_is_a_letter(txt: \"apple pie\")\n/// false\n/// >>> check_if_last_char_is_a_letter(txt: \"apple pi e\")\n/// true\n/// >>> check_if_last_char_is_a_letter(txt: \"apple pi e \")\n/// false\n/// >>> check_if_last_char_is_a_letter(txt: \"\")\n/// false\n\n### Signature\nfunc check_if_last_char_is_a_letter(txt: String) -> Bool {",
+    "timestamp": "2025-10-27T19:36:45.062749",
+    "response_time": "6.35",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 135,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc can_arrange(arr: [Int]) -> Int {\n    for i in (1..<arr.count).reversed() {\n        if arr[i] < arr[i - 1] {\n            return i\n        }\n    }\n    return -1\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Create a function which returns the largest index of an element which\n/// is not greater than or equal to the element immediately preceding it. If\n/// no such element exists then return -1. The given array will not contain\n/// duplicate values.\n/// Examples:\n/// >>> can_arrange(arr: [1, 2, 4, 3, 5])\n/// 3\n/// >>> can_arrange(arr: [1, 2, 3])\n/// -1\n\n### Signature\nfunc can_arrange(arr: [Int]) -> Int {",
+    "timestamp": "2025-10-27T19:36:48.010368",
+    "response_time": "2.94",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 136,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc largest_smallest_integers(lst: [Int]) -> (Int?, Int?) {\n    var largestNegative: Int? = nil\n    var smallestPositive: Int? = nil\n\n    for number in lst {\n        if number < 0 {\n            if largestNegative == nil || number > largestNegative! {\n                largestNegative = number\n            }\n        } else if number > 0 {\n            if smallestPositive == nil || number < smallestPositive! {\n                smallestPositive = number\n            }\n        }\n    }\n\n    return (largestNegative, smallestPositive)\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Create a function that returns a tuple (a, b), where 'a' is\n/// the largest of negative integers, and 'b' is the smallest\n/// of positive integers in an array.\n/// If there is no negative or positive integers, return them as nil.\n/// Examples:\n/// >>> largest_smallest_integers(lst: [2, 4, 1, 3, 5, 7])\n/// (nil, 1)\n/// >>> largest_smallest_integers(lst: [] as [Int])\n/// (nil, nil)\n/// >>> largest_smallest_integers(lst: [0])\n/// (nil, nil)\n\n### Signature\nfunc largest_smallest_integers(lst: [Int]) -> (Int?, Int?) {",
+    "timestamp": "2025-10-27T19:36:53.652816",
+    "response_time": "5.63",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 137,
+    "solution": "===START===\nimport Foundation\n\nfunc compare_one(a: Value, b: Value) -> Value? {\n    func convertToDouble(_ value: Value) -> Double? {\n        switch value {\n        case .intValue(let intValue):\n            return Double(intValue)\n        case .doubleValue(let doubleValue):\n            return doubleValue\n        case .stringValue(let stringValue):\n            let formattedString = stringValue.replacingOccurrences(of: \",\", with: \".\")\n            return Double(formattedString)\n        }\n    }\n    \n    if let aValue = convertToDouble(a), let bValue = convertToDouble(b) {\n        if aValue > bValue {\n            return a\n        } else if bValue > aValue {\n            return b\n        } else {\n            return nil\n        }\n    }\n    \n    return nil\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nenum Value: Equatable, Hashable {\n    case intValue(Int)\n    case doubleValue(Double)\n    case stringValue(String)\n}\n/// Create a function that takes integers, floats, or strings representing\n/// real numbers, and returns the larger variable in its given variable type.\n/// Return nil if the values are equal.\n/// Note: If a real number is represented as a string, the floating point might be . or ,\n/// >>> compare_one(a: .intValue(1), b: .doubleValue(2.5))\n/// .doubleValue(2.5)\n/// >>> compare_one(a: .intValue(1), b: .stringValue(\"2,3\"))\n/// .stringValue(\"2,3\")\n/// >>> compare_one(a: .stringValue(\"5,1\"), b: .stringValue(\"6\"))\n/// .stringValue(\"6\")\n/// >>> compare_one(a: .stringValue(\"1\"), b: .intValue(1))\n/// nil\n\n### Signature\nfunc compare_one(a: Value, b: Value) -> Value? {",
+    "timestamp": "2025-10-27T19:37:00.597341",
+    "response_time": "6.94",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 138,
+    "solution": "===START===\nimport Foundation\n\nfunc is_equal_to_sum_even(n: Int) -> Bool {\n    // The smallest sum of 4 positive even numbers is 2 + 2 + 2 + 2 = 8\n    // Any number less than 8 cannot be written as the sum of 4 positive even numbers\n    if n < 8 {\n        return false\n    }\n    // If n is even and greater than or equal to 8, it can be written as the sum of 4 positive even numbers\n    return n % 2 == 0\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Evaluate whether the given number n can be written as the sum of exactly 4 positive even numbers\n/// Example\n/// >>> is_equal_to_sum_even(n: 4)\n/// false\n/// >>> is_equal_to_sum_even(n: 6)\n/// false\n/// >>> is_equal_to_sum_even(n: 8)\n/// true\n\n### Signature\nfunc is_equal_to_sum_even(n: Int) -> Bool {",
+    "timestamp": "2025-10-27T19:37:05.926752",
+    "response_time": "5.32",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 139,
+    "solution": "===START===\nimport Foundation\n\nfunc special_factorial(n: Int) -> Int {\n    func factorial(_ num: Int) -> Int {\n        return (1...num).reduce(1, *)\n    }\n    \n    var result = 1\n    for i in 1...n {\n        result *= factorial(i)\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// The Brazilian factorial is defined as:\n/// brazilian_factorial(n) = n! * (n-1)! * (n-2)! * ... * 1!\n/// where n > 0\n/// For example:\n/// >>> special_factorial(n: 4)\n/// 288\n/// The function will receive an integer as input and should return the special\n/// factorial of this integer.\n\n### Signature\nfunc special_factorial(n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:37:09.319133",
+    "response_time": "3.38",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 140,
+    "solution": "===START===\nimport Foundation\n\nfunc fix_spaces(text: String) -> String {\n    var result = \"\"\n    var spaceCount = 0\n    \n    for char in text {\n        if char == \" \" {\n            spaceCount += 1\n        } else {\n            if spaceCount == 1 {\n                result += \"_\"\n            } else if spaceCount > 2 {\n                result += \"-\"\n            }\n            spaceCount = 0\n            result += String(char)\n        }\n    }\n    \n    if spaceCount == 1 {\n        result += \"_\"\n    } else if spaceCount > 2 {\n        result += \"-\"\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a string text, replace all spaces in it with underscores, \n/// and if a string has more than 2 consecutive spaces, \n/// then replace all consecutive spaces with - \n/// >>> fix_spaces(text: \" Example\")\n/// \"Example\"\n/// >>> fix_spaces(text: \" Example 1\")\n/// \"Example_1\"\n/// >>> fix_spaces(text: \" Example 2\")\n/// \"_Example_2\"\n/// >>> fix_spaces(text: \" Example 3\")\n/// \"_Example-3\"\n\n### Signature\nfunc fix_spaces(text: String) -> String {",
+    "timestamp": "2025-10-27T19:37:15.270550",
+    "response_time": "5.95",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 141,
+    "solution": "===START===\nimport Foundation\n\nfunc file_name_check(file_name: String) -> String {\n    // Check if there is exactly one dot in the file name\n    if let dotIndex = file_name.firstIndex(of: \".\"), file_name.filter { $0 == \".\" }.count == 1 {\n        let namePart = file_name.prefix(upTo: dotIndex)\n        let extensionPart = file_name.suffix(from: file_name.index(after: dotIndex))\n        \n        // Check if the name part is not empty and starts with a letter\n        if !namePart.isEmpty, let firstChar = namePart.first, firstChar.isLetter {\n            // Check if the extension part is one of the allowed extensions\n            if [\"txt\", \"exe\", \"dll\"].contains(extensionPart) {\n                // Count the number of digits in the name part\n                let digitCount = namePart.filter { $0.isNumber }.count\n                // Check if there are no more than three digits\n                if digitCount <= 3 {\n                    return \"Yes\"\n                }\n            }\n        }\n    }\n    return \"No\"\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Create a function which takes a string representing a file's name, and returns\n/// 'Yes' if the the file's name is valid, and returns 'No' otherwise.\n/// A file's name is considered to be valid if and only if all the following conditions \n/// are met:\n/// - There should not be more than three digits ('0'-'9') in the file's name.\n/// - The file's name contains exactly one dot '.'\n/// - The substring before the dot should not be empty, and it starts with a letter from \n/// the latin alphapet ('a'-'z' and 'A'-'Z').\n/// - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n/// Examples:\n/// >>> file_name_check(file_name: \"example.txt\")\n/// \"Yes\"\n/// >>> file_name_check(file_name: \"1example.dll\")\n/// \"No\"\n\n### Signature\nfunc file_name_check(file_name: String) -> String {",
+    "timestamp": "2025-10-27T19:37:24.877214",
+    "response_time": "9.60",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 143,
+    "solution": "===START===\nimport Foundation\n\nfunc words_in_sentence(sentence: String) -> String {\n    func isPrime(_ num: Int) -> Bool {\n        if num <= 1 { return false }\n        if num <= 3 { return true }\n        if num % 2 == 0 || num % 3 == 0 { return false }\n        var i = 5\n        while i * i <= num {\n            if num % i == 0 || num % (i + 2) == 0 { return false }\n            i += 6\n        }\n        return true\n    }\n    \n    let words = sentence.split(separator: \" \")\n    let primeLengthWords = words.filter { isPrime($0.count) }\n    return primeLengthWords.map { String($0) }.joined(separator: \" \")\n}\n\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given a string representing a sentence,\n/// the sentence contains some words separated by a space,\n/// and you have to return a string that contains the words from the original sentence,\n/// whose lengths are prime numbers,\n/// the order of the words in the new string should be the same as the original one.\n/// Example 1:\n/// >>> words_in_sentence(sentence: \"This is a test\")\n/// \"is\"\n/// Example 2:\n/// >>> words_in_sentence(sentence: \"lets go for swimming\")\n/// \"go for\"\n/// Constraints:\n/// * 1 <= len(sentence) <= 100\n/// * sentence contains only letters\n\n### Signature\nfunc words_in_sentence(sentence: String) -> String {",
+    "timestamp": "2025-10-27T19:37:32.146888",
+    "response_time": "7.26",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 144,
+    "solution": "===START===\nimport Foundation\n\nfunc simplify(x: String, n: String) -> Bool {\n    // Helper function to parse a fraction string into a tuple of integers (numerator, denominator)\n    func parseFraction(_ fraction: String) -> (Int, Int) {\n        let components = fraction.split(separator: \"/\")\n        let numerator = Int(components[0])!\n        let denominator = Int(components[1])!\n        return (numerator, denominator)\n    }\n    \n    // Parse the input fractions\n    let (numX, denX) = parseFraction(x)\n    let (numN, denN) = parseFraction(n)\n    \n    // Calculate the product of the fractions\n    let productNumerator = numX * numN\n    let productDenominator = denX * denN\n    \n    // Check if the product is a whole number\n    return productNumerator % productDenominator == 0\n}\n\n// Test cases\nprint(simplify(x: \"1/5\", n: \"5/1\")) // true\nprint(simplify(x: \"1/6\", n: \"2/1\")) // false\nprint(simplify(x: \"7/10\", n: \"10/2\")) // false\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Your task is to implement a function that will simplify the expression\n/// x * n. The function returns true if x * n evaluates to a whole number and false\n/// otherwise. Both x and n, are string representation of a fraction, and have the following format,\n/// <numerator>/<denominator> where both numerator and denominator are positive whole numbers.\n/// You can assume that x, and n are valid fractions, and do not have zero as denominator.\n/// >>> simplify(x: \"1/5\", n: \"5/1\")\n/// true\n/// >>> simplify(x: \"1/6\", n: \"2/1\")\n/// false\n/// >>> simplify(x: \"7/10\", n: \"10/2\")\n/// false\n\n### Signature\nfunc simplify(x: String, n: String) -> Bool {",
+    "timestamp": "2025-10-27T19:37:42.886025",
+    "response_time": "10.73",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 145,
+    "solution": "===START===\nimport Foundation\n\nfunc order_by_points(nums: [Int]) -> [Int] {\n    return nums.enumerated().sorted { (index1, element1), (index2, element2) in\n        let sum1 = element1.description.filter { $0 != \"-\" }.compactMap { Int(String($0)) }.reduce(0, +)\n        let sum2 = element2.description.filter { $0 != \"-\" }.compactMap { Int(String($0)) }.reduce(0, +)\n        \n        if sum1 == sum2 {\n            return index1 < index2\n        }\n        return sum1 < sum2\n    }.map { $0.element }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function which sorts the given array of integers\n/// in ascending order according to the sum of their digits.\n/// Note: if there are several items with similar sum of their digits,\n/// order them based on their index in original array.\n/// For example:\n/// >>> order_by_points(nums: [1, 11, -1, -11, -12])\n/// [-1, -11, 1, -12, 11]\n/// >>> order_by_points(nums: [] as [Int])\n/// [] as [Int]\n\n### Signature\nfunc order_by_points(nums: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:37:48.934453",
+    "response_time": "6.04",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 146,
+    "solution": "===START===\nimport Foundation\n\nfunc specialFilter(nums: [Int]) -> Int {\n    let oddDigits: Set<Character> = [\"1\", \"3\", \"5\", \"7\", \"9\"]\n    \n    return nums.filter { num in\n        let absNum = abs(num)\n        if absNum > 10 {\n            let numStr = String(absNum)\n            let firstDigit = numStr.first\n            let lastDigit = numStr.last\n            return oddDigits.contains(firstDigit!) && oddDigits.contains(lastDigit!)\n        }\n        return false\n    }.count\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes an array of numbers as input and returns \n/// the number of elements in the array that are greater than 10 and both \n/// first and last digits of a number are odd (1, 3, 5, 7, 9).\n/// For example:\n/// >>> specialFilter(nums: [15, -73, 14, -15])\n/// 1\n/// >>> specialFilter(nums: [33, -2, -3, 45, 21, 109])\n/// 2\n\n### Signature\nfunc specialFilter(nums: [Int]) -> Int {",
+    "timestamp": "2025-10-27T19:37:54.320894",
+    "response_time": "5.38",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 147,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc get_max_triples(n: Int) -> Int {\n    var a = [Int]()\n    for i in 1...n {\n        a.append(i * i - i + 1)\n    }\n    \n    var count = 0\n    for i in 0..<n {\n        for j in i+1..<n {\n            for k in j+1..<n {\n                if (a[i] + a[j] + a[k]) % 3 == 0 {\n                    count += 1\n                }\n            }\n        }\n    }\n    \n    return count\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given a positive integer n. You have to create an integer array a of length n.\n/// For each i (1 \u2264 i \u2264 n), the value of a[i] = i * i - i + 1.\n/// Return the number of triples (a[i], a[j], a[k]) of a where i < j < k, \n/// and a[i] + a[j] + a[k] is a multiple of 3.\n/// Example :\n/// >>> get_max_triples(n: 5)\n/// 1\n/// Explanation: \n/// a = [1, 3, 7, 13, 21]\n/// The only valid triple is (1, 7, 13).\n\n### Signature\nfunc get_max_triples(n: Int) -> Int {",
+    "timestamp": "2025-10-27T19:38:00.105582",
+    "response_time": "5.77",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 149,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc sorted_list_sum(lst: [String]) -> [String] {\n    // Filter out strings with odd lengths\n    let evenLengthStrings = lst.filter { $0.count % 2 == 0 }\n    \n    // Sort the array by length, and alphabetically for strings of the same length\n    let sortedStrings = evenLengthStrings.sorted { \n        if $0.count == $1.count {\n            return $0 < $1\n        }\n        return $0.count < $1.count\n    }\n    \n    return sortedStrings\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that accepts an array of strings as a parameter,\n/// deletes the strings that have odd lengths from it,\n/// and returns the resulted array with a sorted order,\n/// The array is always an array of strings and never an array of numbers,\n/// and it may contain duplicates.\n/// The order of the array should be ascending by length of each word, and you\n/// should return the array sorted by that rule.\n/// If two words have the same length, sort the array alphabetically.\n/// The function should return an array of strings in sorted order.\n/// You may assume that all words will have the same length.\n/// For example:\n/// >>> sorted_list_sum(lst: [\"aa\", \"a\", \"aaa\"])\n/// [\"aa\"]\n/// >>> sorted_list_sum(lst: [\"ab\", \"a\", \"aaa\", \"cd\"])\n/// [\"ab\", \"cd\"]\n\n### Signature\nfunc sorted_list_sum(lst: [String]) -> [String] {",
+    "timestamp": "2025-10-27T19:38:05.423348",
+    "response_time": "5.31",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 150,
+    "solution": "===START===\nimport Foundation\n\nfunc x_or_y(n: Int, x: Int, y: Int) -> Int {\n    if isPrime(n: n) {\n        return x\n    } else {\n        return y\n    }\n}\n\nfunc isPrime(n: Int) -> Bool {\n    if n <= 1 { return false }\n    if n <= 3 { return true }\n    if n % 2 == 0 || n % 3 == 0 { return false }\n    var i = 5\n    while i * i <= n {\n        if n % i == 0 || n % (i + 2) == 0 { return false }\n        i += 6\n    }\n    return true\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// A simple program which should return the value of x if n is \n/// a prime number and should return the value of y otherwise.\n/// Examples:\n/// >>> x_or_y(n: 7, x: 34, y: 12)\n/// 34\n/// >>> x_or_y(n: 15, x: 8, y: 5)\n/// 5\n\n### Signature\nfunc x_or_y(n: Int, x: Int, y: Int) -> Int {",
+    "timestamp": "2025-10-27T19:38:11.931797",
+    "response_time": "6.50",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 151,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc double_the_difference(lst: [Double]) -> Int {\n    return lst\n        .filter { $0 > 0 && $0 == floor($0) && Int($0) % 2 != 0 }\n        .map { Int($0) * Int($0) }\n        .reduce(0, +)\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given an array of numbers, return the sum of squares of the numbers\n/// in the array that are odd. Ignore numbers that are negative or not integers.\n/// >>> double_the_difference(lst: [1, 3, 2, 0])\n/// 10\n/// >>> double_the_difference(lst: [-1, -2, 0])\n/// 0\n/// >>> double_the_difference(lst: [9, -2])\n/// 81\n/// >>> double_the_difference(lst: [0])\n/// 0\n/// If the input array is empty, return 0.\n\n### Signature\nfunc double_the_difference(lst: [Double]) -> Int {",
+    "timestamp": "2025-10-27T19:38:15.519046",
+    "response_time": "3.58",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 152,
+    "solution": "===START===\n```swift\nfunc compare(game: [Int], guess: [Int]) -> [Int] {\n    return game.enumerated().map { index, score in\n        abs(score - guess[index])\n    }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// I think we all remember that feeling when the result of some long-awaited\n/// event is finally known. The feelings and thoughts you have at that moment are\n/// definitely worth noting down and comparing.\n/// Your task is to determine if a person correctly guessed the results of a number of matches.\n/// You are given two arrays of scores and guesses of equal length, where each index shows a match. \n/// Return an array of the same length denoting how far off each guess was. If they have guessed correctly,\n/// the value is 0, and if not, the value is the absolute difference between the guess and the score.\n/// example:\n/// >>> compare(game: [1, 2, 3, 4, 5, 1], guess: [1, 2, 3, 4, 2, -2])\n/// [0, 0, 0, 0, 3, 3]\n/// >>> compare(game: [0, 5, 0, 0, 0, 4], guess: [4, 1, 1, 0, 0, -2])\n/// [4, 4, 1, 0, 0, 6]\n\n### Signature\nfunc compare(game: [Int], guess: [Int]) -> [Int] {",
+    "timestamp": "2025-10-27T19:38:17.836536",
+    "response_time": "2.31",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 153,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc Strongest_Extension(class_name: String, extensions: [String]) -> String {\n    var strongestExtension = \"\"\n    var maxStrength = Int.min\n    \n    for extensionName in extensions {\n        let capCount = extensionName.filter { $0.isUppercase }.count\n        let smCount = extensionName.filter { $0.isLowercase }.count\n        let strength = capCount - smCount\n        \n        if strength > maxStrength {\n            maxStrength = strength\n            strongestExtension = extensionName\n        }\n    }\n    \n    return \"\\(class_name).\\(strongestExtension)\"\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You will be given the name of a class (a string) and an array of extensions.\n/// The extensions are to be used to load additional classes to the class. The\n/// strength of the extension is as follows: Let CAP be the number of the uppercase\n/// letters in the extension's name, and let SM be the number of lowercase letters \n/// in the extension's name, the strength is given by the fraction CAP - SM. \n/// You should find the strongest extension and return a string in this \n/// format: ClassName.StrongestExtensionName.\n/// If there are two or more extensions with the same strength, you should\n/// choose the one that comes first in the array.\n/// For example, if you are given \"Slices\" as the class and an array of the\n/// extensions: ['SErviNGSliCes', 'Cheese', 'StuFfed'] then you should\n/// return 'Slices.SErviNGSliCes' since 'SErviNGSliCes' is the strongest extension \n/// (its strength is -1).\n/// Example:\n/// >>> Strongest_Extension(class_name: \"my_class\", extensions: [\"AA\", \"Be\", \"CC\"])\n/// \"my_class.AA\"\n\n### Signature\nfunc Strongest_Extension(class_name: String, extensions: [String]) -> String {",
+    "timestamp": "2025-10-27T19:38:23.609513",
+    "response_time": "5.77",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 154,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc cycpattern_check(a: String, b: String) -> Bool {\n    guard !b.isEmpty else { return true }\n    let doubledB = b + b\n    return doubledB.contains(a)\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given 2 words. You need to return true if the second word or any of its rotations is a substring in the first word\n/// >>> cycpattern_check(a: \"abcd\", b: \"abd\")\n/// false\n/// >>> cycpattern_check(a: \"hello\", b: \"ell\")\n/// true\n/// >>> cycpattern_check(a: \"whassup\", b: \"psus\")\n/// false\n/// >>> cycpattern_check(a: \"abab\", b: \"baa\")\n/// true\n/// >>> cycpattern_check(a: \"efef\", b: \"eeff\")\n/// false\n/// >>> cycpattern_check(a: \"himenss\", b: \"simen\")\n/// true\n\n### Signature\nfunc cycpattern_check(a: String, b: String) -> Bool {",
+    "timestamp": "2025-10-27T19:38:26.114957",
+    "response_time": "2.50",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 155,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc even_odd_count(num: Int) -> (Int, Int) {\n    let digits = String(abs(num))\n    var evenCount = 0\n    var oddCount = 0\n    \n    for digit in digits {\n        if let digitInt = Int(String(digit)) {\n            if digitInt % 2 == 0 {\n                evenCount += 1\n            } else {\n                oddCount += 1\n            }\n        }\n    }\n    \n    return (evenCount, oddCount)\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given an integer. return a tuple that has the number of even and odd digits respectively.\n/// Example:\n/// >>> even_odd_count(num: -12)\n/// (1, 1)\n/// >>> even_odd_count(num: 123)\n/// (1, 2)\n\n### Signature\nfunc even_odd_count(num: Int) -> (Int, Int) {",
+    "timestamp": "2025-10-27T19:38:31.255308",
+    "response_time": "5.13",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 156,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc int_to_mini_roman(number: Int) -> String {\n    let romanNumerals: [(Int, String)] = [\n        (1000, \"m\"), (900, \"cm\"), (500, \"d\"), (400, \"cd\"),\n        (100, \"c\"), (90, \"xc\"), (50, \"l\"), (40, \"xl\"),\n        (10, \"x\"), (9, \"ix\"), (5, \"v\"), (4, \"iv\"), (1, \"i\")\n    ]\n    \n    var result = \"\"\n    var num = number\n    \n    for (value, symbol) in romanNumerals {\n        while num >= value {\n            result.append(symbol)\n            num -= value\n        }\n    }\n    \n    return result\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a positive integer, obtain its roman numeral equivalent as a string,\n/// and return it in lowercase.\n/// Restrictions: 1 <= num <= 1000\n/// Examples:\n/// >>> int_to_mini_roman(number: 19)\n/// \"xix\"\n/// >>> int_to_mini_roman(number: 152)\n/// \"clii\"\n/// >>> int_to_mini_roman(number: 426)\n/// \"cdxxvi\"\n\n### Signature\nfunc int_to_mini_roman(number: Int) -> String {",
+    "timestamp": "2025-10-27T19:38:39.134535",
+    "response_time": "7.87",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 157,
+    "solution": "===START===\nimport Foundation\n\nfunc right_angle_triangle(a: Int, b: Int, c: Int) -> Bool {\n    let sides = [a, b, c].sorted()\n    return sides[0] * sides[0] + sides[1] * sides[1] == sides[2] * sides[2]\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given the lengths of the three sides of a triangle. Return true if the three\n/// sides form a right-angled triangle, false otherwise.\n/// A right-angled triangle is a triangle in which one angle is right angle or \n/// 90 degree.\n/// Example:\n/// >>> right_angle_triangle(a: 3, b: 4, c: 5)\n/// true\n/// >>> right_angle_triangle(a: 1, b: 2, c: 3)\n/// false\n\n### Signature\nfunc right_angle_triangle(a: Int, b: Int, c: Int) -> Bool {",
+    "timestamp": "2025-10-27T19:38:42.342430",
+    "response_time": "3.19",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 158,
+    "solution": "===START===\nimport Foundation\n\nfunc find_max(words: [String]) -> String {\n    return words.max { (word1, word2) -> Bool in\n        let uniqueChars1 = Set(word1)\n        let uniqueChars2 = Set(word2)\n        \n        if uniqueChars1.count == uniqueChars2.count {\n            return word1 > word2\n        }\n        \n        return uniqueChars1.count < uniqueChars2.count\n    } ?? \"\"\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that accepts an array of strings.\n/// The array contains different words. Return the word with maximum number\n/// of unique characters. If multiple strings have maximum number of unique\n/// characters, return the one which comes first in lexicographical order.\n/// >>> find_max(words: [\"name\", \"of\", \"string\"])\n/// \"string\"\n/// >>> find_max(words: [\"name\", \"enam\", \"game\"])\n/// \"enam\"\n/// >>> find_max(words: [\"aaaaaaa\", \"bb\", \"cc\"])\n/// \"aaaaaaa\"\n\n### Signature\nfunc find_max(words: [String]) -> String {",
+    "timestamp": "2025-10-27T19:38:46.529746",
+    "response_time": "4.18",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 159,
+    "solution": "===START===\n```swift\nfunc eat(number: Int, need: Int, remaining: Int) -> [Int] {\n    let carrotsToEat = min(need, remaining)\n    let totalEaten = number + carrotsToEat\n    let carrotsLeft = remaining - carrotsToEat\n    return [totalEaten, carrotsLeft]\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You're a hungry rabbit, and you already have eaten a certain number of carrots,\n/// but now you need to eat more carrots to complete the day's meals.\n/// you should return an array of [ total number of eaten carrots after your meals,\n/// the number of carrots left after your meals ]\n/// if there are not enough remaining carrots, you will eat all remaining carrots, but will still be hungry.\n/// Example:\n/// >>> eat(number: 5, need: 6, remaining: 10)\n/// [11, 4]\n/// >>> eat(number: 4, need: 8, remaining: 9)\n/// [12, 1]\n/// >>> eat(number: 1, need: 10, remaining: 10)\n/// [11, 0]\n/// >>> eat(number: 2, need: 11, remaining: 5)\n/// [7, 0]\n/// Variables:\n/// @number : integer\n/// the number of carrots that you have eaten.\n/// @need : integer\n/// the number of carrots that you need to eat.\n/// @remaining : integer\n/// the number of remaining carrots thet exist in stock\n/// Constrain:\n/// * 0 <= number <= 1000\n/// * 0 <= need <= 1000\n/// * 0 <= remaining <= 1000\n/// Have fun :)\n\n### Signature\nfunc eat(number: Int, need: Int, remaining: Int) -> [Int] {",
+    "timestamp": "2025-10-27T19:38:49.878978",
+    "response_time": "3.34",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 160,
+    "solution": "===START===\nimport Foundation\n\nfunc do_algebra(operator: [String], operand: [Int]) -> Int {\n    var result = operand[0]\n    \n    for i in 0..<`operator`.count {\n        switch `operator`[i] {\n        case \"+\":\n            result += operand[i + 1]\n        case \"-\":\n            result -= operand[i + 1]\n        case \"*\":\n            result *= operand[i + 1]\n        case \"//\":\n            result /= operand[i + 1]\n        case \"**\":\n            result = Int(pow(Double(result), Double(operand[i + 1])))\n        default:\n            fatalError(\"Invalid operator\")\n        }\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given two arrays operator, and operand. The first array has basic algebra operations, and \n/// the second array is an array of integers. Use the two given arrays to build the algebric \n/// expression and return the evaluation of this expression.\n/// The basic algebra operations:\n/// Addition ( + ) \n/// Subtraction ( - ) \n/// Multiplication ( * ) \n/// Floor division ( // ) \n/// Exponentiation ( ** ) \n/// Example:\n/// operator['+', '*', '-']\n/// array = [2, 3, 4, 5]\n/// result = 2 + 3 * 4 - 5\n/// => result = 9\n/// Note:\n/// The length of operator array is equal to the length of operand array minus one.\n/// Operand is an array of of non-negative integers.\n/// Operator array has at least one operator, and operand array has at least two operands.\n\n### Signature\nfunc do_algebra(operator: [String], operand: [Int]) -> Int {",
+    "timestamp": "2025-10-27T19:38:56.155197",
+    "response_time": "6.23",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 161,
+    "solution": "===START===\nimport Foundation\n\nfunc solve(s: String) -> String {\n    let containsLetter = s.rangeOfCharacter(from: .letters) != nil\n    \n    if containsLetter {\n        return s.map { char in\n            if char.isLetter {\n                return char.isLowercase ? char.uppercased() : char.lowercased()\n            } else {\n                return String(char)\n            }\n        }.joined()\n    } else {\n        return String(s.reversed())\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// You are given a string s.\n/// if s[i] is a letter, reverse its case from lower to upper or vise versa, \n/// otherwise keep it as it is.\n/// If the string contains no letters, reverse the string.\n/// The function should return the resulted string.\n/// Examples\n/// >>> solve(s: \"1234\")\n/// \"4321\"\n/// >>> solve(s: \"ab\")\n/// \"AB\"\n/// >>> solve(s: \"#a@C\")\n/// \"#A@c\"\n\n### Signature\nfunc solve(s: String) -> String {",
+    "timestamp": "2025-10-27T19:39:00.540666",
+    "response_time": "4.38",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 162,
+    "solution": "===START===\nimport Foundation\n\nfunc string_to_md5(text: String) -> String? {\n    guard !text.isEmpty else {\n        return nil\n    }\n    \n    let data = text.data(using: .utf8)!\n    let hash = Insecure.MD5.hash(data: data)\n    let md5String = hash.map { String(format: \"%02hhx\", $0) }.joined()\n    \n    return md5String\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given a string 'text', return its md5 hash equivalent string.\n/// If 'text' is an empty string, return nil.\n/// >>> string_to_md5(text: \"Hello world\")\n/// \"3e25960a79dbc69b674cd4ec67a72c62\"\n\n### Signature\nfunc string_to_md5(text: String) -> String? {",
+    "timestamp": "2025-10-27T19:39:04.606907",
+    "response_time": "4.06",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder14b_second_half",
+    "dataset_row_id": 163,
+    "solution": "===START===\n```swift\nimport Foundation\n\nfunc generate_integers(a: Int, b: Int) -> [Int] {\n    let start = min(a, b)\n    let end = max(a, b)\n    var evenDigits: [Int] = []\n    \n    for number in start...end {\n        if number % 2 == 0 {\n            evenDigits.append(number)\n        }\n    }\n    \n    return evenDigits\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given two positive integers a and b, return the even digits between a\n/// and b, in ascending order.\n/// For example:\n/// >>> generate_integers(a: 2, b: 8)\n/// [2, 4, 6, 8]\n/// >>> generate_integers(a: 8, b: 2)\n/// [2, 4, 6, 8]\n/// >>> generate_integers(a: 10, b: 14)\n/// [] as [Int]\n\n### Signature\nfunc generate_integers(a: Int, b: Int) -> [Int] {",
+    "timestamp": "2025-10-27T19:39:08.712609",
+    "response_time": "4.10",
+    "context": null
+  }
+]

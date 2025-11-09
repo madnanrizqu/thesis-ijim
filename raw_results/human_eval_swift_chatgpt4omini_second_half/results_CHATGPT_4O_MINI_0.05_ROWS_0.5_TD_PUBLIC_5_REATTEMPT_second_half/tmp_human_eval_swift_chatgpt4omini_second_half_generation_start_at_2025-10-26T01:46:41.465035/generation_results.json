@@ -1,0 +1,92 @@
+[
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_second_half",
+    "dataset_row_id": 82,
+    "solution": "===START===\nimport Foundation\n\nfunc prime_length(string: String) -> Bool {\n    let length = string.count\n    \n    if length < 2 {\n        return false\n    }\n    \n    for i in 2..<Int(sqrt(Double(length))) + 1 {\n        if length % i == 0 {\n            return false\n        }\n    }\n    \n    return true\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes a string and returns true if the string\n/// length is a prime number or false otherwise\n/// Examples\n/// >>> prime_length(string: \"Hello\")\n/// true\n/// >>> prime_length(string: \"abcdcba\")\n/// true\n/// >>> prime_length(string: \"kittens\")\n/// true\n/// >>> prime_length(string: \"orange\")\n/// false\n\n### Signature\nfunc prime_length(string: String) -> Bool {",
+    "timestamp": "2025-10-26T01:46:44.323348",
+    "response_time": "2.86",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_second_half",
+    "dataset_row_id": 83,
+    "solution": "===START===\nimport Foundation\n\nfunc starts_one_ends(n: Int) -> Int {\n    if n < 1 {\n        return 0\n    }\n    \n    // Count of n-digit numbers\n    let totalCount = Int(pow(10.0, Double(n))) - Int(pow(10.0, Double(n - 1)))\n    \n    // Count of n-digit numbers that start with 1\n    let startsWithOneCount = Int(pow(10.0, Double(n - 1)))\n    \n    // Count of n-digit numbers that end with 1\n    let endsWithOneCount = Int(pow(10.0, Double(n - 1)))\n    \n    // Count of n-digit numbers that start and end with 1\n    let startsAndEndsWithOneCount = Int(pow(10.0, Double(n - 2)))\n    \n    // Total count of numbers that start or end with 1\n    return startsWithOneCount + endsWithOneCount - startsAndEndsWithOneCount\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Given a positive integer n, return the count of the numbers of n-digit\n/// positive integers that start or end with 1.\n\n### Signature\nfunc starts_one_ends(n: Int) -> Int {",
+    "timestamp": "2025-10-26T01:46:49.069005",
+    "response_time": "4.74",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_second_half",
+    "dataset_row_id": 84,
+    "solution": "===START===\nimport Foundation\n\nfunc solve(N: Int) -> String {\n    let binaryString = String(N, radix: 2)\n    let sumOfDigits = binaryString.compactMap { Int(String($0)) }.reduce(0, +)\n    return String(sumOfDigits, radix: 2)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Given a positive integer N, return the total sum of its digits in binary.\n/// Example\n/// >>> solve(N: 1000)\n/// \"1\"\n/// >>> solve(N: 150)\n/// \"110\"\n/// >>> solve(N: 147)\n/// \"1100\"\n/// Variables:\n/// @N integer\n/// Constraints: 0 \u2264 N \u2264 10000.\n/// Output:\n/// a string of binary number\n\n### Signature\nfunc solve(N: Int) -> String {",
+    "timestamp": "2025-10-26T01:46:51.334589",
+    "response_time": "2.26",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_second_half",
+    "dataset_row_id": 85,
+    "solution": "===START===\nimport Foundation\n\nfunc add(lst: [Int]) -> Int {\n    var sum = 0\n    for index in 1..<lst.count where index % 2 != 0 {\n        if lst[index] % 2 == 0 {\n            sum += lst[index]\n        }\n    }\n    return sum\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Given a non-empty array of integers lst. add the even elements that are at odd indices..\n/// Examples:\n/// >>> add(lst: [4, 2, 6, 7])\n/// 2\n\n### Signature\nfunc add(lst: [Int]) -> Int {",
+    "timestamp": "2025-10-26T01:46:53.831563",
+    "response_time": "2.50",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_second_half",
+    "dataset_row_id": 86,
+    "solution": "===START===\nimport Foundation\n\nfunc anti_shuffle(s: String) -> String {\n    let words = s.split(separator: \" \", omittingEmptySubsequences: false)\n    var orderedWords: [String] = []\n    \n    for word in words {\n        let sortedWord = String(word.sorted())\n        orderedWords.append(sortedWord)\n    }\n    \n    return orderedWords.joined(separator: \" \")\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes a string and returns an ordered version of it.\n/// Ordered version of string, is a string where all words (separated by space)\n/// are replaced by a new word where all the characters arranged in\n/// ascending order based on ascii value.\n/// Note: You should keep the order of words and blank spaces in the sentence.\n/// For example:\n/// >>> anti_shuffle(s: \"Hi\")\n/// \"Hi\"\n/// >>> anti_shuffle(s: \"hello\")\n/// \"ehllo\"\n/// >>> anti_shuffle(s: \"Hello World!!!\")\n/// \"Hello !!!Wdlor\"\n\n### Signature\nfunc anti_shuffle(s: String) -> String {",
+    "timestamp": "2025-10-26T01:46:56.308331",
+    "response_time": "2.48",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_second_half",
+    "dataset_row_id": 87,
+    "solution": "===START===\nimport Foundation\n\nfunc get_row(lst: [[Int]], x: Int) -> [(Int, Int)] {\n    var coordinates: [(Int, Int)] = []\n    \n    for (rowIndex, row) in lst.enumerated() {\n        for (colIndex, value) in row.enumerated() {\n            if value == x {\n                coordinates.append((rowIndex, colIndex))\n            }\n        }\n    }\n    \n    coordinates.sort { \n        if $0.0 == $1.0 {\n            return $0.1 > $1.1\n        }\n        return $0.0 < $1.0\n    }\n    \n    return coordinates\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// You are given a 2 dimensional data, as a nested arrays,\n/// which is similar to matrix, however, unlike matrices,\n/// each row may contain a different number of columns.\n/// Given lst, and integer x, find integers x in the array,\n/// and return array of tuples, [(x1, y1), (x2, y2) ...] such that\n/// each tuple is a coordinate - (row, columns), starting with 0.\n/// Sort coordinates initially by rows in ascending order.\n/// Also, sort coordinates of the row by columns in descending order.\n/// Examples:\n/// >>> get_row(lst: [[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 1, 6], [1, 2, 3, 4, 5, 1]], x: 1)\n/// [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n/// >>> get_row(lst: [] as [[Int]], x: 1)\n/// [] as [(Int, Int)]\n/// >>> get_row(lst: [[] as [Int], [1], [1, 2, 3]], x: 3)\n/// [(2, 2)]\n\n### Signature\nfunc get_row(lst: [[Int]], x: Int) -> [(Int, Int)] {",
+    "timestamp": "2025-10-26T01:47:00.542371",
+    "response_time": "4.23",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_second_half",
+    "dataset_row_id": 88,
+    "solution": "===START===\nimport Foundation\n\nfunc sort_array(array: [Int]) -> [Int] {\n    guard !array.isEmpty else { return [] }\n    \n    let first = array[0]\n    let last = array[array.count - 1]\n    let sum = first + last\n    \n    if sum % 2 == 0 {\n        return array.sorted(by: >)\n    } else {\n        return array.sorted()\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Given an array of non-negative integers, return a coswift of the given array after sorting,\n/// you will sort the given array in ascending order if the sum( first index value, last index value) is odd,\n/// or sort it in descending order if the sum( first index value, last index value) is even.\n/// Note:\n/// * don't change the given array.\n/// Examples:\n/// >>> sort_array(array: [] as [Int])\n/// [] as [Int]\n/// >>> sort_array(array: [5])\n/// [5]\n/// >>> sort_array(array: [2, 4, 3, 0, 1, 5])\n/// [0, 1, 2, 3, 4, 5]\n/// >>> sort_array(array: [2, 4, 3, 0, 1, 5, 6])\n/// [6, 5, 4, 3, 2, 1, 0]\n\n### Signature\nfunc sort_array(array: [Int]) -> [Int] {",
+    "timestamp": "2025-10-26T01:47:02.835576",
+    "response_time": "2.29",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_second_half",
+    "dataset_row_id": 89,
+    "solution": "===START===\nimport Foundation\n\nfunc encrypt(s: String) -> String {\n    let alphabet = Array(\"abcdefghijklmnopqrstuvwxyz\")\n    var encryptedString = \"\"\n\n    for char in s {\n        if let index = alphabet.firstIndex(of: char) {\n            let newIndex = (index + 4) % 26\n            encryptedString.append(alphabet[newIndex])\n        }\n    }\n    \n    return encryptedString\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Create a function encrypt that takes a string as an argument and\n/// returns a string encrypted with the alphabet being rotated. \n/// The alphabet should be rotated in a manner such that the letters \n/// shift down by two multiplied to two places.\n/// For example:\n/// >>> encrypt(s: \"hi\")\n/// \"lm\"\n/// >>> encrypt(s: \"asdfghjkl\")\n/// \"ewhjklnop\"\n/// >>> encrypt(s: \"gf\")\n/// \"kj\"\n/// >>> encrypt(s: \"et\")\n/// \"ix\"\n\n### Signature\nfunc encrypt(s: String) -> String {",
+    "timestamp": "2025-10-26T01:47:05.280374",
+    "response_time": "2.44",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4omini_second_half",
+    "dataset_row_id": 90,
+    "solution": "===START===\nimport Foundation\n\nfunc next_smallest(lst: [Int]) -> Int? {\n    let uniqueSorted = Array(Set(lst)).sorted()\n    return uniqueSorted.count > 1 ? uniqueSorted[1] : nil\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// You are given an array of integers.\n/// Write a function next_smallest() that returns the 2nd smallest element of the array.\n/// Return nil if there is no such element.\n/// >>> next_smallest(lst: [1, 2, 3, 4, 5])\n/// 2\n/// >>> next_smallest(lst: [5, 1, 4, 3, 2])\n/// 2\n/// >>> next_smallest(lst: [] as [Int])\n/// nil\n/// >>> next_smallest(lst: [1, 1])\n/// nil\n\n### Signature\nfunc next_smallest(lst: [Int]) -> Int? {",
+    "timestamp": "2025-10-26T01:47:07.982757",
+    "response_time": "2.70",
+    "context": null
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "expected_total": 396,
+  "dataset_rows": 792,
+  "original_dataset_rows": 396,
+  "ratio_of_rows": "1.0",
+  "start_index": 0,
+  "end_index": null,
+  "generation_errors_count": 0,
+  "successful_generations_count": 396,
+  "research_question": "rq1_mobile_lang",
+  "test_driven": true,
+  "llm_to_use": "QWEN_14B_CODER",
+  "merged_from": [
+    "mbpp_swift_qwen25coder14b_td_metadata.json",
+    "mbpp_swift_qwen25coder14b_second_half_td_metadata.json"
+  ],
+  "timestamp": "2025-10-29T15:26:24.257439"
+}

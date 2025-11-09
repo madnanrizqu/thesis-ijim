@@ -1,0 +1,18 @@
+[
+  {
+    "dataset_name": "mbpp_java_qwen25coder14b_td",
+    "dataset_row_id": 128,
+    "error": "[Errno 32] Broken pipe",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find words that are longer than n characters from a given array list of words.\n\n### Signature\n    public static ArrayList<String> longWords(long n, String str) {\n\n### Test\nassert(Problem.longWords((3l), (\"python is a programming language\")).equals((new ArrayList<String>(Arrays.asList((String)\"python\", (String)\"programming\", (String)\"language\")))));",
+    "timestamp": "2025-10-27T22:36:42.354947"
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder14b_td",
+    "dataset_row_id": 240,
+    "error": "[Errno 32] Broken pipe",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function that takes in two array lists and replaces the last element of the first array list with the elements of the second array list.\n\n### Signature\n    public static ArrayList<Object> replaceList(ArrayList<Object> list1, ArrayList<Object> list2) {\n\n### Test\nassert(Problem.replaceList((new ArrayList<Object>(Arrays.asList((long)1l, (long)3l, (long)5l, (long)7l, (long)9l, (long)10l))), (new ArrayList<Object>(Arrays.asList((long)2l, (long)4l, (long)6l, (long)8l)))).equals((new ArrayList<Object>(Arrays.asList((long)1l, (long)3l, (long)5l, (long)7l, (long)9l, (long)2l, (long)4l, (long)6l, (long)8l)))));",
+    "timestamp": "2025-10-27T22:40:00.309804"
+  }
+]

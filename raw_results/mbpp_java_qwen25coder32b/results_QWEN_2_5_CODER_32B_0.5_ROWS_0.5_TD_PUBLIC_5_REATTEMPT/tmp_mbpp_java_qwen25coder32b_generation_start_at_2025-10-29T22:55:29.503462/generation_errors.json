@@ -1,0 +1,10 @@
+[
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b",
+    "dataset_row_id": 3,
+    "error": "Error code: 400 - {'error': 'Bad Request: The endpoint is paused, ask a maintainer to restart it'}",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to identify non-prime numbers.\n\n### Signature\n    public static boolean isNotPrime(long n) {",
+    "timestamp": "2025-10-29T22:55:30.798653"
+  }
+]

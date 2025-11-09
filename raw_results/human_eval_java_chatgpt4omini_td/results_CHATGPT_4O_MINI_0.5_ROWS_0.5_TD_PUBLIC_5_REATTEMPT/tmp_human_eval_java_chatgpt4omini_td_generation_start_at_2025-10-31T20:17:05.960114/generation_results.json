@@ -1,0 +1,312 @@
+[
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 0,
+    "solution": "===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static boolean hasCloseElements(ArrayList<Float> numbers, float threshold) {\n        for (int i = 0; i < numbers.size(); i++) {\n            for (int j = i + 1; j < numbers.size(); j++) {\n                if (Math.abs(numbers.get(i) - numbers.get(j)) < threshold) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Check if in given array list of numbers, are any two numbers closer to each other than\n    // given threshold.\n    // >>> hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.0f))), (0.5f))\n    // (false)\n    // >>> hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.8f, (float)3.0f, (float)4.0f, (float)5.0f, (float)2.0f))), (0.3f))\n    // (true)\n\n### Signature\n    public static boolean hasCloseElements(ArrayList<Float> numbers, float threshold) {\n\n### Test\nassert(Problem.hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.9f, (float)4.0f, (float)5.0f, (float)2.2f))), (0.3f)) == (true));\nassert(Problem.hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.9f, (float)4.0f, (float)5.0f, (float)2.2f))), (0.05f)) == (false));\nassert(Problem.hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)5.9f, (float)4.0f, (float)5.0f))), (0.95f)) == (true));",
+    "timestamp": "2025-10-31T20:17:09.029588",
+    "response_time": "3.07",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 1,
+    "solution": "===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<String> separateParenGroups(String paren_string) {\n        ArrayList<String> result = new ArrayList<>();\n        StringBuilder currentGroup = new StringBuilder();\n        int balance = 0;\n\n        for (char c : paren_string.replace(\" \", \"\").toCharArray()) {\n            if (c == '(') {\n                if (balance == 0 && currentGroup.length() > 0) {\n                    result.add(currentGroup.toString());\n                    currentGroup.setLength(0);\n                }\n                currentGroup.append(c);\n                balance++;\n            } else if (c == ')') {\n                currentGroup.append(c);\n                balance--;\n                if (balance == 0) {\n                    result.add(currentGroup.toString());\n                    currentGroup.setLength(0);\n                }\n            }\n        }\n\n        return result;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    // separate those group into separate strings and return the array list of those.\n    // Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    // Ignore any spaces in the input string.\n    // >>> separateParenGroups((\"( ) (( )) (( )( ))\"))\n    // (new ArrayList<String>(Arrays.asList((String)\"()\", (String)\"(())\", (String)\"(()())\")))\n\n### Signature\n    public static ArrayList<String> separateParenGroups(String paren_string) {\n\n### Test\nassert(Problem.separateParenGroups((\"(()()) ((())) () ((())()())\")).equals((new ArrayList<String>(Arrays.asList((String)\"(()())\", (String)\"((()))\", (String)\"()\", (String)\"((())()())\")))));\nassert(Problem.separateParenGroups((\"() (()) ((())) (((())))\")).equals((new ArrayList<String>(Arrays.asList((String)\"()\", (String)\"(())\", (String)\"((()))\", (String)\"(((())))\")))));",
+    "timestamp": "2025-10-31T20:17:13.482415",
+    "response_time": "4.45",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 2,
+    "solution": "===START===\npublic class Problem {\n    public static float truncateNumber(float number) {\n        return number - (int) number;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive floating point number, it can be decomposed into\n    // and integer part (largest integer smaller than given number) and decimals\n    // (leftover part always smaller than 1).\n    // Return the decimal part of the number.\n    // >>> truncateNumber((3.5f))\n    // (0.5f)\n\n### Signature\n    public static float truncateNumber(float number) {\n\n### Test\nassert(Problem.truncateNumber((3.5f)) == (0.5f));",
+    "timestamp": "2025-10-31T20:17:14.786153",
+    "response_time": "1.30",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 3,
+    "solution": "===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static boolean belowZero(ArrayList<Long> operations) {\n        long balance = 0;\n        for (Long operation : operations) {\n            balance += operation;\n            if (balance < 0) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // You're given an array array list of deposit and withdrawal operations on a bank account that starts with\n    // zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n    // at that point function should return true. Otherwise it should return false.\n    // >>> belowZero((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l))))\n    // (false)\n    // >>> belowZero((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)-4l, (long)5l))))\n    // (true)\n\n### Signature\n    public static boolean belowZero(ArrayList<Long> operations) {\n\n### Test\nassert(Problem.belowZero((new ArrayList<Long>(Arrays.asList()))) == (false));\nassert(Problem.belowZero((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)-3l, (long)1l, (long)2l, (long)-3l)))) == (false));\nassert(Problem.belowZero((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)-4l, (long)5l, (long)6l)))) == (true));",
+    "timestamp": "2025-10-31T20:17:17.093737",
+    "response_time": "2.31",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 4,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static float meanAbsoluteDeviation(ArrayList<Float> numbers) {\n        if (numbers == null || numbers.isEmpty()) {\n            return 0.0f;\n        }\n\n        float sum = 0.0f;\n        for (float number : numbers) {\n            sum += number;\n        }\n        float mean = sum / numbers.size();\n\n        float madSum = 0.0f;\n        for (float number : numbers) {\n            madSum += Math.abs(number - mean);\n        }\n\n        return madSum / numbers.size();\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // For a given array list of input numbers, calculate Mean Absolute Deviation\n    // around the mean of this dataset.\n    // Mean Absolute Deviation is the average absolute difference between each\n    // element and a centerpoint (mean in this case):\n    // MAD = average | x - x_mean |\n    // >>> meanAbsoluteDeviation((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.0f, (float)4.0f))))\n    // (1.0f)\n\n### Signature\n    public static float meanAbsoluteDeviation(ArrayList<Float> numbers) {\n\n### Test\nassert(Problem.meanAbsoluteDeviation((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f)))) == (0.5f));",
+    "timestamp": "2025-10-31T20:17:20.297979",
+    "response_time": "3.20",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 5,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    public static ArrayList<Long> intersperse(ArrayList<Long> numbers, long delimeter) {\n        ArrayList<Long> result = new ArrayList<>();\n        for (int i = 0; i < numbers.size(); i++) {\n            result.add(numbers.get(i));\n            if (i < numbers.size() - 1) {\n                result.add(delimeter);\n            }\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Insert a number 'delimeter' between every two consecutive elements of input array list `numbers'\n    // >>> intersperse((new ArrayList<Long>(Arrays.asList())), (4l))\n    // (new ArrayList<Long>(Arrays.asList()))\n    // >>> intersperse((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l))), (4l))\n    // (new ArrayList<Long>(Arrays.asList((long)1l, (long)4l, (long)2l, (long)4l, (long)3l)))\n\n### Signature\n    public static ArrayList<Long> intersperse(ArrayList<Long> numbers, long delimeter) {\n\n### Test\nassert(Problem.intersperse((new ArrayList<Long>(Arrays.asList())), (7l)).equals((new ArrayList<Long>(Arrays.asList()))));",
+    "timestamp": "2025-10-31T20:17:22.790038",
+    "response_time": "2.49",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 6,
+    "solution": "===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<Long> parseNestedParens(String paren_string) {\n        String[] groups = paren_string.split(\" \");\n        ArrayList<Long> result = new ArrayList<>();\n        \n        for (String group : groups) {\n            long maxDepth = 0;\n            long currentDepth = 0;\n            \n            for (char ch : group.toCharArray()) {\n                if (ch == '(') {\n                    currentDepth++;\n                    maxDepth = Math.max(maxDepth, currentDepth);\n                } else if (ch == ')') {\n                    currentDepth--;\n                }\n            }\n            result.add(maxDepth);\n        }\n        \n        return result;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    // For each of the group, output the deepest level of nesting of parentheses.\n    // E.g. (()()) has maximum two levels of nesting while ((())) has three.\n    // >>> parseNestedParens((\"(()()) ((())) () ((())()())\"))\n    // (new ArrayList<Long>(Arrays.asList((long)2l, (long)3l, (long)1l, (long)3l)))\n\n### Signature\n    public static ArrayList<Long> parseNestedParens(String paren_string) {\n\n### Test\nassert(Problem.parseNestedParens((\"(()()) ((())) () ((())()())\")).equals((new ArrayList<Long>(Arrays.asList((long)2l, (long)3l, (long)1l, (long)3l)))));",
+    "timestamp": "2025-10-31T20:17:27.528588",
+    "response_time": "4.74",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 7,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static ArrayList<String> filterBySubstring(ArrayList<String> strings, String substring) {\n        ArrayList<String> result = new ArrayList<>();\n        for (String str : strings) {\n            if (str.contains(substring)) {\n                result.add(str);\n            }\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Filter an input array list of strings only for ones that contain given substring\n    // >>> filterBySubstring((new ArrayList<String>(Arrays.asList())), (\"a\"))\n    // (new ArrayList<String>(Arrays.asList()))\n    // >>> filterBySubstring((new ArrayList<String>(Arrays.asList((String)\"abc\", (String)\"bacd\", (String)\"cde\", (String)\"array\"))), (\"a\"))\n    // (new ArrayList<String>(Arrays.asList((String)\"abc\", (String)\"bacd\", (String)\"array\")))\n\n### Signature\n    public static ArrayList<String> filterBySubstring(ArrayList<String> strings, String substring) {\n\n### Test\nassert(Problem.filterBySubstring((new ArrayList<String>(Arrays.asList())), (\"john\")).equals((new ArrayList<String>(Arrays.asList()))));\nassert(Problem.filterBySubstring((new ArrayList<String>(Arrays.asList((String)\"xxx\", (String)\"asd\", (String)\"xxy\", (String)\"john doe\", (String)\"xxxAAA\", (String)\"xxx\"))), (\"xxx\")).equals((new ArrayList<String>(Arrays.asList((String)\"xxx\", (String)\"xxxAAA\", (String)\"xxx\")))));",
+    "timestamp": "2025-10-31T20:17:29.930359",
+    "response_time": "2.40",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 8,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Pair<T, U> {\n    private T first;\n    private U second;\n\n    private Pair(T first, U second) {\n        this.first = first;\n        this.second = second;\n    }\n\n    public static <T, U> Pair<T, U> with(T first, U second) {\n        return new Pair<>(first, second);\n    }\n\n    @Override\n    public boolean equals(Object obj) {\n        if (this == obj) return true;\n        if (obj == null || getClass() != obj.getClass()) return false;\n        Pair<?, ?> pair = (Pair<?, ?>) obj;\n        return first.equals(pair.first) && second.equals(pair.second);\n    }\n}\n\npublic class Problem {\n    public static Pair<Long, Long> sumProduct(ArrayList<Long> numbers) {\n        long sum = 0;\n        long product = 1;\n\n        for (Long number : numbers) {\n            sum += number;\n            product *= number;\n        }\n\n        return Pair.with(sum, product);\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // For a given array list of integers, return a pair consisting of a sum and a product of all the integers in an array array list.\n    // Empty sum should be equal to 0 and empty product should be equal to 1.\n    // >>> sumProduct((new ArrayList<Long>(Arrays.asList())))\n    // (Pair.with(0l, 1l))\n    // >>> sumProduct((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l))))\n    // (Pair.with(10l, 24l))\n\n### Signature\n    public static Pair<Long, Long> sumProduct(ArrayList<Long> numbers) {\n\n### Test\nassert(Problem.sumProduct((new ArrayList<Long>(Arrays.asList()))).equals((Pair.with(0l, 1l))));\nassert(Problem.sumProduct((new ArrayList<Long>(Arrays.asList((long)1l, (long)1l, (long)1l)))).equals((Pair.with(3l, 1l))));",
+    "timestamp": "2025-10-31T20:17:34.857916",
+    "response_time": "4.93",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 9,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static ArrayList<Long> rollingMax(ArrayList<Long> numbers) {\n        ArrayList<Long> result = new ArrayList<>();\n        Long currentMax = null;\n\n        for (Long number : numbers) {\n            if (currentMax == null || number > currentMax) {\n                currentMax = number;\n            }\n            result.add(currentMax);\n        }\n\n        return result;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // From a given array list of integers, generate an array array list of rolling maximum element found until given moment\n    // in the sequence.\n    // >>> rollingMax((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)2l, (long)3l, (long)4l, (long)2l))))\n    // (new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)3l, (long)3l, (long)4l, (long)4l)))\n\n### Signature\n    public static ArrayList<Long> rollingMax(ArrayList<Long> numbers) {\n\n### Test\nassert(Problem.rollingMax((new ArrayList<Long>(Arrays.asList()))).equals((new ArrayList<Long>(Arrays.asList()))));\nassert(Problem.rollingMax((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l)))).equals((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l)))));",
+    "timestamp": "2025-10-31T20:17:37.143394",
+    "response_time": "2.28",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 10,
+    "solution": "===START===\npublic class Problem {\n    public static String makePalindrome(String string) {\n        if (string.isEmpty()) {\n            return string;\n        }\n        \n        int n = string.length();\n        int end = n;\n        \n        // Find the longest palindromic suffix\n        while (end > 0) {\n            if (isPalindrome(string.substring(0, end))) {\n                break;\n            }\n            end--;\n        }\n        \n        // Append the reverse of the prefix to the original string\n        String prefix = string.substring(end);\n        StringBuilder palindrome = new StringBuilder(string);\n        palindrome.append(new StringBuilder(prefix).reverse());\n        \n        return palindrome.toString();\n    }\n    \n    private static boolean isPalindrome(String s) {\n        int left = 0, right = s.length() - 1;\n        while (left < right) {\n            if (s.charAt(left) != s.charAt(right)) {\n                return false;\n            }\n            left++;\n            right--;\n        }\n        return true;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Find the shortest palindrome that begins with a supplied string.\n    // Algorithm idea is simple:\n    // - Find the longest postfix of supplied string that is a palindrome.\n    // - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    // >>> makePalindrome((\"\"))\n    // (\"\")\n    // >>> makePalindrome((\"cat\"))\n    // (\"catac\")\n    // >>> makePalindrome((\"cata\"))\n    // (\"catac\")\n\n### Signature\n    public static String makePalindrome(String string) {\n\n### Test\nassert(Problem.makePalindrome((\"\")).equals((\"\")));\nassert(Problem.makePalindrome((\"x\")).equals((\"x\")));",
+    "timestamp": "2025-10-31T20:17:42.316154",
+    "response_time": "5.17",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 11,
+    "solution": "===START===\nimport java.util.StringJoiner;\n\npublic class Problem {\n    public static String stringXor(String a, String b) {\n        StringBuilder result = new StringBuilder();\n        for (int i = 0; i < a.length(); i++) {\n            // Perform XOR operation\n            char xorResult = (a.charAt(i) == b.charAt(i)) ? '0' : '1';\n            result.append(xorResult);\n        }\n        return result.toString();\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Input are two strings a and b consisting only of 1s and 0s.\n    // Perform binary XOR on these inputs and return result also as a string.\n    // >>> stringXor((\"010\"), (\"110\"))\n    // (\"100\")\n\n### Signature\n    public static String stringXor(String a, String b) {\n\n### Test\nassert(Problem.stringXor((\"111000\"), (\"101010\")).equals((\"010010\")));",
+    "timestamp": "2025-10-31T20:17:44.610145",
+    "response_time": "2.29",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 12,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Optional;\n\nclass Problem {\n    public static Optional<String> longest(ArrayList<String> strings) {\n        if (strings.isEmpty()) {\n            return Optional.empty();\n        }\n        \n        String longestString = strings.get(0);\n        \n        for (String str : strings) {\n            if (str.length() > longestString.length()) {\n                longestString = str;\n            }\n        }\n        \n        return Optional.of(longestString);\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Out of array list of strings, return the longest one. Return the first one in case of multiple\n    // strings of the same length. Return null in case the input array list is empty.\n    // >>> longest((new ArrayList<String>(Arrays.asList())))\n    // Optional.empty()\n    // >>> longest((new ArrayList<String>(Arrays.asList((String)\"a\", (String)\"b\", (String)\"c\"))))\n    // Optional.of(\"a\")\n    // >>> longest((new ArrayList<String>(Arrays.asList((String)\"a\", (String)\"bb\", (String)\"ccc\"))))\n    // Optional.of(\"ccc\")\n\n### Signature\n    public static Optional<String> longest(ArrayList<String> strings) {\n\n### Test\nassert(Problem.longest((new ArrayList<String>(Arrays.asList()))).equals(Optional.empty()));",
+    "timestamp": "2025-10-31T20:17:47.469343",
+    "response_time": "2.86",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 13,
+    "solution": "===START===\npublic class Problem {\n    // Return a greatest common divisor of two integers a and b\n    public static long greatestCommonDivisor(long a, long b) {\n        while (b != 0) {\n            long temp = b;\n            b = a % b;\n            a = temp;\n        }\n        return a;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Return a greatest common divisor of two integers a and b\n    // >>> greatestCommonDivisor((3l), (5l))\n    // (1l)\n    // >>> greatestCommonDivisor((25l), (15l))\n    // (5l)\n\n### Signature\n    public static long greatestCommonDivisor(long a, long b) {\n\n### Test\nassert(Problem.greatestCommonDivisor((3l), (7l)) == (1l));\nassert(Problem.greatestCommonDivisor((10l), (15l)) == (5l));",
+    "timestamp": "2025-10-31T20:17:49.531872",
+    "response_time": "2.06",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 14,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static ArrayList<String> allPrefixes(String string) {\n        ArrayList<String> prefixes = new ArrayList<>();\n        for (int i = 1; i <= string.length(); i++) {\n            prefixes.add(string.substring(0, i));\n        }\n        return prefixes;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Return array list of all prefixes from shortest to longest of the input string\n    // >>> allPrefixes((\"abc\"))\n    // (new ArrayList<String>(Arrays.asList((String)\"a\", (String)\"ab\", (String)\"abc\")))\n\n### Signature\n    public static ArrayList<String> allPrefixes(String string) {\n\n### Test\nassert(Problem.allPrefixes((\"\")).equals((new ArrayList<String>(Arrays.asList()))));",
+    "timestamp": "2025-10-31T20:17:51.378169",
+    "response_time": "1.84",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 15,
+    "solution": "===START===\npublic class Problem {\n    public static String stringSequence(long n) {\n        StringBuilder result = new StringBuilder();\n        for (long i = 0; i <= n; i++) {\n            result.append(i);\n            if (i < n) {\n                result.append(\" \");\n            }\n        }\n        return result.toString();\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    // >>> stringSequence((0l))\n    // (\"0\")\n    // >>> stringSequence((5l))\n    // (\"0 1 2 3 4 5\")\n\n### Signature\n    public static String stringSequence(long n) {\n\n### Test\nassert(Problem.stringSequence((0l)).equals((\"0\")));",
+    "timestamp": "2025-10-31T20:17:53.137352",
+    "response_time": "1.76",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 16,
+    "solution": "===START===\nimport java.util.HashSet;\n\nclass Problem {\n    public static long countDistinctCharacters(String string) {\n        HashSet<Character> distinctCharacters = new HashSet<>();\n        for (char c : string.toLowerCase().toCharArray()) {\n            distinctCharacters.add(c);\n        }\n        return distinctCharacters.size();\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a string, find out how many distinct characters (regardless of case) does it consist of\n    // >>> countDistinctCharacters((\"xyzXYZ\"))\n    // (3l)\n    // >>> countDistinctCharacters((\"Jerry\"))\n    // (4l)\n\n### Signature\n    public static long countDistinctCharacters(String string) {\n\n### Test\nassert(Problem.countDistinctCharacters((\"\")) == (0l));\nassert(Problem.countDistinctCharacters((\"abcde\")) == (5l));",
+    "timestamp": "2025-10-31T20:17:55.804413",
+    "response_time": "2.66",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 17,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static ArrayList<Long> parseMusic(String music_string) {\n        ArrayList<Long> beats = new ArrayList<>();\n        String[] notes = music_string.split(\" \");\n        \n        for (String note : notes) {\n            switch (note) {\n                case \"o\":\n                    beats.add(4L);\n                    break;\n                case \"o|\":\n                    beats.add(2L);\n                    break;\n                case \".|\":\n                    beats.add(1L);\n                    break;\n                default:\n                    break;\n            }\n        }\n        \n        return beats;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Input to this function is a string representing musical notes in a special ASCII format.\n    // Your task is to parse this string and return array list of integers corresponding to how many beats does each\n    // not last.\n    // Here is a legend:\n    // 'o' - whole note, lasts four beats\n    // 'o|' - half note, lasts two beats\n    // '.|' - quater note, lasts one beat\n    // >>> parseMusic((\"o o| .| o| o| .| .| .| .| o o\"))\n    // (new ArrayList<Long>(Arrays.asList((long)4l, (long)2l, (long)1l, (long)2l, (long)2l, (long)1l, (long)1l, (long)1l, (long)1l, (long)4l, (long)4l)))\n\n### Signature\n    public static ArrayList<Long> parseMusic(String music_string) {\n\n### Test\nassert(Problem.parseMusic((\"\")).equals((new ArrayList<Long>(Arrays.asList()))));\nassert(Problem.parseMusic((\"o o o o\")).equals((new ArrayList<Long>(Arrays.asList((long)4l, (long)4l, (long)4l, (long)4l)))));",
+    "timestamp": "2025-10-31T20:17:59.727371",
+    "response_time": "3.92",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 18,
+    "solution": "===START===\nimport java.util.regex.Matcher;\nimport java.util.regex.Pattern;\n\npublic class Problem {\n    public static long howManyTimes(String string, String substring) {\n        if (substring.isEmpty()) {\n            return 0;\n        }\n        Pattern pattern = Pattern.compile(\"(?=\" + Pattern.quote(substring) + \")\");\n        Matcher matcher = pattern.matcher(string);\n        long count = 0;\n        while (matcher.find()) {\n            count++;\n        }\n        return count;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Find how many times a given substring can be found in the original string. Count overlaping cases.\n    // >>> howManyTimes((\"\"), (\"a\"))\n    // (0l)\n    // >>> howManyTimes((\"aaa\"), (\"a\"))\n    // (3l)\n    // >>> howManyTimes((\"aaaa\"), (\"aa\"))\n    // (3l)\n\n### Signature\n    public static long howManyTimes(String string, String substring) {\n\n### Test\nassert(Problem.howManyTimes((\"\"), (\"x\")) == (0l));\nassert(Problem.howManyTimes((\"xyxyxyx\"), (\"x\")) == (4l));",
+    "timestamp": "2025-10-31T20:18:02.603621",
+    "response_time": "2.87",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 19,
+    "solution": "===START===\nimport java.util.Arrays;\nimport java.util.Comparator;\n\npublic class Problem {\n    public static String sortNumbers(String numbers) {\n        String[] numWords = numbers.split(\" \");\n        String[] validWords = {\"zero\", \"one\", \"two\", \"three\", \"four\", \"five\", \"six\", \"seven\", \"eight\", \"nine\"};\n        \n        Arrays.sort(numWords, new Comparator<String>() {\n            public int compare(String a, String b) {\n                return Integer.compare(Arrays.asList(validWords).indexOf(a), Arrays.asList(validWords).indexOf(b));\n            }\n        });\n        \n        return String.join(\" \", numWords);\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    // Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    // Return the string with numbers sorted from smallest to largest\n    // >>> sortNumbers((\"three one five\"))\n    // (\"one three five\")\n\n### Signature\n    public static String sortNumbers(String numbers) {\n\n### Test\nassert(Problem.sortNumbers((\"\")).equals((\"\")));\nassert(Problem.sortNumbers((\"three\")).equals((\"three\")));",
+    "timestamp": "2025-10-31T20:18:09.846448",
+    "response_time": "7.24",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 20,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.Comparator;\n\nclass Pair<T, U> {\n    private T first;\n    private U second;\n\n    private Pair(T first, U second) {\n        this.first = first;\n        this.second = second;\n    }\n\n    public static <T, U> Pair<T, U> with(T first, U second) {\n        return new Pair<>(first, second);\n    }\n\n    @Override\n    public boolean equals(Object obj) {\n        if (this == obj) return true;\n        if (!(obj instanceof Pair)) return false;\n        Pair<?, ?> pair = (Pair<?, ?>) obj;\n        return first.equals(pair.first) && second.equals(pair.second);\n    }\n}\n\npublic class Problem {\n    public static Pair<Float, Float> findClosestElements(ArrayList<Float> numbers) {\n        Collections.sort(numbers);\n        float minDiff = Float.MAX_VALUE;\n        Pair<Float, Float> closestPair = null;\n\n        for (int i = 0; i < numbers.size() - 1; i++) {\n            float diff = numbers.get(i + 1) - numbers.get(i);\n            if (diff < minDiff) {\n                minDiff = diff;\n                closestPair = Pair.with(numbers.get(i), numbers.get(i + 1));\n            }\n        }\n        return closestPair;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // From a supplied array list of numbers (of length at least two) select and return two that are the closest to each\n    // other and return them in order (smaller number, larger number).\n    // >>> findClosestElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.0f, (float)4.0f, (float)5.0f, (float)2.2f))))\n    // (Pair.with(2.0f, 2.2f))\n    // >>> findClosestElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.0f, (float)4.0f, (float)5.0f, (float)2.0f))))\n    // (Pair.with(2.0f, 2.0f))\n\n### Signature\n    public static Pair<Float, Float> findClosestElements(ArrayList<Float> numbers) {\n\n### Test\nassert(Problem.findClosestElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.9f, (float)4.0f, (float)5.0f, (float)2.2f)))).equals((Pair.with(3.9f, 4.0f))));\nassert(Problem.findClosestElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)5.9f, (float)4.0f, (float)5.0f)))).equals((Pair.with(5.0f, 5.9f))));",
+    "timestamp": "2025-10-31T20:18:16.394977",
+    "response_time": "6.55",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 21,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static ArrayList<Float> rescaleToUnit(ArrayList<Float> numbers) {\n        float min = Float.MAX_VALUE;\n        float max = Float.MIN_VALUE;\n\n        for (Float number : numbers) {\n            if (number < min) {\n                min = number;\n            }\n            if (number > max) {\n                max = number;\n            }\n        }\n\n        ArrayList<Float> rescaled = new ArrayList<>();\n        for (Float number : numbers) {\n            float scaledValue = (number - min) / (max - min);\n            rescaled.add(scaledValue);\n        }\n\n        return rescaled;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Given array list of numbers (of at least two elements), apply a linear transform to that array list,\n    // such that the smallest number will become 0 and the largest will become 1\n    // >>> rescaleToUnit((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.0f, (float)4.0f, (float)5.0f))))\n    // (new ArrayList<Float>(Arrays.asList((float)0.0f, (float)0.25f, (float)0.5f, (float)0.75f, (float)1.0f)))\n\n### Signature\n    public static ArrayList<Float> rescaleToUnit(ArrayList<Float> numbers) {\n\n### Test\nassert(Problem.rescaleToUnit((new ArrayList<Float>(Arrays.asList((float)2.0f, (float)49.9f)))).equals((new ArrayList<Float>(Arrays.asList((float)0.0f, (float)1.0f)))));\nassert(Problem.rescaleToUnit((new ArrayList<Float>(Arrays.asList((float)100.0f, (float)49.9f)))).equals((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)0.0f)))));",
+    "timestamp": "2025-10-31T20:18:19.503664",
+    "response_time": "3.11",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 22,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static ArrayList<Long> filterIntegers(ArrayList<Object> values) {\n        ArrayList<Long> result = new ArrayList<>();\n        for (Object value : values) {\n            if (value instanceof Long) {\n                result.add((Long) value);\n            }\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Filter given array list of any javathon values only for integers\n    // >>> filterIntegers((new ArrayList<Object>(Arrays.asList((String)\"a\", (String)3.14f, (String)5l))))\n    // (new ArrayList<Long>(Arrays.asList((long)5l)))\n    // >>> filterIntegers((new ArrayList<Object>(Arrays.asList(1l, 2l, 3l, \"abc\", new HashMap<Long,Long>(Map.of()), new ArrayList<Long>(Arrays.asList())))))\n    // (new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)))\n\n### Signature\n    public static ArrayList<Long> filterIntegers(ArrayList<Object> values) {\n\n### Test\nassert(Problem.filterIntegers((new ArrayList<Object>(Arrays.asList()))).equals((new ArrayList<Long>(Arrays.asList()))));",
+    "timestamp": "2025-10-31T20:18:21.433796",
+    "response_time": "1.93",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 23,
+    "solution": "===START===\nimport java.util.*;\n\nclass Problem {\n    public static long strlen(String string) {\n        return string.length();\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Return length of given string\n    // >>> stringLength((\"\"))\n    // (0l)\n    // >>> stringLength((\"abc\"))\n    // (3l)\n\n### Signature\n    public static long strlen(String string) {\n\n### Test\nassert(Problem.strlen((\"\")) == (0l));",
+    "timestamp": "2025-10-31T20:18:22.574219",
+    "response_time": "1.14",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 24,
+    "solution": "===START===\npublic class Problem {\n    public static long largestDivisor(long n) {\n        for (long i = n / 2; i >= 1; i--) {\n            if (n % i == 0) {\n                return i;\n            }\n        }\n        return 1; // This line is technically unreachable since n > 0\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // For a given number n, find the largest number that divides n evenly, smaller than n\n    // >>> largestDivisor((15l))\n    // (5l)\n\n### Signature\n    public static long largestDivisor(long n) {\n\n### Test\nassert(Problem.largestDivisor((3l)) == (1l));\nassert(Problem.largestDivisor((7l)) == (1l));",
+    "timestamp": "2025-10-31T20:18:24.690547",
+    "response_time": "2.11",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 25,
+    "solution": "===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<Long> factorize(long n) {\n        ArrayList<Long> factors = new ArrayList<>();\n        for (long i = 2; i * i <= n; i++) {\n            while (n % i == 0) {\n                factors.add(i);\n                n /= i;\n            }\n        }\n        if (n > 1) {\n            factors.add(n);\n        }\n        return factors;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Return array list of prime factors of given integer in the order from smallest to largest.\n    // Each of the factors should be array listed number of times corresponding to how many times it appeares in factorization.\n    // Input number should be equal to the product of all factors\n    // >>> factorize((8l))\n    // (new ArrayList<Long>(Arrays.asList((long)2l, (long)2l, (long)2l)))\n    // >>> factorize((25l))\n    // (new ArrayList<Long>(Arrays.asList((long)5l, (long)5l)))\n    // >>> factorize((70l))\n    // (new ArrayList<Long>(Arrays.asList((long)2l, (long)5l, (long)7l)))\n\n### Signature\n    public static ArrayList<Long> factorize(long n) {\n\n### Test\nassert(Problem.factorize((2l)).equals((new ArrayList<Long>(Arrays.asList((long)2l)))));\nassert(Problem.factorize((4l)).equals((new ArrayList<Long>(Arrays.asList((long)2l, (long)2l)))));\nassert(Problem.factorize((8l)).equals((new ArrayList<Long>(Arrays.asList((long)2l, (long)2l, (long)2l)))));\nassert(Problem.factorize((57l)).equals((new ArrayList<Long>(Arrays.asList((long)3l, (long)19l)))));",
+    "timestamp": "2025-10-31T20:18:27.307216",
+    "response_time": "2.61",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 26,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static ArrayList<Long> removeDuplicates(ArrayList<Long> numbers) {\n        ArrayList<Long> result = new ArrayList<>();\n        ArrayList<Long> duplicates = new ArrayList<>();\n        \n        for (Long number : numbers) {\n            if (numbers.indexOf(number) != numbers.lastIndexOf(number)) {\n                duplicates.add(number);\n            }\n        }\n        \n        for (Long number : numbers) {\n            if (!duplicates.contains(number) && !result.contains(number)) {\n                result.add(number);\n            }\n        }\n        \n        return result;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // From an array array list of integers, remove all elements that occur more than once.\n    // Keep order of elements left the same as in the input.\n    // >>> removeDuplicates((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)2l, (long)4l))))\n    // (new ArrayList<Long>(Arrays.asList((long)1l, (long)3l, (long)4l)))\n\n### Signature\n    public static ArrayList<Long> removeDuplicates(ArrayList<Long> numbers) {\n\n### Test\nassert(Problem.removeDuplicates((new ArrayList<Long>(Arrays.asList()))).equals((new ArrayList<Long>(Arrays.asList()))));",
+    "timestamp": "2025-10-31T20:18:32.377324",
+    "response_time": "5.07",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 27,
+    "solution": "===START===\nimport java.util.StringBuilder;\n\nclass Problem {\n    public static String flipCase(String string) {\n        StringBuilder flipped = new StringBuilder();\n        for (char c : string.toCharArray()) {\n            if (Character.isLowerCase(c)) {\n                flipped.append(Character.toUpperCase(c));\n            } else if (Character.isUpperCase(c)) {\n                flipped.append(Character.toLowerCase(c));\n            } else {\n                flipped.append(c);\n            }\n        }\n        return flipped.toString();\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    // >>> flipCase((\"Hello\"))\n    // (\"hELLO\")\n\n### Signature\n    public static String flipCase(String string) {\n\n### Test\nassert(Problem.flipCase((\"\")).equals((\"\")));",
+    "timestamp": "2025-10-31T20:18:34.984511",
+    "response_time": "2.60",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 28,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static String concatenate(ArrayList<String> strings) {\n        StringBuilder result = new StringBuilder();\n        for (String str : strings) {\n            result.append(str);\n        }\n        return result.toString();\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Concatenate array list of strings into a single string\n    // >>> concatenate((new ArrayList<String>(Arrays.asList())))\n    // (\"\")\n    // >>> concatenate((new ArrayList<String>(Arrays.asList((String)\"a\", (String)\"b\", (String)\"c\"))))\n    // (\"abc\")\n\n### Signature\n    public static String concatenate(ArrayList<String> strings) {\n\n### Test\nassert(Problem.concatenate((new ArrayList<String>(Arrays.asList()))).equals((\"\")));",
+    "timestamp": "2025-10-31T20:18:37.355880",
+    "response_time": "2.37",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 29,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static ArrayList<String> filterByPrefix(ArrayList<String> strings, String prefix) {\n        ArrayList<String> result = new ArrayList<>();\n        for (String str : strings) {\n            if (str.startsWith(prefix)) {\n                result.add(str);\n            }\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Filter an input array list of strings only for ones that start with a given prefix.\n    // >>> filterByPrefix((new ArrayList<String>(Arrays.asList())), (\"a\"))\n    // (new ArrayList<String>(Arrays.asList()))\n    // >>> filterByPrefix((new ArrayList<String>(Arrays.asList((String)\"abc\", (String)\"bcd\", (String)\"cde\", (String)\"array\"))), (\"a\"))\n    // (new ArrayList<String>(Arrays.asList((String)\"abc\", (String)\"array\")))\n\n### Signature\n    public static ArrayList<String> filterByPrefix(ArrayList<String> strings, String prefix) {\n\n### Test\nassert(Problem.filterByPrefix((new ArrayList<String>(Arrays.asList())), (\"john\")).equals((new ArrayList<String>(Arrays.asList()))));",
+    "timestamp": "2025-10-31T20:18:39.275321",
+    "response_time": "1.92",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 30,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static ArrayList<Long> getPositive(ArrayList<Long> l) {\n        ArrayList<Long> positiveNumbers = new ArrayList<>();\n        for (Long number : l) {\n            if (number > 0) {\n                positiveNumbers.add(number);\n            }\n        }\n        return positiveNumbers;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Return only positive numbers in the array list.\n    // >>> getPositive((new ArrayList<Long>(Arrays.asList((long)-1l, (long)2l, (long)-4l, (long)5l, (long)6l))))\n    // (new ArrayList<Long>(Arrays.asList((long)2l, (long)5l, (long)6l)))\n    // >>> getPositive((new ArrayList<Long>(Arrays.asList((long)5l, (long)3l, (long)-5l, (long)2l, (long)-3l, (long)3l, (long)9l, (long)0l, (long)123l, (long)1l, (long)-10l))))\n    // (new ArrayList<Long>(Arrays.asList((long)5l, (long)3l, (long)2l, (long)3l, (long)9l, (long)123l, (long)1l)))\n\n### Signature\n    public static ArrayList<Long> getPositive(ArrayList<Long> l) {\n\n### Test\nassert(Problem.getPositive((new ArrayList<Long>(Arrays.asList((long)-1l, (long)-2l, (long)4l, (long)5l, (long)6l)))).equals((new ArrayList<Long>(Arrays.asList((long)4l, (long)5l, (long)6l)))));\nassert(Problem.getPositive((new ArrayList<Long>(Arrays.asList((long)5l, (long)3l, (long)-5l, (long)2l, (long)3l, (long)3l, (long)9l, (long)0l, (long)123l, (long)1l, (long)-10l)))).equals((new ArrayList<Long>(Arrays.asList((long)5l, (long)3l, (long)2l, (long)3l, (long)3l, (long)9l, (long)123l, (long)1l)))));",
+    "timestamp": "2025-10-31T20:18:42.290796",
+    "response_time": "3.01",
+    "context": null
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 0,
+    "solution": "===START===\nimport Foundation\n\nfunc has_close_elements(numbers: [Double], threshold: Double) -> Bool {\n    let sortedNumbers = numbers.sorted()\n    for i in 0..<sortedNumbers.count - 1 {\n        if abs(sortedNumbers[i] - sortedNumbers[i + 1]) < threshold {\n            return true\n        }\n    }\n    return false\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Check if in given array of numbers, are any two numbers closer to each other than\n/// given threshold.\n/// >>> has_close_elements(numbers: [1.0, 2.0, 3.0], threshold: 0.5)\n/// false\n/// >>> has_close_elements(numbers: [1.0, 2.8, 3.0, 4.0, 5.0, 2.0], threshold: 0.3)\n/// true\n\n### Signature\nfunc has_close_elements(numbers: [Double], threshold: Double) -> Bool {\n\n### Test\nassert(has_close_elements(numbers: [1.0, 2.0, 3.9, 4.0, 5.0, 2.2], threshold: 0.3) == true)\nassert(has_close_elements(numbers: [1.0, 2.0, 3.9, 4.0, 5.0, 2.2], threshold: 0.05) == false)\nassert(has_close_elements(numbers: [1.0, 2.0, 5.9, 4.0, 5.0], threshold: 0.95) == true)",
+    "timestamp": "2025-10-25T21:36:20.876028",
+    "response_time": "3.15",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 1,
+    "solution": "===START===\nimport Foundation\n\nfunc separate_paren_groups(paren_string: String) -> [String] {\n    var result: [String] = []\n    var currentGroup = \"\"\n    var balance = 0\n\n    for char in paren_string {\n        if char == \" \" {\n            continue\n        }\n        currentGroup.append(char)\n        if char == \"(\" {\n            balance += 1\n        } else if char == \")\" {\n            balance -= 1\n        }\n        if balance == 0 && !currentGroup.isEmpty {\n            result.append(currentGroup)\n            currentGroup = \"\"\n        }\n    }\n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n/// separate those group into separate strings and return the array of those.\n/// Separate groups are balanced (each open brace is properly closed) and not nested within each other\n/// Ignore any spaces in the input string.\n/// >>> separate_paren_groups(paren_string: \"( ) (( )) (( )( ))\")\n/// [\"()\", \"(())\", \"(()())\"]\n\n### Signature\nfunc separate_paren_groups(paren_string: String) -> [String] {\n\n### Test\nassert(separate_paren_groups(paren_string: \"(()()) ((())) () ((())()())\") == [\"(()())\", \"((()))\", \"()\", \"((())()())\"])\nassert(separate_paren_groups(paren_string: \"() (()) ((())) (((())))\") == [\"()\", \"(())\", \"((()))\", \"(((())))\"])",
+    "timestamp": "2025-10-25T21:36:25.059201",
+    "response_time": "4.18",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 2,
+    "solution": "===START===\nimport Foundation\n\nfunc truncate_number(number: Double) -> Double {\n    return number - floor(number)\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Given a positive floating point number, it can be decomposed into\n/// and integer part (largest integer smaller than given number) and decimals\n/// (leftover part always smaller than 1).\n/// Return the decimal part of the number.\n/// >>> truncate_number(number: 3.5)\n/// 0.5\n\n### Signature\nfunc truncate_number(number: Double) -> Double {\n\n### Test\nassert(truncate_number(number: 3.5) == 0.5)",
+    "timestamp": "2025-10-25T21:36:26.062158",
+    "response_time": "1.00",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 3,
+    "solution": "===START===\nimport Foundation\n\nfunc below_zero(operations: [Int]) -> Bool {\n    var balance = 0\n    for operation in operations {\n        balance += operation\n        if balance < 0 {\n            return true\n        }\n    }\n    return false\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// You're given an array of deposit and withdrawal operations on a bank account that starts with\n/// zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n/// at that point function should return true. Otherwise it should return false.\n/// >>> below_zero(operations: [1, 2, 3])\n/// false\n/// >>> below_zero(operations: [1, 2, -4, 5])\n/// true\n\n### Signature\nfunc below_zero(operations: [Int]) -> Bool {\n\n### Test\nassert(below_zero(operations: [] as [Int]) == false)\nassert(below_zero(operations: [1, 2, -3, 1, 2, -3]) == false)\nassert(below_zero(operations: [1, 2, -4, 5, 6]) == true)",
+    "timestamp": "2025-10-25T21:36:28.090156",
+    "response_time": "2.03",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 4,
+    "solution": "===START===\nimport Foundation\n\nfunc mean_absolute_deviation(numbers: [Double]) -> Double {\n    guard !numbers.isEmpty else { return 0.0 }\n    let mean = numbers.reduce(0.0, +) / Double(numbers.count)\n    let absoluteDeviations = numbers.map { abs($0 - mean) }\n    let meanAbsoluteDeviation = absoluteDeviations.reduce(0.0, +) / Double(numbers.count)\n    return meanAbsoluteDeviation\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// For a given array of input numbers, calculate Mean Absolute Deviation\n/// around the mean of this dataset.\n/// Mean Absolute Deviation is the average absolute difference between each\n/// element and a centerpoint (mean in this case):\n/// MAD = average | x - x_mean |\n/// >>> mean_absolute_deviation(numbers: [1.0, 2.0, 3.0, 4.0])\n/// 1.0\n\n### Signature\nfunc mean_absolute_deviation(numbers: [Double]) -> Double {\n\n### Test\nassert(mean_absolute_deviation(numbers: [1.0, 2.0]) == 0.5)",
+    "timestamp": "2025-10-25T21:36:31.452618",
+    "response_time": "3.36",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 5,
+    "solution": "===START===\nimport Foundation\n\nfunc intersperse(numbers: [Int], delimeter: Int) -> [Int] {\n    guard !numbers.isEmpty else { return [] }\n    \n    var result: [Int] = []\n    for (index, number) in numbers.enumerated() {\n        result.append(number)\n        if index < numbers.count - 1 {\n            result.append(delimeter)\n        }\n    }\n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Insert a number 'delimeter' between every two consecutive elements of input array `numbers'\n/// >>> intersperse(numbers: [] as [Int], delimeter: 4)\n/// [] as [Int]\n/// >>> intersperse(numbers: [1, 2, 3], delimeter: 4)\n/// [1, 4, 2, 4, 3]\n\n### Signature\nfunc intersperse(numbers: [Int], delimeter: Int) -> [Int] {\n\n### Test\nassert(intersperse(numbers: [] as [Int], delimeter: 7) == [] as [Int])",
+    "timestamp": "2025-10-25T21:36:34.499452",
+    "response_time": "3.05",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 6,
+    "solution": "===START===\nimport Foundation\n\nfunc parse_nested_parens(paren_string: String) -> [Int] {\n    let groups = paren_string.split(separator: \" \")\n    var result = [Int]()\n    \n    for group in groups {\n        var maxDepth = 0\n        var currentDepth = 0\n        \n        for char in group {\n            if char == \"(\" {\n                currentDepth += 1\n                if currentDepth > maxDepth {\n                    maxDepth = currentDepth\n                }\n            } else if char == \")\" {\n                currentDepth -= 1\n            }\n        }\n        \n        result.append(maxDepth)\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n/// For each of the group, output the deepest level of nesting of parentheses.\n/// E.g. (()()) has maximum two levels of nesting while ((())) has three.\n/// >>> parse_nested_parens(paren_string: \"(()()) ((())) () ((())()())\")\n/// [2, 3, 1, 3]\n\n### Signature\nfunc parse_nested_parens(paren_string: String) -> [Int] {\n\n### Test\nassert(parse_nested_parens(paren_string: \"(()()) ((())) () ((())()())\") == [2, 3, 1, 3])",
+    "timestamp": "2025-10-25T21:36:39.080815",
+    "response_time": "4.58",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 7,
+    "solution": "===START===\nimport Foundation\n\nfunc filter_by_substring(strings: [String], substring: String) -> [String] {\n    return strings.filter { $0.contains(substring) }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Filter an input array of strings only for ones that contain given substring\n/// >>> filter_by_substring(strings: [] as [String], substring: \"a\")\n/// [] as [String]\n/// >>> filter_by_substring(strings: [\"abc\", \"bacd\", \"cde\", \"array\"], substring: \"a\")\n/// [\"abc\", \"bacd\", \"array\"]\n\n### Signature\nfunc filter_by_substring(strings: [String], substring: String) -> [String] {\n\n### Test\nassert(filter_by_substring(strings: [] as [String], substring: \"john\") == [] as [String])\nassert(filter_by_substring(strings: [\"xxx\", \"asd\", \"xxy\", \"john doe\", \"xxxAAA\", \"xxx\"], substring: \"xxx\") == [\"xxx\", \"xxxAAA\", \"xxx\"])",
+    "timestamp": "2025-10-25T21:36:40.592468",
+    "response_time": "1.51",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 8,
+    "solution": "===START===\nimport Foundation\n\nfunc sum_product(numbers: [Int]) -> (Int, Int) {\n    let sum = numbers.reduce(0, +)\n    let product = numbers.reduce(1, *)\n    return (sum, product)\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// For a given array of integers, return a tuple consisting of a sum and a product of all the integers in an array.\n/// Empty sum should be equal to 0 and empty product should be equal to 1.\n/// >>> sum_product(numbers: [] as [Int])\n/// (0, 1)\n/// >>> sum_product(numbers: [1, 2, 3, 4])\n/// (10, 24)\n\n### Signature\nfunc sum_product(numbers: [Int]) -> (Int, Int) {\n\n### Test\nassert(sum_product(numbers: [] as [Int]) == (0, 1))\nassert(sum_product(numbers: [1, 1, 1]) == (3, 1))",
+    "timestamp": "2025-10-25T21:36:42.442441",
+    "response_time": "1.85",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 9,
+    "solution": "===START===\nimport Foundation\n\nfunc rolling_max(numbers: [Int]) -> [Int] {\n    guard !numbers.isEmpty else { return [] }\n    \n    var result: [Int] = []\n    var currentMax = numbers[0]\n    \n    for number in numbers {\n        if number > currentMax {\n            currentMax = number\n        }\n        result.append(currentMax)\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// From a given array of integers, generate an array of rolling maximum element found until given moment\n/// in the sequence.\n/// >>> rolling_max(numbers: [1, 2, 3, 2, 3, 4, 2])\n/// [1, 2, 3, 3, 3, 4, 4]\n\n### Signature\nfunc rolling_max(numbers: [Int]) -> [Int] {\n\n### Test\nassert(rolling_max(numbers: [] as [Int]) == [] as [Int])\nassert(rolling_max(numbers: [1, 2, 3, 4]) == [1, 2, 3, 4])",
+    "timestamp": "2025-10-25T21:36:45.289509",
+    "response_time": "2.85",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 10,
+    "solution": "===START===\nimport Foundation\n\nfunc make_palindrome(string: String) -> String {\n    func isPalindrome(_ s: String) -> Bool {\n        let characters = Array(s)\n        var left = 0\n        var right = characters.count - 1\n        while left < right {\n            if characters[left] != characters[right] {\n                return false\n            }\n            left += 1\n            right -= 1\n        }\n        return true\n    }\n\n    if string.isEmpty {\n        return string\n    }\n\n    var longestPalindromicSuffixLength = 0\n    for i in stride(from: string.count, to: 0, by: -1) {\n        if isPalindrome(String(string.suffix(i))) {\n            longestPalindromicSuffixLength = i\n            break\n        }\n    }\n\n    let prefixToReverse = String(string.prefix(string.count - longestPalindromicSuffixLength))\n    let reversedPrefix = String(prefixToReverse.reversed())\n    return string + reversedPrefix\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Find the shortest palindrome that begins with a supplied string.\n/// Algorithm idea is simple:\n/// - Find the longest postfix of supplied string that is a palindrome.\n/// - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n/// >>> make_palindrome(string: \"\")\n/// \"\"\n/// >>> make_palindrome(string: \"cat\")\n/// \"catac\"\n/// >>> make_palindrome(string: \"cata\")\n/// \"catac\"\n\n### Signature\nfunc make_palindrome(string: String) -> String {\n\n### Test\nassert(make_palindrome(string: \"\") == \"\")\nassert(make_palindrome(string: \"x\") == \"x\")",
+    "timestamp": "2025-10-25T21:36:52.010694",
+    "response_time": "6.72",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 11,
+    "solution": "===START===\nimport Foundation\n\nfunc string_xor(a: String, b: String) -> String {\n    var result = \"\"\n    let aArray = Array(a)\n    let bArray = Array(b)\n    \n    for i in 0..<aArray.count {\n        let bitA = aArray[i]\n        let bitB = bArray[i]\n        \n        if bitA == bitB {\n            result.append(\"0\")\n        } else {\n            result.append(\"1\")\n        }\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Input are two strings a and b consisting only of 1s and 0s.\n/// Perform binary XOR on these inputs and return result also as a string.\n/// >>> string_xor(a: \"010\", b: \"110\")\n/// \"100\"\n\n### Signature\nfunc string_xor(a: String, b: String) -> String {\n\n### Test\nassert(string_xor(a: \"111000\", b: \"101010\") == \"010010\")",
+    "timestamp": "2025-10-25T21:36:55.706713",
+    "response_time": "3.70",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 12,
+    "solution": "===START===\nimport Foundation\n\nfunc longest(strings: [String]) -> String? {\n    guard !strings.isEmpty else { return nil }\n    \n    var longestString = strings[0]\n    \n    for string in strings {\n        if string.count > longestString.count {\n            longestString = string\n        }\n    }\n    \n    return longestString\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Out of array of strings, return the longest one. Return the first one in case of multiple\n/// strings of the same length. Return nil in case the input array is empty.\n/// >>> longest(strings: [] as [String])\n/// nil\n/// >>> longest(strings: [\"a\", \"b\", \"c\"])\n/// \"a\"\n/// >>> longest(strings: [\"a\", \"bb\", \"ccc\"])\n/// \"ccc\"\n\n### Signature\nfunc longest(strings: [String]) -> String? {\n\n### Test\nassert(longest(strings: [] as [String]) == nil)",
+    "timestamp": "2025-10-25T21:36:58.043110",
+    "response_time": "2.34",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 13,
+    "solution": "===START===\nimport Foundation\n\nfunc greatest_common_divisor(a: Int, b: Int) -> Int {\n    var a = a\n    var b = b\n    while b != 0 {\n        let temp = b\n        b = a % b\n        a = temp\n    }\n    return abs(a)\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Return a greatest common divisor of two integers a and b\n/// >>> greatest_common_divisor(a: 3, b: 5)\n/// 1\n/// >>> greatest_common_divisor(a: 25, b: 15)\n/// 5\n\n### Signature\nfunc greatest_common_divisor(a: Int, b: Int) -> Int {\n\n### Test\nassert(greatest_common_divisor(a: 3, b: 7) == 1)\nassert(greatest_common_divisor(a: 10, b: 15) == 5)",
+    "timestamp": "2025-10-25T21:37:00.353360",
+    "response_time": "2.31",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b_td",
+    "dataset_row_id": 14,
+    "solution": "===START===\nimport Foundation\n\nfunc all_prefixes(string: String) -> [String] {\n    var prefixes: [String] = []\n    for i in 0..<string.count {\n        let prefix = string.prefix(i + 1)\n        prefixes.append(String(prefix))\n    }\n    return prefixes\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Return array of all prefixes from shortest to longest of the input string\n/// >>> all_prefixes(string: \"abc\")\n/// [\"a\", \"ab\", \"abc\"]\n\n### Signature\nfunc all_prefixes(string: String) -> [String] {\n\n### Test\nassert(all_prefixes(string: \"\") == [] as [String])",
+    "timestamp": "2025-10-25T21:37:02.621504",
+    "response_time": "2.27",
+    "context": null
+  }
+]

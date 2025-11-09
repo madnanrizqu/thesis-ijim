@@ -1,0 +1,14 @@
+{
+  "openai/gpt-4o-2024-11-20": [
+    {
+      "task_id": 14,
+      "prompt": "### Prompt\n/// Return array of all prefixes from shortest to longest of the input string\n/// >>> all_prefixes(string: \"abc\")\n/// [\"a\", \"ab\", \"abc\"]\n\n### Signature\nfunc all_prefixes(string: String) -> [String] {",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "error": "Swift/arm64e-apple-macos.swiftinterface:5883: Fatal error: Range requires lowerBound <= upperBound\n",
+      "solution": "func all_prefixes(string: String) -> [String] {\n    var prefixes: [String] = []\n    for i in 1...string.count {\n        let prefix = String(string.prefix(i))\n        prefixes.append(prefix)\n    }\n    return prefixes\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(all_prefixes(string: \"\") == [] as [String])\nassert(all_prefixes(string: \"asdfgh\") == [\"a\", \"as\", \"asd\", \"asdf\", \"asdfg\", \"asdfgh\"])\nassert(all_prefixes(string: \"WWW\") == [\"W\", \"WW\", \"WWW\"])",
+      "context": null,
+      "attempt_num": 1
+    }
+  ]
+}

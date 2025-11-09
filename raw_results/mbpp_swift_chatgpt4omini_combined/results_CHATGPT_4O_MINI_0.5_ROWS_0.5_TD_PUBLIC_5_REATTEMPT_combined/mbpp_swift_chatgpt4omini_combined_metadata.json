@@ -1,0 +1,18 @@
+{
+  "expected_total": 396,
+  "dataset_rows": 792,
+  "original_dataset_rows": 396,
+  "ratio_of_rows": "1.0",
+  "start_index": 0,
+  "end_index": null,
+  "generation_errors_count": 0,
+  "successful_generations_count": 396,
+  "research_question": "rq1_mobile_lang",
+  "test_driven": false,
+  "llm_to_use": "CHATGPT_4O_MINI",
+  "merged_from": [
+    "mbpp_swift_chatgpt4omini_metadata.json",
+    "mbpp_swift_chatgpt4omini_second_half_metadata.json"
+  ],
+  "timestamp": "2025-10-30T22:58:52.029137"
+}

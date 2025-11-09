@@ -1,0 +1,16 @@
+{
+    "expected_total": 38,
+    "dataset_rows": 386,
+    "original_dataset_rows": 386,
+    "ratio_of_rows": 0.1,
+    "start_index": 0,
+    "end_index": 37,
+    "generation_errors_count": 0,
+    "successful_generations_count": 38,
+    "dataset_name": "mbpp_java_chatgpt4o_td",
+    "original_dataset_name": "mbpp_java",
+    "research_question": "rq1_mobile_lang",
+    "test_driven": true,
+    "llm_to_use": "CHATGPT_4O",
+    "timestamp": "2025-10-25T22:05:59.380312"
+}

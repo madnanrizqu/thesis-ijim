@@ -1,0 +1,10 @@
+[
+  {
+    "dataset_name": "human_eval_swift_chatgpt4o",
+    "dataset_row_id": 39,
+    "error": "Expecting value: line 265 column 1 (char 1452)",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// prime_fib returns n-th number that is a Fibonacci number and it's also prime.\n/// >>> prime_fib(n: 1)\n/// 2\n/// >>> prime_fib(n: 2)\n/// 3\n/// >>> prime_fib(n: 3)\n/// 5\n/// >>> prime_fib(n: 4)\n/// 13\n/// >>> prime_fib(n: 5)\n/// 89\n\n### Signature\nfunc prime_fib(n: Int) -> Int {",
+    "timestamp": "2025-10-25T14:51:56.411888"
+  }
+]

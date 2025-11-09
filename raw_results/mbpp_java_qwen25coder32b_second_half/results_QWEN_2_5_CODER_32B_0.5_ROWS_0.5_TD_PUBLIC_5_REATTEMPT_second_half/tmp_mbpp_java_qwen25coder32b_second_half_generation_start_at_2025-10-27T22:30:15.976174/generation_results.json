@@ -1,0 +1,1012 @@
+[
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 436,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to return the negative numbers in an array array list.\n\n    public static ArrayList<Long> negNos(ArrayList<Long> list1) {\n        ArrayList<Long> negativeNumbers = new ArrayList<>();\n        for (Long number : list1) {\n            if (number < 0) {\n                negativeNumbers.add(number);\n            }\n        }\n        return negativeNumbers;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to return the negative numbers in an array array list.\n\n### Signature\n    public static ArrayList<Long> negNos(ArrayList<Long> list1) {",
+    "timestamp": "2025-10-27T22:30:20.129536",
+    "response_time": "4.15",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 437,
+    "solution": "===START===\nimport java.util.*;\n\npublic class Problem {\n    // Write a function to remove odd characters in a string.\n\n    public static String removeOdd(String str1) {\n        StringBuilder result = new StringBuilder();\n        for (int i = 0; i < str1.length(); i++) {\n            if (i % 2 == 0) {\n                result.append(str1.charAt(i));\n            }\n        }\n        return result.toString();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to remove odd characters in a string.\n\n### Signature\n    public static String removeOdd(String str1) {",
+    "timestamp": "2025-10-27T22:30:23.145288",
+    "response_time": "3.01",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 438,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.HashSet;\nimport java.util.Set;\n\nclass Pair<T, U> {\n    public final T first;\n    public final U second;\n\n    public Pair(T first, U second) {\n        this.first = first;\n        this.second = second;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (o == null || getClass() != o.getClass()) return false;\n        Pair<?, ?> pair = (Pair<?, ?>) o;\n        return first.equals(pair.first) && second.equals(pair.second);\n    }\n\n    @Override\n    public int hashCode() {\n        int result = first.hashCode();\n        result = 31 * result + second.hashCode();\n        return result;\n    }\n}\n\nclass Problem {\n    public static long countBidirectional(ArrayList<Pair<Long, Long>> test_list) {\n        Set<Pair<Long, Long>> set = new HashSet<>(test_list);\n        long count = 0;\n\n        for (Pair<Long, Long> pair : test_list) {\n            Pair<Long, Long> reversePair = new Pair<>(pair.second, pair.first);\n            if (set.contains(reversePair)) {\n                count++;\n                set.remove(pair);\n                set.remove(reversePair);\n            }\n        }\n\n        return count;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to count bidirectional pair pairs.\n\n### Signature\n    public static long countBidirectional(ArrayList<Pair<Long, Long>> test_list) {",
+    "timestamp": "2025-10-27T22:30:30.975903",
+    "response_time": "7.83",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 439,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to join an array array list of multiple integers into a single integer.\n\n    public static long multipleToSingle(ArrayList<Long> L) {\n        StringBuilder sb = new StringBuilder();\n        for (Long num : L) {\n            sb.append(num.toString());\n        }\n        return Long.parseLong(sb.toString());\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to join an array array list of multiple integers into a single integer.\n\n### Signature\n    public static long multipleToSingle(ArrayList<Long> L) {",
+    "timestamp": "2025-10-27T22:30:33.619630",
+    "response_time": "2.64",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 440,
+    "solution": "===START===\nimport java.util.regex.Matcher;\nimport java.util.regex.Pattern;\n\nclass Problem {\n    // Write a function to find the first adverb and their positions in a given sentence.\n\n    public static Pair<Long, Long, String> findAdverbPosition(String text) {\n        Pattern adverbPattern = Pattern.compile(\"\\\\b\\\\w+ly\\\\b\");\n        Matcher matcher = adverbPattern.matcher(text);\n        \n        if (matcher.find()) {\n            String adverb = matcher.group();\n            long start = matcher.start();\n            long end = matcher.end() - 1;\n            return new Pair<>(start, end, adverb);\n        }\n        \n        return new Pair<>(-1L, -1L, \"\");\n    }\n}\n\nclass Pair<T, U, V> {\n    public final T first;\n    public final U second;\n    public final V third;\n\n    public Pair(T first, U second, V third) {\n        this.first = first;\n        this.second = second;\n        this.third = third;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the first adverb and their positions in a given sentence.\n\n### Signature\n    public static Pair<Long, Long, String> findAdverbPosition(String text) {",
+    "timestamp": "2025-10-27T22:30:39.816157",
+    "response_time": "6.19",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 441,
+    "solution": "===START===\nimport java.lang.Math;\n\nclass Problem {\n    // Write a function to find the surface area of a cube of a given size.\n\n    public static long surfaceareaCube(long l) {\n        // Surface area of a cube is 6 * side^2\n        return 6 * l * l;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the surface area of a cube of a given size.\n\n### Signature\n    public static long surfaceareaCube(long l) {",
+    "timestamp": "2025-10-27T22:30:42.016910",
+    "response_time": "2.20",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 442,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to find the ratio of positive numbers in an array list of integers.\n\n    public static float positiveCount(ArrayList<Long> nums) {\n        if (nums == null || nums.isEmpty()) {\n            return 0.0f;\n        }\n\n        int positiveCount = 0;\n        for (Long num : nums) {\n            if (num > 0) {\n                positiveCount++;\n            }\n        }\n\n        return (float) positiveCount / nums.size();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the ration of positive numbers in an array array list of integers.\n\n### Signature\n    public static float positiveCount(ArrayList<Long> nums) {",
+    "timestamp": "2025-10-27T22:30:45.690860",
+    "response_time": "3.67",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 443,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to find the largest negative number from the given array list.\n\n    public static long largestNeg(ArrayList<Long> list1) {\n        long largestNegative = Long.MIN_VALUE;\n        boolean foundNegative = false;\n\n        for (Long number : list1) {\n            if (number < 0) {\n                foundNegative = true;\n                if (number > largestNegative) {\n                    largestNegative = number;\n                }\n            }\n        }\n\n        return foundNegative ? largestNegative : Long.MIN_VALUE;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the largest negative number from the given array list.\n\n### Signature\n    public static long largestNeg(ArrayList<Long> list1) {",
+    "timestamp": "2025-10-27T22:30:49.373118",
+    "response_time": "3.68",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 444,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to trim each array list by k in the given array lists.\n\n    public static ArrayList<ArrayList<Long>> trimTuple(ArrayList<ArrayList<Long>> test_list, long K) {\n        ArrayList<ArrayList<Long>> result = new ArrayList<>();\n        for (ArrayList<Long> innerList : test_list) {\n            ArrayList<Long> trimmedList = new ArrayList<>();\n            for (Long num : innerList) {\n                if (num > K) {\n                    trimmedList.add(num);\n                }\n            }\n            result.add(trimmedList);\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to trim each array list by k in the given array lists.\n\n### Signature\n    public static ArrayList<ArrayList<Long>> trimTuple(ArrayList<ArrayList<Long>> test_list, long K) {",
+    "timestamp": "2025-10-27T22:30:53.272844",
+    "response_time": "3.90",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 445,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to perform index wise multiplication of array list elements in the given two array lists.\n\n    public static ArrayList<ArrayList<Long>> indexMultiplication(ArrayList<ArrayList<Long>> test_tup1, ArrayList<ArrayList<Long>> test_tup2) {\n        ArrayList<ArrayList<Long>> result = new ArrayList<>();\n\n        for (int i = 0; i < test_tup1.size() && i < test_tup2.size(); i++) {\n            ArrayList<Long> innerList1 = test_tup1.get(i);\n            ArrayList<Long> innerList2 = test_tup2.get(i);\n            ArrayList<Long> multipliedList = new ArrayList<>();\n\n            for (int j = 0; j < innerList1.size() && j < innerList2.size(); j++) {\n                multipliedList.add(innerList1.get(j) * innerList2.get(j));\n            }\n\n            result.add(multipliedList);\n        }\n\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to perform index wise multiplication of array list elements in the given two array lists.\n\n### Signature\n    public static ArrayList<ArrayList<Long>> indexMultiplication(ArrayList<ArrayList<Long>> test_tup1, ArrayList<ArrayList<Long>> test_tup2) {",
+    "timestamp": "2025-10-27T22:30:59.420382",
+    "response_time": "6.15",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 446,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.Map;\n\nclass Problem {\n    // Write a javathon function to count the occurence of all elements of array list in a pair.\n\n    public static long countOccurrence(Object tup, ArrayList<Object> lst) {\n        Map<Object, Integer> countMap = new HashMap<>();\n        \n        for (Object obj : lst) {\n            countMap.put(obj, countMap.getOrDefault(obj, 0) + 1);\n        }\n        \n        if (tup instanceof ArrayList && ((ArrayList<?>) tup).size() == 2) {\n            ArrayList<?> pair = (ArrayList<?>) tup;\n            Object first = pair.get(0);\n            Object second = pair.get(1);\n            \n            int firstCount = countMap.getOrDefault(first, 0);\n            int secondCount = countMap.getOrDefault(second, 0);\n            \n            return (long) firstCount * secondCount;\n        }\n        \n        return 0;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to count the occurence of all elements of array list in a pair.\n\n### Signature\n    public static long countOccurrence(Object tup, ArrayList<Object> lst) {",
+    "timestamp": "2025-10-27T22:31:05.505424",
+    "response_time": "6.08",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 447,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to find cubes of individual elements in an array array list.\n\n    public static ArrayList<Long> cubeNums(ArrayList<Long> nums) {\n        ArrayList<Long> cubedNums = new ArrayList<>();\n        for (Long num : nums) {\n            cubedNums.add(num * num * num);\n        }\n        return cubedNums;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find cubes of individual elements in an array array list.\n\n### Signature\n    public static ArrayList<Long> cubeNums(ArrayList<Long> nums) {",
+    "timestamp": "2025-10-27T22:31:08.529053",
+    "response_time": "3.02",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 448,
+    "solution": "===START===\nimport java.util.HashMap;\nimport java.util.Map;\n\nclass Problem {\n    // Write a function to calculate the sum of perrin numbers.\n\n    public static long calSum(long n) {\n        if (n < 0) {\n            return 0;\n        }\n        Map<Long, Long> perrinCache = new HashMap<>();\n        perrinCache.put(0L, 3L);\n        perrinCache.put(1L, 0L);\n        perrinCache.put(2L, 2L);\n        long sum = 0;\n        for (long i = 0; i <= n; i++) {\n            sum += getPerrinNumber(i, perrinCache);\n        }\n        return sum;\n    }\n\n    private static long getPerrinNumber(long n, Map<Long, Long> cache) {\n        if (cache.containsKey(n)) {\n            return cache.get(n);\n        }\n        long result = getPerrinNumber(n - 2, cache) + getPerrinNumber(n - 3, cache);\n        cache.put(n, result);\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to calculate the sum of perrin numbers.\n\n### Signature\n    public static long calSum(long n) {",
+    "timestamp": "2025-10-27T22:31:15.407214",
+    "response_time": "6.88",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 450,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to extract specified size of strings from a given array list of string values.\n\n    public static ArrayList<String> extractString(ArrayList<String> str, long l) {\n        ArrayList<String> result = new ArrayList<>();\n        for (String s : str) {\n            if (s.length() == l) {\n                result.add(s);\n            }\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to extract specified size of strings from a given array list of string values.\n\n### Signature\n    public static ArrayList<String> extractString(ArrayList<String> str, long l) {",
+    "timestamp": "2025-10-27T22:31:18.270212",
+    "response_time": "2.86",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 451,
+    "solution": "===START===\nimport java.util.regex.Pattern;\n\nclass Problem {\n    // Write a function to remove all whitespaces from the given string.\n\n    public static String removeWhitespaces(String text1) {\n        if (text1 == null) {\n            return null;\n        }\n        return text1.replaceAll(\"\\\\s+\", \"\");\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to remove all whitespaces from the given string.\n\n### Signature\n    public static String removeWhitespaces(String text1) {",
+    "timestamp": "2025-10-27T22:31:20.536635",
+    "response_time": "2.26",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 452,
+    "solution": "===START===\nimport java.lang.Math;\n\nclass Problem {\n    // Write a function that gives loss amount on a sale if the given amount has loss else return 0.\n\n    public static long lossAmount(long actual_cost, long sale_amount) {\n        if (actual_cost > sale_amount) {\n            return actual_cost - sale_amount;\n        } else {\n            return 0;\n        }\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function that gives loss amount on a sale if the given amount has loss else return 0.\n\n### Signature\n    public static long lossAmount(long actual_cost, long sale_amount) {",
+    "timestamp": "2025-10-27T22:31:23.181797",
+    "response_time": "2.64",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 453,
+    "solution": "===START===\nimport java.util.*;\n\nclass Problem {\n    // Write a javathon function to find the sum of even factors of a number.\n\n    public static long sumofFactors(long n) {\n        long sum = 0;\n\n        // If n is odd, it has no even factors\n        if (n % 2 != 0) {\n            return 0;\n        }\n\n        // Check for number of 2s that divide n\n        while (n % 2 == 0) {\n            sum += 2;\n            n /= 2;\n        }\n\n        // n must be odd at this point, so a skip of 2 (i.e., i = i + 2) can be used\n        for (long i = 3; i <= Math.sqrt(n); i += 2) {\n            // While i divides n, add i and divide n\n            while (n % i == 0) {\n                if (i % 2 == 0) {\n                    sum += i;\n                }\n                n /= i;\n            }\n        }\n\n        // This condition is to check if n is a prime number greater than 2\n        if (n > 2 && n % 2 == 0) {\n            sum += n;\n        }\n\n        return sum;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the sum of even factors of a number.\n\n### Signature\n    public static long sumofFactors(long n) {",
+    "timestamp": "2025-10-27T22:31:30.953147",
+    "response_time": "7.77",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 454,
+    "solution": "===START===\nimport java.util.regex.Pattern;\nimport java.util.regex.Matcher;\n\nclass Problem {\n    // Write a function that matches a word containing 'z'.\n\n    public static boolean textMatchWordz(String text) {\n        if (text == null) {\n            return false;\n        }\n        Pattern pattern = Pattern.compile(\"\\\\b\\\\w*z\\\\w*\\\\b\");\n        Matcher matcher = pattern.matcher(text);\n        return matcher.find();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function that matches a word containing 'z'.\n\n### Signature\n    public static boolean textMatchWordz(String text) {",
+    "timestamp": "2025-10-27T22:31:33.761843",
+    "response_time": "2.81",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 455,
+    "solution": "===START===\nimport java.util.HashSet;\nimport java.util.Set;\n\nclass Problem {\n    // Write a function to check whether the given month number contains 31 days or not.\n\n    public static boolean checkMonthnumbNumber(long monthnum2) {\n        Set<Long> monthsWith31Days = new HashSet<>();\n        monthsWith31Days.add(1L); // January\n        monthsWith31Days.add(3L); // March\n        monthsWith31Days.add(5L); // May\n        monthsWith31Days.add(7L); // July\n        monthsWith31Days.add(8L); // August\n        monthsWith31Days.add(10L); // October\n        monthsWith31Days.add(12L); // December\n\n        return monthsWith31Days.contains(monthnum2);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to check whether the given month number contains 31 days or not.\n\n### Signature\n    public static boolean checkMonthnumbNumber(long monthnum2) {",
+    "timestamp": "2025-10-27T22:31:39.046608",
+    "response_time": "5.28",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 456,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to reverse each string in a given array list of string values.\n\n    public static ArrayList<String> reverseStringList(ArrayList<String> stringlist) {\n        ArrayList<String> reversedList = new ArrayList<>();\n        for (String str : stringlist) {\n            String reversedStr = new StringBuilder(str).reverse().toString();\n            reversedList.add(reversedStr);\n        }\n        return reversedList;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to reverse each string in a given array list of string values.\n\n### Signature\n    public static ArrayList<String> reverseStringList(ArrayList<String> stringlist) {",
+    "timestamp": "2025-10-27T22:31:42.220635",
+    "response_time": "3.17",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 457,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to find the subarray list having minimum length.\n\n    public static ArrayList<Object> FindMin(ArrayList<ArrayList<Object>> lst) {\n        if (lst == null || lst.isEmpty()) {\n            return new ArrayList<Object>();\n        }\n\n        ArrayList<Object> minList = lst.get(0);\n        for (ArrayList<Object> subList : lst) {\n            if (subList.size() < minList.size()) {\n                minList = subList;\n            }\n        }\n        return minList;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the subarray list having minimum length.\n\n### Signature\n    public static ArrayList<Object> FindMin(ArrayList<ArrayList<Object>> lst) {",
+    "timestamp": "2025-10-27T22:31:45.815887",
+    "response_time": "3.59",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 458,
+    "solution": "===START===\nimport java.lang.Math;\n\nclass Problem {\n    // Write a function to find the area of a rectangle.\n\n    public static long rectangleArea(long l, long b) {\n        return l * b;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the area of a rectangle.\n\n### Signature\n    public static long rectangleArea(long l, long b) {",
+    "timestamp": "2025-10-27T22:31:47.586015",
+    "response_time": "1.77",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 459,
+    "solution": "===START===\nimport java.util.regex.*;\n\nclass Problem {\n    // Write a function to remove uppercase substrings from a given string.\n\n    public static String removeUppercase(String str1) {\n        return str1.replaceAll(\"[A-Z]+\", \"\");\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to remove uppercase substrings from a given string.\n\n### Signature\n    public static String removeUppercase(String str1) {",
+    "timestamp": "2025-10-27T22:31:49.490401",
+    "response_time": "1.90",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 460,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to get the first element of each subarray list.\n\n    public static ArrayList<Long> Extract(ArrayList<ArrayList<Long>> lst) {\n        ArrayList<Long> result = new ArrayList<>();\n        for (ArrayList<Long> subList : lst) {\n            if (!subList.isEmpty()) {\n                result.add(subList.get(0));\n            }\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to get the first element of each subarray list.\n\n### Signature\n    public static ArrayList<Long> Extract(ArrayList<ArrayList<Long>> lst) {",
+    "timestamp": "2025-10-27T22:31:52.462645",
+    "response_time": "2.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 461,
+    "solution": "===START===\nimport java.util.stream.*;\n\nclass Problem {\n    // Write a javathon function to count the upper case characters in a given string.\n\n    public static long upperCtr(String str) {\n        return str.chars()\n                  .filter(Character::isUpperCase)\n                  .count();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to count the upper case characters in a given string.\n\n### Signature\n    public static long upperCtr(String str) {",
+    "timestamp": "2025-10-27T22:31:54.517793",
+    "response_time": "2.05",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 463,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to find the maximum product subarray array list of the given array array list.\n\n    public static long maxSubarrayProduct(ArrayList<Long> arr) {\n        if (arr == null || arr.isEmpty()) {\n            return 0;\n        }\n\n        long maxProduct = arr.get(0);\n        long minProduct = arr.get(0);\n        long result = arr.get(0);\n\n        for (int i = 1; i < arr.size(); i++) {\n            long current = arr.get(i);\n            if (current < 0) {\n                long temp = maxProduct;\n                maxProduct = minProduct;\n                minProduct = temp;\n            }\n\n            maxProduct = Math.max(current, maxProduct * current);\n            minProduct = Math.min(current, minProduct * current);\n\n            result = Math.max(result, maxProduct);\n        }\n\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the maximum product subarray array list of the given array array list.\n\n### Signature\n    public static long maxSubarrayProduct(ArrayList<Long> arr) {",
+    "timestamp": "2025-10-27T22:32:00.247793",
+    "response_time": "5.73",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 464,
+    "solution": "===START===\nimport java.util.HashMap;\n\nclass Problem {\n    // Write a function to check if all values are same in a hash map.\n\n    public static boolean checkValue(HashMap<String, Long> dict, long n) {\n        for (Long value : dict.values()) {\n            if (value != n) {\n                return false;\n            }\n        }\n        return true;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to check if all values are same in a hash map.\n\n### Signature\n    public static boolean checkValue(HashMap<String,Long> dict, long n) {",
+    "timestamp": "2025-10-27T22:32:02.750529",
+    "response_time": "2.50",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 465,
+    "solution": "===START===\nimport java.util.HashMap;\nimport java.util.Optional;\n\nclass Problem {\n    // Write a function to drop empty items from a given hash map.\n\n    public static HashMap<String,String> dropEmpty(HashMap<String,Optional<String>> dict1) {\n        HashMap<String, String> result = new HashMap<>();\n        for (HashMap.Entry<String, Optional<String>> entry : dict1.entrySet()) {\n            if (entry.getValue().isPresent()) {\n                result.put(entry.getKey(), entry.getValue().get());\n            }\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to drop empty items from a given hash map.\n\n### Signature\n    public static HashMap<String,String> dropEmpty(HashMap<String,Optional<String>> dict1) {",
+    "timestamp": "2025-10-27T22:32:06.124019",
+    "response_time": "3.37",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 468,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    public static long maxProduct(ArrayList<Long> arr) {\n        if (arr == null || arr.isEmpty()) {\n            return 0;\n        }\n\n        int n = arr.size();\n        long[] dp = new long[n];\n        for (int i = 0; i < n; i++) {\n            dp[i] = arr.get(i);\n        }\n\n        for (int i = 1; i < n; i++) {\n            for (int j = 0; j < i; j++) {\n                if (arr.get(i) > arr.get(j) && dp[i] < dp[j] * arr.get(i)) {\n                    dp[i] = dp[j] * arr.get(i);\n                }\n            }\n        }\n\n        long maxProduct = 0;\n        for (long product : dp) {\n            if (product > maxProduct) {\n                maxProduct = product;\n            }\n        }\n\n        return maxProduct;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the maximum product formed by multiplying numbers of an increasing subsequence of that array array list.\n\n### Signature\n    public static long maxProduct(ArrayList<Long> arr) {",
+    "timestamp": "2025-10-27T22:32:12.087237",
+    "response_time": "5.96",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 470,
+    "solution": "===START===\nimport java.util.AbstractMap.SimpleEntry;\nimport java.util.Map;\n\nclass Pair<K, V, W, X, Y> extends SimpleEntry<K, V> {\n    private final W third;\n    private final X fourth;\n    private final Y fifth;\n\n    public Pair(K first, V second, W third, X fourth, Y fifth) {\n        super(first, second);\n        this.third = third;\n        this.fourth = fourth;\n        this.fifth = fifth;\n    }\n\n    public W getThird() { return third; }\n    public X getFourth() { return fourth; }\n    public Y getFifth() { return fifth; }\n}\n\nclass ResultPair<K, V, W, X> extends SimpleEntry<K, V> {\n    private final W third;\n    private final X fourth;\n\n    public ResultPair(K first, V second, W third, X fourth) {\n        super(first, second);\n        this.third = third;\n        this.fourth = fourth;\n    }\n\n    public W getThird() { return third; }\n    public X getFourth() { return fourth; }\n}\n\npublic class Problem {\n    public static ResultPair<Long, Long, Long, Long> addPairwise(Pair<Long, Long, Long, Long, Long> test_tup) {\n        Long firstSum = test_tup.getKey() + test_tup.getValue();\n        Long secondSum = test_tup.getValue() + test_tup.getThird();\n        Long thirdSum = test_tup.getThird() + test_tup.getFourth();\n        Long fourthSum = test_tup.getFourth() + test_tup.getFifth();\n        return new ResultPair<>(firstSum, secondSum, thirdSum, fourthSum);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the pairwise addition of the neighboring elements of the given pair.\n\n### Signature\n    public static Pair<Long, Long, Long, Long> addPairwise(Pair<Long, Long, Long, Long, Long> test_tup) {",
+    "timestamp": "2025-10-27T22:32:22.356720",
+    "response_time": "10.27",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 471,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to find the product of the array array list multiplication modulo n.\n\n    public static long findRemainder(ArrayList<Long> arr, long n) {\n        long product = 1;\n        for (Long num : arr) {\n            product = (product * num) % n;\n        }\n        return product;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the product of the array array list multiplication modulo n.\n\n### Signature\n    public static long findRemainder(ArrayList<Long> arr, long n) {",
+    "timestamp": "2025-10-27T22:32:25.010207",
+    "response_time": "2.65",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 472,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\n\nclass Problem {\n    // Write a javathon function to check whether the given array list contains consecutive numbers or not.\n\n    public static boolean checkConsecutive(ArrayList<Long> l) {\n        if (l == null || l.size() < 2) {\n            return false;\n        }\n\n        Collections.sort(l);\n\n        for (int i = 1; i < l.size(); i++) {\n            if (l.get(i) != l.get(i - 1) + 1) {\n                return false;\n            }\n        }\n\n        return true;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the given array list contains consecutive numbers or not.\n\n### Signature\n    public static boolean checkConsecutive(ArrayList<Long> l) {",
+    "timestamp": "2025-10-27T22:32:28.842228",
+    "response_time": "3.83",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 474,
+    "solution": "===START===\nimport java.lang.String;\n\nclass Problem {\n    // Write a function to replace characters in a string.\n\n    public static String replaceChar(String str1, String ch, String newch) {\n        if (str1 == null || ch == null || newch == null || ch.length() != 1) {\n            throw new IllegalArgumentException(\"Invalid input\");\n        }\n        return str1.replace(ch, newch);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to replace characters in a string.\n\n### Signature\n    public static String replaceChar(String str1, String ch, String newch) {",
+    "timestamp": "2025-10-27T22:32:31.681830",
+    "response_time": "2.84",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 475,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.Map;\nimport java.util.List;\nimport java.util.Collections;\nimport java.util.Comparator;\n\nclass Pair<K, V> {\n    private K key;\n    private V value;\n\n    public Pair(K key, V value) {\n        this.key = key;\n        this.value = value;\n    }\n\n    public K getKey() {\n        return key;\n    }\n\n    public V getValue() {\n        return value;\n    }\n}\n\nclass Problem {\n    public static ArrayList<Pair<String, Long>> sortCounter(HashMap<String, Long> dict1) {\n        List<Map.Entry<String, Long>> list = new ArrayList<>(dict1.entrySet());\n        list.sort(Comparator.comparing(Map.Entry::getValue));\n\n        ArrayList<Pair<String, Long>> sortedList = new ArrayList<>();\n        for (Map.Entry<String, Long> entry : list) {\n            sortedList.add(new Pair<>(entry.getKey(), entry.getValue()));\n        }\n\n        return sortedList;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to sort a hash map by value.\n\n### Signature\n    public static ArrayList<Pair<String, Long>> sortCounter(HashMap<String,Long> dict1) {",
+    "timestamp": "2025-10-27T22:32:37.616155",
+    "response_time": "5.93",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 476,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\n\nclass Problem {\n    // Write a javathon function to find the sum of the largest and smallest value in a given array array list.\n\n    public static long bigSum(ArrayList<Long> nums) {\n        if (nums == null || nums.isEmpty()) {\n            throw new IllegalArgumentException(\"The list cannot be null or empty\");\n        }\n        Collections.sort(nums);\n        return nums.get(0) + nums.get(nums.size() - 1);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the sum of the largest and smallest value in a given array array list.\n\n### Signature\n    public static long bigSum(ArrayList<Long> nums) {",
+    "timestamp": "2025-10-27T22:32:40.778790",
+    "response_time": "3.16",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 477,
+    "solution": "===START===\nimport java.lang.String;\n\nclass Problem {\n    // Write a javathon function to convert the given string to lower case.\n\n    public static String isLower(String string) {\n        if (string == null) {\n            return null;\n        }\n        return string.toLowerCase();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to convert the given string to lower case.\n\n### Signature\n    public static String isLower(String string) {",
+    "timestamp": "2025-10-27T22:32:42.754435",
+    "response_time": "1.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 478,
+    "solution": "===START===\nimport java.util.regex.Pattern;\n\nclass Problem {\n    // Write a function to remove lowercase substrings from a given string.\n\n    public static String removeLowercase(String str1) {\n        return str1.replaceAll(\"[a-z]+\", \"\");\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to remove lowercase substrings from a given string.\n\n### Signature\n    public static String removeLowercase(String str1) {",
+    "timestamp": "2025-10-27T22:32:44.685195",
+    "response_time": "1.93",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 479,
+    "solution": "===START===\nimport java.lang.Math;\n\nclass Problem {\n    // Write a javathon function to find the first digit of a given number.\n\n    public static long firstDigit(long n) {\n        n = Math.abs(n); // Ensure n is positive\n        while (n >= 10) {\n            n /= 10;\n        }\n        return n;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the first digit of a given number.\n\n### Signature\n    public static long firstDigit(long n) {",
+    "timestamp": "2025-10-27T22:32:47.222527",
+    "response_time": "2.53",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 554,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function which takes an array array list of integers and only returns the odd ones.\n\n    public static ArrayList<Long> Split(ArrayList<Long> list) {\n        ArrayList<Long> oddNumbers = new ArrayList<>();\n        for (Long number : list) {\n            if (number % 2 != 0) {\n                oddNumbers.add(number);\n            }\n        }\n        return oddNumbers;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function which takes an array array list of integers and only returns the odd ones.\n\n### Signature\n    public static ArrayList<Long> Split(ArrayList<Long> list) {",
+    "timestamp": "2025-10-27T22:32:50.213189",
+    "response_time": "2.99",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 555,
+    "solution": "===START===\nimport java.lang.Math;\n\nclass Problem {\n    // Write a javathon function to find the difference between the sum of cubes of the first n natural numbers and the sum of the first n natural numbers.\n\n    public static long difference(long n) {\n        long sumOfCubes = 0;\n        long sumOfNumbers = 0;\n        \n        for (long i = 1; i <= n; i++) {\n            sumOfCubes += i * i * i;\n            sumOfNumbers += i;\n        }\n        \n        return sumOfCubes - sumOfNumbers;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the difference between the sum of cubes of the first n natural numbers and the sum of the first n natural numbers.\n\n### Signature\n    public static long difference(long n) {",
+    "timestamp": "2025-10-27T22:32:53.949599",
+    "response_time": "3.73",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 556,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to count the number of pairs whose xor value is odd.\n\n    public static long findOddPair(ArrayList<Long> A, long N) {\n        long oddCount = 0;\n        long evenCount = 0;\n\n        for (Long num : A) {\n            if (num % 2 == 0) {\n                evenCount++;\n            } else {\n                oddCount++;\n            }\n        }\n\n        // XOR of an odd number and an even number is odd\n        return oddCount * evenCount;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to count the number of pairs whose xor value is odd.\n\n### Signature\n    public static long findOddPair(ArrayList<Long> A, long N) {",
+    "timestamp": "2025-10-27T22:32:57.787394",
+    "response_time": "3.84",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 557,
+    "solution": "===START===\nimport java.lang.StringBuilder;\n\nclass Problem {\n    // Write a function to toggle the case of all characters in a string.\n\n    public static String toggleString(String string) {\n        StringBuilder toggledString = new StringBuilder(string.length());\n        for (char c : string.toCharArray()) {\n            if (Character.isUpperCase(c)) {\n                toggledString.append(Character.toLowerCase(c));\n            } else if (Character.isLowerCase(c)) {\n                toggledString.append(Character.toUpperCase(c));\n            } else {\n                toggledString.append(c);\n            }\n        }\n        return toggledString.toString();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to toggle the case of all characters in a string.\n\n### Signature\n    public static String toggleString(String string) {",
+    "timestamp": "2025-10-27T22:33:01.581797",
+    "response_time": "3.79",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 558,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.List;\n\nclass Problem {\n    public static long digitDistanceNums(long n1, long n2) {\n        List<Long> digits1 = getDigits(n1);\n        List<Long> digits2 = getDigits(n2);\n        \n        int maxLength = Math.max(digits1.size(), digits2.size());\n        long sum = 0;\n        \n        for (int i = 0; i < maxLength; i++) {\n            long d1 = i < digits1.size() ? digits1.get(digits1.size() - 1 - i) : 0;\n            long d2 = i < digits2.size() ? digits2.get(digits2.size() - 1 - i) : 0;\n            sum += Math.abs(d1 - d2);\n        }\n        \n        return sum;\n    }\n    \n    private static List<Long> getDigits(long number) {\n        List<Long> digits = new ArrayList<>();\n        while (number > 0) {\n            digits.add(number % 10);\n            number /= 10;\n        }\n        return digits;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the sum of the per-digit difference between two integers.\n\n### Signature\n    public static long digitDistanceNums(long n1, long n2) {",
+    "timestamp": "2025-10-27T22:33:08.247938",
+    "response_time": "6.66",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 559,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to find the sum of the largest contiguous subarray list in the given array list.\n\n    public static long maxSubArraySum(ArrayList<Long> a, long size) {\n        if (size == 0) return 0;\n        \n        long maxSoFar = a.get(0);\n        long maxEndingHere = a.get(0);\n        \n        for (int i = 1; i < size; i++) {\n            maxEndingHere = Math.max(a.get(i), maxEndingHere + a.get(i));\n            maxSoFar = Math.max(maxSoFar, maxEndingHere);\n        }\n        \n        return maxSoFar;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the sum of the largest contiguous subarray list in the given array list.\n\n### Signature\n    public static long maxSubArraySum(ArrayList<Long> a, long size) {",
+    "timestamp": "2025-10-27T22:33:12.647546",
+    "response_time": "4.40",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 560,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.HashSet;\n\nclass Problem {\n    public static ArrayList<Long> unionElements(ArrayList<Long> test_tup1, ArrayList<Long> test_tup2) {\n        HashSet<Long> unionSet = new HashSet<>(test_tup1);\n        unionSet.addAll(test_tup2);\n        ArrayList<Long> result = new ArrayList<>(unionSet);\n        Collections.sort(result);\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the union of the elements of two given array lists and output them in sorted order.\n\n### Signature\n    public static ArrayList<Long> unionElements(ArrayList<Long> test_tup1, ArrayList<Long> test_tup2) {",
+    "timestamp": "2025-10-27T22:33:15.621413",
+    "response_time": "2.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 562,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to find the length of the longest subarray lists.\n\n    public static long FindMaxLength(ArrayList<ArrayList<Long>> lst) {\n        long maxLength = 0;\n        for (ArrayList<Long> subList : lst) {\n            if (subList.size() > maxLength) {\n                maxLength = subList.size();\n            }\n        }\n        return maxLength;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the length of the longest subarray lists.\n\n### Signature\n    public static long FindMaxLength(ArrayList<ArrayList<Long>> lst) {",
+    "timestamp": "2025-10-27T22:33:18.444637",
+    "response_time": "2.82",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 563,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to extract values between quotation marks from a string.\n\n    public static ArrayList<String> extractValues(String text) {\n        ArrayList<String> values = new ArrayList<>();\n        int start = 0;\n        boolean inQuotes = false;\n        StringBuilder current = new StringBuilder();\n\n        for (int i = 0; i < text.length(); i++) {\n            char c = text.charAt(i);\n            if (c == '\"') {\n                if (inQuotes) {\n                    values.add(current.toString());\n                    current.setLength(0);\n                }\n                inQuotes = !inQuotes;\n            } else if (inQuotes) {\n                current.append(c);\n            }\n        }\n\n        return values;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to extract values between quotation marks from a string.\n\n### Signature\n    public static ArrayList<String> extractValues(String text) {",
+    "timestamp": "2025-10-27T22:33:23.081617",
+    "response_time": "4.63",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 564,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    public static long countPairs(ArrayList<Long> arr, long n) {\n        long count = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                if (!arr.get(i).equals(arr.get(j))) {\n                    count++;\n                }\n            }\n        }\n        return count;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function which takes an array array list of integers and counts the number of possible unordered pairs where both elements are unequal.\n\n### Signature\n    public static long countPairs(ArrayList<Long> arr, long n) {",
+    "timestamp": "2025-10-27T22:33:26.055168",
+    "response_time": "2.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 565,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to split a string into characters.\n    public static ArrayList<String> split(String word) {\n        ArrayList<String> characters = new ArrayList<>();\n        for (int i = 0; i < word.length(); i++) {\n            characters.add(String.valueOf(word.charAt(i)));\n        }\n        return characters;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to split a string into characters.\n\n### Signature\n    public static ArrayList<String> split(String word) {",
+    "timestamp": "2025-10-27T22:33:28.573264",
+    "response_time": "2.52",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 566,
+    "solution": "===START===\nimport java.util.*;\n\nclass Problem {\n    // Write a function to get the sum of the digits of a non-negative integer.\n\n    public static long sumDigits(long n) {\n        long sum = 0;\n        while (n > 0) {\n            sum += n % 10;\n            n /= 10;\n        }\n        return sum;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to get the sum of the digits of a non-negative integer.\n\n### Signature\n    public static long sumDigits(long n) {",
+    "timestamp": "2025-10-27T22:33:31.078981",
+    "response_time": "2.50",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 567,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to check whether a specified array list is sorted or not.\n\n    public static boolean issortList(ArrayList<Long> list1) {\n        for (int i = 0; i < list1.size() - 1; i++) {\n            if (list1.get(i) > list1.get(i + 1)) {\n                return false;\n            }\n        }\n        return true;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to check whether a specified array list is sorted or not.\n\n### Signature\n    public static boolean issortList(ArrayList<Long> list1) {",
+    "timestamp": "2025-10-27T22:33:34.064442",
+    "response_time": "2.98",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 568,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.Optional;\n\nclass Problem {\n    // Write a function to create an array list of N empty dictionaries.\n\n    public static ArrayList<HashMap<Optional<Object>, Optional<Object>>> emptyList(long length) {\n        ArrayList<HashMap<Optional<Object>, Optional<Object>>> listOfMaps = new ArrayList<>();\n        for (int i = 0; i < length; i++) {\n            listOfMaps.add(new HashMap<>());\n        }\n        return listOfMaps;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to create an array array list of N empty dictionaries.\n\n### Signature\n    public static ArrayList<HashMap<Optional.empty(),Optional.empty()>> emptyList(long length) {",
+    "timestamp": "2025-10-27T22:33:37.243184",
+    "response_time": "3.17",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 569,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\n\nclass Problem {\n    // Write a function to sort each subarray list of strings in a given array list of array lists.\n\n    public static ArrayList<ArrayList<String>> sortSublists(ArrayList<ArrayList<String>> list1) {\n        for (ArrayList<String> sublist : list1) {\n            Collections.sort(sublist);\n        }\n        return list1;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to sort each subarray list of strings in a given array list of array lists.\n\n### Signature\n    public static ArrayList<ArrayList<String>> sortSublists(ArrayList<ArrayList<String>> list1) {",
+    "timestamp": "2025-10-27T22:33:39.874780",
+    "response_time": "2.63",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 572,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.HashSet;\n\nclass Problem {\n    public static ArrayList<Long> twoUniqueNums(ArrayList<Long> nums) {\n        HashSet<Long> uniqueNums = new HashSet<>(nums);\n        return new ArrayList<>(uniqueNums);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to remove duplicate numbers from a given number of array lists.\n\n### Signature\n    public static ArrayList<Long> twoUniqueNums(ArrayList<Long> nums) {",
+    "timestamp": "2025-10-27T22:33:41.760393",
+    "response_time": "1.88",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 573,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.HashSet;\n\nclass Problem {\n    // Write a javathon function to calculate the product of the unique numbers in a given array list.\n\n    public static long uniqueProduct(ArrayList<Long> list_data) {\n        HashSet<Long> uniqueNumbers = new HashSet<>(list_data);\n        long product = 1;\n        for (Long number : uniqueNumbers) {\n            product *= number;\n        }\n        return product;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to calculate the product of the unique numbers in a given array list.\n\n### Signature\n    public static long uniqueProduct(ArrayList<Long> list_data) {",
+    "timestamp": "2025-10-27T22:33:44.663435",
+    "response_time": "2.90",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 574,
+    "solution": "===START===\nimport java.lang.Math;\n\nclass Problem {\n    // Write a function to find the surface area of a cylinder.\n\n    public static float surfaceareaCylinder(long r, long h) {\n        float surfaceArea = (float) (2 * Math.PI * r * (r + h));\n        return surfaceArea;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the surface area of a cylinder.\n\n### Signature\n    public static float surfaceareaCylinder(long r, long h) {",
+    "timestamp": "2025-10-27T22:33:46.875860",
+    "response_time": "2.21",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 576,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to check whether an array array list is subarray list of another or not.\n\n    public static boolean isSubArray(ArrayList<Long> A, ArrayList<Long> B) {\n        if (A.size() > B.size()) {\n            return false;\n        }\n        \n        for (int i = 0; i <= B.size() - A.size(); i++) {\n            boolean match = true;\n            for (int j = 0; j < A.size(); j++) {\n                if (!A.get(j).equals(B.get(i + j))) {\n                    match = false;\n                    break;\n                }\n            }\n            if (match) {\n                return true;\n            }\n        }\n        \n        return false;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether an array array list is subarray list of another or not.\n\n### Signature\n    public static boolean isSubArray(ArrayList<Long> A, ArrayList<Long> B) {",
+    "timestamp": "2025-10-27T22:33:51.689223",
+    "response_time": "4.81",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 577,
+    "solution": "===START===\nimport java.math.BigInteger;\n\nclass Problem {\n    // Write a javathon function to find the last digit in factorial of a given number.\n\n    public static long lastDigitFactorial(long n) {\n        if (n < 0) {\n            throw new IllegalArgumentException(\"n must be a non-negative integer\");\n        }\n        if (n == 0 || n == 1) {\n            return 1;\n        }\n        BigInteger factorial = BigInteger.ONE;\n        for (long i = 2; i <= n; i++) {\n            factorial = factorial.multiply(BigInteger.valueOf(i));\n        }\n        return factorial.mod(BigInteger.TEN).longValue();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the last digit in factorial of a given number.\n\n### Signature\n    public static long lastDigitFactorial(long n) {",
+    "timestamp": "2025-10-27T22:33:55.810272",
+    "response_time": "4.12",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 578,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to interleave 3 array lists of the same length into a single flat array list.\n\n    public static ArrayList<Long> interleaveLists(ArrayList<Long> list1, ArrayList<Long> list2, ArrayList<Long> list3) {\n        ArrayList<Long> result = new ArrayList<>();\n        for (int i = 0; i < list1.size(); i++) {\n            result.add(list1.get(i));\n            result.add(list2.get(i));\n            result.add(list3.get(i));\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to interleave 3 array lists of the same length into a single flat array list.\n\n### Signature\n    public static ArrayList<Long> interleaveLists(ArrayList<Long> list1, ArrayList<Long> list2, ArrayList<Long> list3) {",
+    "timestamp": "2025-10-27T22:33:59.489673",
+    "response_time": "3.68",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 579,
+    "solution": "===START===\nimport java.util.HashSet;\nimport java.util.Set;\n\nclass Pair<T, U, V, W> {\n    public final T first;\n    public final U second;\n    public final V third;\n    public final W fourth;\n\n    public Pair(T first, U second, V third, W fourth) {\n        this.first = first;\n        this.second = second;\n        this.third = third;\n        this.fourth = fourth;\n    }\n}\n\nclass Problem {\n    public static Pair<Long, Long, Long, Long> findDissimilar(Pair<Long, Long, Long, Long> test_tup1, Pair<Long, Long, Long, Long> test_tup2) {\n        Set<Long> set1 = new HashSet<>();\n        set1.add(test_tup1.first);\n        set1.add(test_tup1.second);\n        set1.add(test_tup1.third);\n        set1.add(test_tup1.fourth);\n\n        Set<Long> set2 = new HashSet<>();\n        set2.add(test_tup2.first);\n        set2.add(test_tup2.second);\n        set2.add(test_tup2.third);\n        set2.add(test_tup2.fourth);\n\n        Set<Long> dissimilarSet = new HashSet<>(set1);\n        dissimilarSet.addAll(set2);\n        set1.retainAll(set2);\n        dissimilarSet.removeAll(set1);\n\n        Long[] dissimilarArray = dissimilarSet.toArray(new Long[0]);\n        return new Pair<>(dissimilarArray[0], dissimilarArray[1], dissimilarArray[2], dissimilarArray[3]);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the dissimilar elements in the given two pairs.\n\n### Signature\n    public static Pair<Long, Long, Long, Long> findDissimilar(Pair<Long, Long, Long, Long> test_tup1, Pair<Long, Long, Long, Long> test_tup2) {",
+    "timestamp": "2025-10-27T22:34:09.110442",
+    "response_time": "9.62",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 580,
+    "solution": "===START===\nimport java.util.AbstractMap.SimpleEntry;\nimport java.util.Map;\n\nclass Pair<K, V, W> {\n    public final K first;\n    public final V second;\n    public final W third;\n\n    public Pair(K first, V second, W third) {\n        this.first = first;\n        this.second = second;\n        this.third = third;\n    }\n}\n\nclass Problem {\n    public static Object extractEven(Pair<Long, Long, Pair<Long, Long, Pair<Long, Long>>, Long, Long> test_tuple) {\n        Pair<Long, Long, Pair<Long, Long>> nestedPair = test_tuple.third;\n        Pair<Long, Long> innerPair = nestedPair.third;\n\n        Long first = (test_tuple.first % 2 == 0) ? test_tuple.first : null;\n        Long second = (test_tuple.second % 2 == 0) ? test_tuple.second : null;\n        Long thirdFirst = (nestedPair.first % 2 == 0) ? nestedPair.first : null;\n        Long thirdSecond = (nestedPair.second % 2 == 0) ? nestedPair.second : null;\n        Long innerFirst = (innerPair.first % 2 == 0) ? innerPair.first : null;\n        Long innerSecond = (innerPair.second % 2 == 0) ? innerPair.second : null;\n        Long fourth = (test_tuple.fourth % 2 == 0) ? test_tuple.fourth : null;\n        Long fifth = (test_tuple.fifth % 2 == 0) ? test_tuple.fifth : null;\n\n        return new Pair<>(\n            new Pair<>(first, second, new Pair<>(thirdFirst, thirdSecond, new Pair<>(innerFirst, innerSecond))),\n            fourth,\n            fifth\n        );\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to remove uneven elements in the nested mixed pair.\n\n### Signature\n    public static Object extractEven(Pair<Long, Long, Pair<Long, Long, Pair<Long, Long>>, Long, Long> test_tuple) {",
+    "timestamp": "2025-10-27T22:34:19.729575",
+    "response_time": "10.62",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 581,
+    "solution": "===START===\nimport java.lang.Math;\n\nclass Problem {\n    // Write a javathon function to find the surface area of a square javaramid with a given base edge and height.\n\n    public static long surfaceArea(long b, long s) {\n        // Calculate the area of the base\n        long baseArea = b * b;\n        \n        // Calculate the slant height using Pythagorean theorem\n        long slantHeight = (long) Math.sqrt(s * s + (b / 2.0) * (b / 2.0));\n        \n        // Calculate the area of one triangular face\n        long triangularFaceArea = (b * slantHeight) / 2;\n        \n        // Calculate the total lateral surface area (4 triangular faces)\n        long lateralSurfaceArea = 4 * triangularFaceArea;\n        \n        // Total surface area is the base area plus the lateral surface area\n        return baseArea + lateralSurfaceArea;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the surface area of a square javaramid with a given base edge and height.\n\n### Signature\n    public static long surfaceArea(long b, long s) {",
+    "timestamp": "2025-10-27T22:34:25.487380",
+    "response_time": "5.76",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 583,
+    "solution": "===START===\nimport java.math.BigInteger;\n\nclass Problem {\n    // Write a function which returns nth catalan number.\n\n    public static long catalanNumber(long num) {\n        if (num < 0) {\n            throw new IllegalArgumentException(\"Number must be non-negative\");\n        }\n        BigInteger result = BigInteger.ONE;\n        for (long i = 0; i < num; i++) {\n            result = result.multiply(BigInteger.valueOf(num + i + 1))\n                           .divide(BigInteger.valueOf(i + 1));\n        }\n        return result.divide(BigInteger.valueOf(num + 1)).longValue();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function which returns nth catalan number.\n\n### Signature\n    public static long catalanNumber(long num) {",
+    "timestamp": "2025-10-27T22:34:29.172997",
+    "response_time": "3.68",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 584,
+    "solution": "===START===\nimport java.util.regex.Matcher;\nimport java.util.regex.Pattern;\n\nclass Problem {\n    // Write a function to find the first adverb ending with ly and its positions in a given string.\n\n    public static String findAdverbs(String text) {\n        Pattern pattern = Pattern.compile(\"\\\\b\\\\w+ly\\\\b\");\n        Matcher matcher = pattern.matcher(text);\n        \n        if (matcher.find()) {\n            String adverb = matcher.group();\n            int start = matcher.start();\n            int end = matcher.end() - 1;\n            return adverb + \" starts at \" + start + \" and ends at \" + end;\n        }\n        \n        return \"No adverb found\";\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the first adverb ending with ly and its positions in a given string.\n\n### Signature\n    public static String findAdverbs(String text) {",
+    "timestamp": "2025-10-27T22:34:33.412659",
+    "response_time": "4.24",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 586,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to split an array array list at the nth element and add the first part to the end.\n\n    public static ArrayList<Long> splitArr(ArrayList<Long> l, long n) {\n        int index = (int) n;\n        if (index < 0 || index >= l.size()) {\n            return l; // Return the original list if n is out of bounds\n        }\n        ArrayList<Long> firstPart = new ArrayList<>(l.subList(0, index));\n        ArrayList<Long> secondPart = new ArrayList<>(l.subList(index, l.size()));\n        secondPart.addAll(firstPart);\n        return secondPart;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to split an array array list at the nth eelment and add the first part to the end.\n\n### Signature\n    public static ArrayList<Long> splitArr(ArrayList<Long> l, long n) {",
+    "timestamp": "2025-10-27T22:34:37.891966",
+    "response_time": "4.47",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 587,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.AbstractMap.SimpleEntry;\nimport java.util.Map;\n\npublic class Problem {\n    // Write a function to convert an array array list to a pair.\n\n    public static Object listTuple(ArrayList<Long> listx) {\n        if (listx == null || listx.size() != 2) {\n            throw new IllegalArgumentException(\"List must contain exactly two elements.\");\n        }\n        return new SimpleEntry<>(listx.get(0), listx.get(1));\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to convert an array array list to a pair.\n\n### Signature\n    public static Object listTuple(ArrayList<Long> listx) {",
+    "timestamp": "2025-10-27T22:34:41.134578",
+    "response_time": "3.24",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 588,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\n\nclass Problem {\n    // Write a javathon function to find the difference between largest and smallest value in a given array list.\n\n    public static long bigDiff(ArrayList<Long> nums) {\n        if (nums == null || nums.isEmpty()) {\n            throw new IllegalArgumentException(\"Array list must not be null or empty\");\n        }\n        Collections.sort(nums);\n        long smallest = nums.get(0);\n        long largest = nums.get(nums.size() - 1);\n        return largest - smallest;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the difference between largest and smallest value in a given array list.\n\n### Signature\n    public static long bigDiff(ArrayList<Long> nums) {",
+    "timestamp": "2025-10-27T22:34:44.581259",
+    "response_time": "3.44",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 589,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to find perfect squares between two given numbers.\n\n    public static ArrayList<Long> perfectSquares(long a, long b) {\n        ArrayList<Long> result = new ArrayList<>();\n        long start = (long) Math.ceil(Math.sqrt(a));\n        long end = (long) Math.floor(Math.sqrt(b));\n\n        for (long i = start; i <= end; i++) {\n            result.add(i * i);\n        }\n\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find perfect squares between two given numbers.\n\n### Signature\n    public static ArrayList<Long> perfectSquares(long a, long b) {",
+    "timestamp": "2025-10-27T22:34:47.839685",
+    "response_time": "3.25",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 591,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to interchange the first and last elements in an array array list.\n\n    public static ArrayList<Long> swapList(ArrayList<Long> newList) {\n        if (newList == null || newList.size() < 2) {\n            return newList;\n        }\n        \n        Long firstElement = newList.get(0);\n        Long lastElement = newList.get(newList.size() - 1);\n        \n        newList.set(0, lastElement);\n        newList.set(newList.size() - 1, firstElement);\n        \n        return newList;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to interchange the first and last elements in an array array list.\n\n### Signature\n    public static ArrayList<Long> swapList(ArrayList<Long> newList) {",
+    "timestamp": "2025-10-27T22:34:51.597438",
+    "response_time": "3.75",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 592,
+    "solution": "===START===\nimport java.math.BigInteger;\n\nclass Problem {\n    // Write a javathon function to find the sum of the product of consecutive binomial co-efficients.\n\n    public static long sumOfProduct(long n) {\n        if (n < 0) {\n            throw new IllegalArgumentException(\"n must be non-negative\");\n        }\n        \n        BigInteger sum = BigInteger.ZERO;\n        BigInteger nFactorial = factorial(n);\n        \n        for (long k = 0; k < n; k++) {\n            BigInteger binomK = nFactorial.divide(factorial(k).multiply(factorial(n - k)));\n            BigInteger binomK1 = nFactorial.divide(factorial(k + 1).multiply(factorial(n - k - 1)));\n            sum = sum.add(binomK.multiply(binomK1));\n        }\n        \n        return sum.longValue();\n    }\n    \n    private static BigInteger factorial(long num) {\n        BigInteger result = BigInteger.ONE;\n        for (long factor = 2; factor <= num; factor++) {\n            result = result.multiply(BigInteger.valueOf(factor));\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the sum of the product of consecutive binomial co-efficients.\n\n### Signature\n    public static long sumOfProduct(long n) {",
+    "timestamp": "2025-10-27T22:34:58.111397",
+    "response_time": "6.51",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 593,
+    "solution": "===START===\nimport java.util.StringJoiner;\n\npublic class Problem {\n    // Write a function to remove leading zeroes from an ip address.\n\n    public static String removezeroIp(String ip) {\n        String[] parts = ip.split(\"\\\\.\");\n        StringJoiner result = new StringJoiner(\".\");\n\n        for (String part : parts) {\n            result.add(String.valueOf(Integer.parseInt(part)));\n        }\n\n        return result.toString();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to remove leading zeroes from an ip address.\n\n### Signature\n    public static String removezeroIp(String ip) {",
+    "timestamp": "2025-10-27T22:35:00.864564",
+    "response_time": "2.75",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 594,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to find the difference of the first even and first odd number of a given array list.\n\n    public static long diffEvenOdd(ArrayList<Long> list1) {\n        Long firstEven = null;\n        Long firstOdd = null;\n\n        for (Long number : list1) {\n            if (firstEven == null && number % 2 == 0) {\n                firstEven = number;\n            }\n            if (firstOdd == null && number % 2 != 0) {\n                firstOdd = number;\n            }\n            if (firstEven != null && firstOdd != null) {\n                break;\n            }\n        }\n\n        if (firstEven != null && firstOdd != null) {\n            return firstEven - firstOdd;\n        } else {\n            throw new IllegalArgumentException(\"List must contain at least one even and one odd number.\");\n        }\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the difference of the first even and first odd number of a given array list.\n\n### Signature\n    public static long diffEvenOdd(ArrayList<Long> list1) {",
+    "timestamp": "2025-10-27T22:35:06.521314",
+    "response_time": "5.65",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 595,
+    "solution": "===START===\nimport java.util.HashMap;\nimport java.util.Map;\n\nclass Problem {\n    public static Object minSwaps(String str1, String str2) {\n        if (str1.length() != str2.length()) {\n            return -1; // Return -1 if lengths are not the same, as conversion is not possible\n        }\n\n        int count01 = 0; // Count of '0' in str1 and '1' in str2\n        int count10 = 0; // Count of '1' in str1 and '0' in str2\n\n        for (int i = 0; i < str1.length(); i++) {\n            if (str1.charAt(i) == '0' && str2.charAt(i) == '1') {\n                count01++;\n            } else if (str1.charAt(i) == '1' && str2.charAt(i) == '0') {\n                count10++;\n            }\n        }\n\n        // To make the strings equal, we need even number of 01 and 10 pairs\n        if ((count01 + count10) % 2 != 0) {\n            return -1;\n        }\n\n        // Calculate the minimum number of swaps\n        int swaps = count01 / 2 + count10 / 2;\n        if (count01 % 2 != 0) {\n            swaps += 2; // If there's an odd number of 01 or 10 pairs, we need two more swaps\n        }\n\n        return swaps;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to count minimum number of swaps required to convert one binary number represented as a string to another.\n\n### Signature\n    public static Object minSwaps(String str1, String str2) {",
+    "timestamp": "2025-10-27T22:35:15.860900",
+    "response_time": "9.34",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 597,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    public static long findKth(ArrayList<Long> arr1, ArrayList<Long> arr2, long k) {\n        int n = arr1.size();\n        int m = arr2.size();\n        int i = 0, j = 0;\n        long kthElement = 0;\n\n        while (i < n && j < m && (i + j) < k) {\n            if (arr1.get(i) < arr2.get(j)) {\n                kthElement = arr1.get(i);\n                i++;\n            } else {\n                kthElement = arr2.get(j);\n                j++;\n            }\n        }\n\n        while (i < n && (i + j) < k) {\n            kthElement = arr1.get(i);\n            i++;\n        }\n\n        while (j < m && (i + j) < k) {\n            kthElement = arr2.get(j);\n            j++;\n        }\n\n        return kthElement;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find kth element from the given two sorted array array lists.\n\n### Signature\n    public static long findKth(ArrayList<Long> arr1, ArrayList<Long> arr2, long k) {",
+    "timestamp": "2025-10-27T22:35:22.074249",
+    "response_time": "6.21",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 598,
+    "solution": "===START===\nimport java.util.*;\n\npublic class Problem {\n    // Write a function to check whether the given number is armstrong or not.\n\n    public static boolean armstrongNumber(long number) {\n        long originalNumber = number;\n        long sum = 0;\n        int digits = String.valueOf(number).length();\n        \n        while (number > 0) {\n            long digit = number % 10;\n            sum += Math.pow(digit, digits);\n            number /= 10;\n        }\n        \n        return sum == originalNumber;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to check whether the given number is armstrong or not.\n\n### Signature\n    public static boolean armstrongNumber(long number) {",
+    "timestamp": "2025-10-27T22:35:25.795617",
+    "response_time": "3.72",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 599,
+    "solution": "===START===\nimport java.util.AbstractMap.SimpleEntry;\nimport java.util.Map;\n\npublic class Problem {\n    // Write a function to find sum and average of first n natural numbers.\n\n    public static Map.Entry<Long, Float> sumAverage(long number) {\n        long sum = (number * (number + 1)) / 2;\n        float average = (float) sum / number;\n        return new SimpleEntry<>(sum, average);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find sum and average of first n natural numbers.\n\n### Signature\n    public static Pair<Long, Float> sumAverage(long number) {",
+    "timestamp": "2025-10-27T22:35:29.022588",
+    "response_time": "3.22",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 600,
+    "solution": "===START===\nimport java.util.*;\n\nclass Problem {\n    // Write a javathon function to check whether the given number is even or not.\n\n    public static boolean isEven(long n) {\n        return n % 2 == 0;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the given number is even or not.\n\n### Signature\n    public static boolean isEven(long n) {",
+    "timestamp": "2025-10-27T22:35:30.889446",
+    "response_time": "1.86",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 602,
+    "solution": "===START===\nimport java.util.HashSet;\nimport java.util.Optional;\nimport java.util.Set;\n\nclass Problem {\n    public static Optional<String> firstRepeatedChar(String str1) {\n        Set<Character> seenChars = new HashSet<>();\n        for (char c : str1.toCharArray()) {\n            if (seenChars.contains(c)) {\n                return Optional.of(String.valueOf(c));\n            }\n            seenChars.add(c);\n        }\n        return Optional.empty();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the first repeated character in a given string.\n\n### Signature\n    public static Optional<String> firstRepeatedChar(String str1) {",
+    "timestamp": "2025-10-27T22:35:33.902513",
+    "response_time": "3.01",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 603,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to get all lucid numbers smaller than or equal to a given integer.\n\n    public static ArrayList<Long> getLudic(long n) {\n        ArrayList<Long> ludics = new ArrayList<>();\n        if (n < 1) {\n            return ludics;\n        }\n\n        for (long i = 1; i <= n; i++) {\n            ludics.add(i);\n        }\n\n        int index = 1;\n        while (index < ludics.size()) {\n            long step = ludics.get(index);\n            for (int i = index + step; i < ludics.size(); i += step) {\n                ludics.remove(i);\n                i--;\n            }\n            index++;\n        }\n\n        return ludics;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to get all lucid numbers smaller than or equal to a given integer.\n\n### Signature\n    public static ArrayList<Long> getLudic(long n) {",
+    "timestamp": "2025-10-27T22:35:39.288030",
+    "response_time": "5.38",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 604,
+    "solution": "===START===\nimport java.util.StringJoiner;\n\nclass Problem {\n    // Write a function to reverse words separated by spaces in a given string.\n\n    public static String reverseWords(String s) {\n        if (s == null || s.trim().isEmpty()) {\n            return s;\n        }\n        \n        String[] words = s.split(\"\\\\s+\");\n        StringJoiner reversed = new StringJoiner(\" \");\n        \n        for (int i = words.length - 1; i >= 0; i--) {\n            reversed.add(words[i]);\n        }\n        \n        return reversed.toString();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to reverse words seperated by spaces in a given string.\n\n### Signature\n    public static String reverseWords(String s) {",
+    "timestamp": "2025-10-27T22:35:43.267861",
+    "response_time": "3.98",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 605,
+    "solution": "===START===\nimport java.util.stream.LongStream;\n\nclass Problem {\n    // Write a function to check if the given integer is a prime number.\n\n    public static boolean primeNum(long num) {\n        if (num <= 1) return false;\n        if (num <= 3) return true;\n        if (num % 2 == 0 || num % 3 == 0) return false;\n        for (long i = 5; i * i <= num; i += 6) {\n            if (num % i == 0 || num % (i + 2) == 0) return false;\n        }\n        return true;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to check if the given integer is a prime number.\n\n### Signature\n    public static boolean primeNum(long num) {",
+    "timestamp": "2025-10-27T22:35:47.590054",
+    "response_time": "4.32",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 606,
+    "solution": "===START===\nimport java.lang.Math;\n\nclass Problem {\n    // Write a function to convert degrees to radians.\n    public static float radianDegree(long degree) {\n        return (float) (degree * Math.PI / 180);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to convert degrees to radians.\n\n### Signature\n    public static float radianDegree(long degree) {",
+    "timestamp": "2025-10-27T22:35:49.458375",
+    "response_time": "1.86",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 607,
+    "solution": "===START===\nimport java.util.regex.Matcher;\nimport java.util.regex.Pattern;\nimport javafx.util.Pair;\n\npublic class Problem {\n    // Write a function to search a string for a regex pattern. The function should return the matching subtring, a start index and an end index.\n\n    public static Pair<String, Long, Long> findLiterals(String text, String pattern) {\n        Pattern compiledPattern = Pattern.compile(pattern);\n        Matcher matcher = compiledPattern.matcher(text);\n        \n        if (matcher.find()) {\n            String match = matcher.group();\n            int start = matcher.start();\n            int end = matcher.end();\n            return new Pair<>(match, (long) start, (long) end);\n        }\n        \n        return new Pair<>(\"\", -1L, -1L);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to search a string for a regex pattern. The function should return the matching subtring, a start index and an end index.\n\n### Signature\n    public static Pair<String, Long, Long> findLiterals(String text, String pattern) {",
+    "timestamp": "2025-10-27T22:35:54.641091",
+    "response_time": "5.18",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 608,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to find nth bell number.\n\n    public static long bellNumber(long n) {\n        if (n == 0) return 1;\n\n        ArrayList<ArrayList<Long>> bellTriangle = new ArrayList<>();\n        bellTriangle.add(new ArrayList<>());\n        bellTriangle.get(0).add(1L);\n\n        for (long row = 1; row <= n; row++) {\n            bellTriangle.add(new ArrayList<>());\n            bellTriangle.get((int) row).add(bellTriangle.get((int) (row - 1)).get((int) (row - 1)));\n\n            for (long col = 1; col <= row; col++) {\n                long value = bellTriangle.get((int) row).get((int) (col - 1)) + bellTriangle.get((int) (row - 1)).get((int) (col - 1));\n                bellTriangle.get((int) row).add(value);\n            }\n        }\n\n        return bellTriangle.get((int) n).get(0);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find nth bell number.\n\n### Signature\n    public static long bellNumber(long n) {",
+    "timestamp": "2025-10-27T22:36:01.815671",
+    "response_time": "7.17",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 610,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function which takes an array array list and returns an array array list with the same elements, but the k'th element removed.\n\n    public static ArrayList<Long> removeKthElement(ArrayList<Long> list1, long L) {\n        ArrayList<Long> result = new ArrayList<>(list1);\n        int k = (int) L;\n        if (k >= 0 && k < result.size()) {\n            result.remove(k);\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function which takes an array array list and returns an array array list with the same elements, but the k'th element removed.\n\n### Signature\n    public static ArrayList<Long> removeKthElement(ArrayList<Long> list1, long L) {",
+    "timestamp": "2025-10-27T22:36:05.501409",
+    "response_time": "3.68",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 611,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function which given a matrix represented as an array array list of array lists returns the max of the n'th column.\n\n    public static long maxOfNth(ArrayList<ArrayList<Long>> test_list, long N) {\n        if (test_list == null || test_list.isEmpty() || N < 0) {\n            throw new IllegalArgumentException(\"Invalid input\");\n        }\n\n        long max = Long.MIN_VALUE;\n        boolean found = false;\n\n        for (ArrayList<Long> row : test_list) {\n            if (N < row.size()) {\n                found = true;\n                if (row.get((int) N) > max) {\n                    max = row.get((int) N);\n                }\n            }\n        }\n\n        if (!found) {\n            throw new IllegalArgumentException(\"Column index out of bounds for all rows\");\n        }\n\n        return max;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function which given a matrix represented as an array array list of array lists returns the max of the n'th column.\n\n### Signature\n    public static long maxOfNth(ArrayList<ArrayList<Long>> test_list, long N) {",
+    "timestamp": "2025-10-27T22:36:11.349182",
+    "response_time": "5.84",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 612,
+    "solution": "===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<ArrayList<Object>> merge(ArrayList<ArrayList<Object>> lst) {\n        ArrayList<Object> firstElements = new ArrayList<>();\n        ArrayList<Object> secondElements = new ArrayList<>();\n        \n        for (ArrayList<Object> subList : lst) {\n            if (subList.size() >= 2) {\n                firstElements.add(subList.get(0));\n                secondElements.add(subList.get(1));\n            }\n        }\n        \n        ArrayList<ArrayList<Object>> result = new ArrayList<>();\n        result.add(firstElements);\n        result.add(secondElements);\n        \n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function which takes an array array list of array lists, where each subarray list has two elements, and returns an array array list of two array lists where the first array list has the first element of each subarray list and the second one has the second.\n\n### Signature\n    public static ArrayList<ArrayList<Object>> merge(ArrayList<ArrayList<Object>> lst) {",
+    "timestamp": "2025-10-27T22:36:15.554981",
+    "response_time": "4.20",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 614,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to find the cumulative sum of all the values that are present in the given array list of array lists.\n\n    public static long cummulativeSum(ArrayList<ArrayList<Long>> test_list) {\n        long sum = 0;\n        for (ArrayList<Long> innerList : test_list) {\n            for (Long number : innerList) {\n                sum += number;\n            }\n        }\n        return sum;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the cumulative sum of all the values that are present in the given array list of array lists.\n\n### Signature\n    public static long cummulativeSum(ArrayList<ArrayList<Long>> test_list) {",
+    "timestamp": "2025-10-27T22:36:18.822455",
+    "response_time": "3.26",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 615,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function which takes an array array lists of array lists and returns the average value for each subarray list as an array array list.\n\n    public static ArrayList<Float> averageTuple(ArrayList<ArrayList<Long>> nums) {\n        ArrayList<Float> averages = new ArrayList<>();\n        \n        for (ArrayList<Long> subList : nums) {\n            if (subList.size() == 0) {\n                averages.add(0.0f);\n                continue;\n            }\n            \n            long sum = 0;\n            for (Long num : subList) {\n                sum += num;\n            }\n            \n            float average = (float) sum / subList.size();\n            averages.add(average);\n        }\n        \n        return averages;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function which takes an array array lists of array lists and returns the average value for each subarray list as an array array list.\n\n### Signature\n    public static ArrayList<Float> averageTuple(ArrayList<ArrayList<Long>> nums) {",
+    "timestamp": "2025-10-27T22:36:23.873782",
+    "response_time": "5.05",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 616,
+    "solution": "===START===\nimport java.util.AbstractMap.SimpleEntry;\nimport java.util.Map;\n\nclass Pair<K, V, W, X> extends SimpleEntry<K, V> {\n    private final W third;\n    private final X fourth;\n\n    public Pair(K first, V second, W third, X fourth) {\n        super(first, second);\n        this.third = third;\n        this.fourth = fourth;\n    }\n\n    public W getThird() {\n        return third;\n    }\n\n    public X getFourth() {\n        return fourth;\n    }\n}\n\nclass Problem {\n    public static Pair<Long, Long, Long, Long> tupleModulo(Pair<Long, Long, Long, Long> test_tup1, Pair<Long, Long, Long, Long> test_tup2) {\n        Long first = test_tup1.getKey() % test_tup2.getKey();\n        Long second = test_tup1.getValue() % test_tup2.getValue();\n        Long third = test_tup1.getThird() % test_tup2.getThird();\n        Long fourth = test_tup1.getFourth() % test_tup2.getFourth();\n        return new Pair<>(first, second, third, fourth);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function which takes two pairs of the same length and performs the element wise modulo.\n\n### Signature\n    public static Pair<Long, Long, Long, Long> tupleModulo(Pair<Long, Long, Long, Long> test_tup1, Pair<Long, Long, Long, Long> test_tup2) {",
+    "timestamp": "2025-10-27T22:36:31.658164",
+    "response_time": "7.78",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 617,
+    "solution": "===START===\nimport java.util.AbstractMap.SimpleEntry;\nimport java.util.Map;\n\npublic class Problem {\n    public static float minJumps(Map.Entry<Long, Long> steps, long d) {\n        long x = steps.getKey();\n        long y = steps.getValue();\n        \n        if (d == 0) return 0;\n        if (x == 0 && y == 0) return Float.POSITIVE_INFINITY; // Cannot move\n        \n        // Calculate the number of jumps needed in the x-direction\n        float jumpsX = (float) d / x;\n        \n        // If y is not zero, we need to consider the vertical movement as well\n        // but since we are only interested in reaching (d, 0), vertical movement\n        // does not affect the number of jumps needed horizontally.\n        \n        // We need to round up jumpsX to the nearest integer because we can't make a fraction of a jump\n        return (float) Math.ceil(jumpsX);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to check for the number of jumps required of given length to reach a point of form (d, 0) from origin in a 2d plane.\n\n### Signature\n    public static float minJumps(Pair<Long, Long> steps, long d) {",
+    "timestamp": "2025-10-27T22:36:38.012029",
+    "response_time": "6.35",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 618,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to divide two array lists element wise.\n    public static ArrayList<Float> divList(ArrayList<Long> nums1, ArrayList<Long> nums2) {\n        ArrayList<Float> result = new ArrayList<>();\n        for (int i = 0; i < nums1.size() && i < nums2.size(); i++) {\n            if (nums2.get(i) != 0) {\n                result.add(nums1.get(i).floatValue() / nums2.get(i));\n            } else {\n                throw new ArithmeticException(\"Division by zero at index \" + i);\n            }\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to divide two array lists element wise.\n\n### Signature\n    public static ArrayList<Float> divList(ArrayList<Long> nums1, ArrayList<Long> nums2) {",
+    "timestamp": "2025-10-27T22:36:42.428558",
+    "response_time": "4.41",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 619,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.List;\n\nclass Problem {\n    // Write a function to move all the numbers to the end of the given string.\n\n    public static String moveNum(String test_str) {\n        StringBuilder nonNumbers = new StringBuilder();\n        StringBuilder numbers = new StringBuilder();\n\n        for (char c : test_str.toCharArray()) {\n            if (Character.isDigit(c)) {\n                numbers.append(c);\n            } else {\n                nonNumbers.append(c);\n            }\n        }\n\n        return nonNumbers.toString() + numbers.toString();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to move all the numbers to the end of the given string.\n\n### Signature\n    public static String moveNum(String test_str) {",
+    "timestamp": "2025-10-27T22:36:46.251122",
+    "response_time": "3.82",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 622,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to find the median of two sorted array lists of same size.\n\n    public static float getMedian(ArrayList<Long> arr1, ArrayList<Long> arr2, long n) {\n        int index1 = 0, index2 = 0;\n        long count = 0;\n        long m1 = -1, m2 = -1;\n\n        while (count < n + 1) {\n            count++;\n            if (index1 == n) {\n                m1 = m2;\n                m2 = arr2.get(0);\n                break;\n            } else if (index2 == n) {\n                m1 = m2;\n                m2 = arr1.get(0);\n                break;\n            }\n\n            if (arr1.get(index1) <= arr2.get(index2)) {\n                m1 = m2;\n                m2 = arr1.get(index1);\n                index1++;\n            } else {\n                m1 = m2;\n                m2 = arr2.get(index2);\n                index2++;\n            }\n        }\n\n        return (float) (m1 + m2) / 2;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the median of two sorted array lists of same size.\n\n### Signature\n    public static float getMedian(ArrayList<Long> arr1, ArrayList<Long> arr2, long n) {",
+    "timestamp": "2025-10-27T22:36:53.896503",
+    "response_time": "7.64",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 623,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a function to compute the n-th power of each number in an array array list.\n\n    public static ArrayList<Long> nthNums(ArrayList<Long> nums, long n) {\n        ArrayList<Long> result = new ArrayList<>();\n        for (Long num : nums) {\n            result.add(power(num, n));\n        }\n        return result;\n    }\n\n    private static long power(long base, long exp) {\n        long result = 1;\n        while (exp > 0) {\n            if (exp % 2 == 1) {\n                result *= base;\n            }\n            base *= base;\n            exp /= 2;\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to compute the n-th power of each number in an array array list.\n\n### Signature\n    public static ArrayList<Long> nthNums(ArrayList<Long> nums, long n) {",
+    "timestamp": "2025-10-27T22:36:58.940419",
+    "response_time": "5.04",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 624,
+    "solution": "===START===\nimport java.lang.String;\n\nclass Problem {\n    // Write a javathon function to convert a given string to uppercase.\n\n    public static String isUpper(String string) {\n        if (string == null) {\n            return null;\n        }\n        return string.toUpperCase();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to convert a given string to uppercase.\n\n### Signature\n    public static String isUpper(String string) {",
+    "timestamp": "2025-10-27T22:37:01.054409",
+    "response_time": "2.10",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 625,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to interchange the first and last element in a given array list.\n\n    public static ArrayList<Long> swapList(ArrayList<Long> newList) {\n        if (newList == null || newList.size() < 2) {\n            return newList;\n        }\n        \n        Long firstElement = newList.get(0);\n        Long lastElement = newList.get(newList.size() - 1);\n        \n        newList.set(0, lastElement);\n        newList.set(newList.size() - 1, firstElement);\n        \n        return newList;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to interchange the first and last element in a given array list.\n\n### Signature\n    public static ArrayList<Long> swapList(ArrayList<Long> newList) {",
+    "timestamp": "2025-10-27T22:37:05.104076",
+    "response_time": "4.05",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 626,
+    "solution": "===START===\nimport java.util.Optional;\n\nclass Problem {\n    // Write a javathon function to find the area of the largest triangle that can be inscribed in a semicircle with a given radius.\n\n    public static Optional<Long> triangleArea(long r) {\n        if (r <= 0) {\n            return Optional.empty();\n        }\n        // The largest triangle that can be inscribed in a semicircle is a right-angled triangle\n        // with the hypotenuse as the diameter of the semicircle.\n        // The area of such a triangle is (1/2) * base * height = (1/2) * (2r) * r = r^2\n        long area = r * r;\n        return Optional.of(area);\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the area of the largest triangle that can be inscribed in a semicircle with a given radius.\n\n### Signature\n    public static Optional<Long> triangleArea(long r) {",
+    "timestamp": "2025-10-27T22:37:10.393633",
+    "response_time": "5.29",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 627,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to find the smallest missing number from a sorted array list of natural numbers.\n\n    public static long findFirstMissing(ArrayList<Long> array) {\n        long expected = 0;\n        for (Long num : array) {\n            if (num != expected) {\n                return expected;\n            }\n            expected++;\n        }\n        return expected;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the smallest missing number from a sorted array list of natural numbers.\n\n### Signature\n    public static long findFirstMissing(ArrayList<Long> array) {",
+    "timestamp": "2025-10-27T22:37:13.417704",
+    "response_time": "3.02",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 628,
+    "solution": "===START===\nimport java.util.StringJoiner;\n\nclass Problem {\n    // Write a function to replace all spaces in the given string with '%20'.\n    public static String replaceSpaces(String string) {\n        if (string == null) {\n            return null;\n        }\n        \n        StringJoiner result = new StringJoiner(\"\");\n        for (char c : string.toCharArray()) {\n            if (c == ' ') {\n                result.add(\"%20\");\n            } else {\n                result.add(String.valueOf(c));\n            }\n        }\n        \n        return result.toString();\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to replace all spaces in the given string with '%20'.\n\n### Signature\n    public static String replaceSpaces(String string) {",
+    "timestamp": "2025-10-27T22:37:17.210480",
+    "response_time": "3.79",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 629,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to find even numbers from an array array list of numbers.\n\n    public static ArrayList<Long> Split(ArrayList<Long> list) {\n        ArrayList<Long> evenNumbers = new ArrayList<>();\n        for (Long number : list) {\n            if (number % 2 == 0) {\n                evenNumbers.add(number);\n            }\n        }\n        return evenNumbers;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find even numbers from an array array list of numbers.\n\n### Signature\n    public static ArrayList<Long> Split(ArrayList<Long> list) {",
+    "timestamp": "2025-10-27T22:37:20.230348",
+    "response_time": "3.02",
+    "context": null
+  }
+]

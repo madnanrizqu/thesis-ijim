@@ -1,0 +1,25 @@
+{
+  "openai/gpt-4o-mini-2024-07-18": {
+    "passed": 150,
+    "failed": 38,
+    "test_errors": 10,
+    "error": 10,
+    "generation_errors": 0,
+    "total": 198,
+    "accuracy": 75.76,
+    "runner_totals": {
+      "unique_tasks_in_runner": 198,
+      "missing_from_runner": 0,
+      "missing_task_ids": []
+    },
+    "remediation": {
+      "passed": 157,
+      "failed": 31,
+      "error": 10,
+      "test_errors": 10,
+      "generation_errors": 0,
+      "total": 198,
+      "accuracy": 79.29
+    }
+  }
+}

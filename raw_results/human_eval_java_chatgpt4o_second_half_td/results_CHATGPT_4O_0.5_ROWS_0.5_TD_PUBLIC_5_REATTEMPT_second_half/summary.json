@@ -1,0 +1,25 @@
+{
+  "openai/gpt-4o-2024-11-20": {
+    "passed": 52,
+    "failed": 21,
+    "test_errors": 6,
+    "error": 6,
+    "generation_errors": 0,
+    "total": 79,
+    "accuracy": 65.82,
+    "runner_totals": {
+      "unique_tasks_in_runner": 79,
+      "missing_from_runner": 0,
+      "missing_task_ids": []
+    },
+    "remediation": {
+      "passed": 58,
+      "failed": 16,
+      "error": 5,
+      "test_errors": 5,
+      "generation_errors": 0,
+      "total": 79,
+      "accuracy": 73.42
+    }
+  }
+}

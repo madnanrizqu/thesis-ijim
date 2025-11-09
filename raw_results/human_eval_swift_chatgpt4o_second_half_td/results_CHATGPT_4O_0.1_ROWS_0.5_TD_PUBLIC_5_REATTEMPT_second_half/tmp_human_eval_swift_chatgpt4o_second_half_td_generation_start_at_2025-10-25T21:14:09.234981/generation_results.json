@@ -1,0 +1,12 @@
+[
+  {
+    "dataset_name": "human_eval_swift_chatgpt4o_second_half_td",
+    "dataset_row_id": 82,
+    "solution": "```swift\n===START===\nimport Foundation\n\nfunc prime_length(string: String) -> Bool {\n    func isPrime(_ n: Int) -> Bool {\n        if n <= 1 { return false }\n        if n <= 3 { return true }\n        if n % 2 == 0 || n % 3 == 0 { return false }\n        var i = 5\n        while i * i <= n {\n            if n % i == 0 || n % (i + 2) == 0 { return false }\n            i += 6\n        }\n        return true\n    }\n    \n    let length = string.count\n    return isPrime(length)\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Write a function that takes a string and returns true if the string\n/// length is a prime number or false otherwise\n/// Examples\n/// >>> prime_length(string: \"Hello\")\n/// true\n/// >>> prime_length(string: \"abcdcba\")\n/// true\n/// >>> prime_length(string: \"kittens\")\n/// true\n/// >>> prime_length(string: \"orange\")\n/// false\n\n### Signature\nfunc prime_length(string: String) -> Bool {\n\n### Test\nassert(prime_length(string: \"Hello\") == true)\nassert(prime_length(string: \"abcdcba\") == true)\nassert(prime_length(string: \"kittens\") == true)\nassert(prime_length(string: \"orange\") == false)\nassert(prime_length(string: \"wow\") == true)\nassert(prime_length(string: \"world\") == true)\nassert(prime_length(string: \"MadaM\") == true)\nassert(prime_length(string: \"Wow\") == true)",
+    "timestamp": "2025-10-25T21:14:10.984134",
+    "response_time": "1.75",
+    "context": null
+  }
+]

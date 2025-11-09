@@ -1,0 +1,72 @@
+[
+  {
+    "dataset_name": "mbpp_swift_chatgpt4o",
+    "dataset_row_id": 3,
+    "solution": "```swift\n===START===\nimport Foundation\n\nfunc is_not_prime(n: Int) -> Bool {\n    if n <= 1 {\n        return true\n    }\n    for i in 2...Int(sqrt(Double(n))) {\n        if n % i == 0 {\n            return true\n        }\n    }\n    return false\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Write a swiftthon function to identify non-prime numbers.\n### Signature\nfunc is_not_prime(n: Int) -> Bool {",
+    "timestamp": "2025-10-25T14:15:22.851481",
+    "response_time": "1.43",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4o",
+    "dataset_row_id": 4,
+    "solution": "```swift\n===START===\nimport Foundation\n\nfunc heap_queue_largest(nums: [Int], n: Int) -> [Int] {\n    guard n > 0 else { return [] }\n    guard n <= nums.count else { return nums.sorted(by: >) }\n    \n    var heap = Array(nums.prefix(n))\n    heapify(&heap)\n    \n    for i in n..<nums.count {\n        if nums[i] > heap[0] {\n            heap[0] = nums[i]\n            siftDown(&heap, 0, n)\n        }\n    }\n    \n    return heap.sorted(by: >)\n}\n\nprivate func heapify(_ heap: inout [Int]) {\n    let count = heap.count\n    for i in stride(from: (count / 2) - 1, through: 0, by: -1) {\n        siftDown(&heap, i, count)\n    }\n}\n\nprivate func siftDown(_ heap: inout [Int], _ index: Int, _ size: Int) {\n    var parent = index\n    while true {\n        let leftChild = 2 * parent + 1\n        let rightChild = 2 * parent + 2\n        var smallest = parent\n        \n        if leftChild < size && heap[leftChild] < heap[smallest] {\n            smallest = leftChild\n        }\n        if rightChild < size && heap[rightChild] < heap[smallest] {\n            smallest = rightChild\n        }\n        if smallest == parent {\n            break\n        }\n        \n        heap.swapAt(parent, smallest)\n        parent = smallest\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Write a function to find the n largest integers from a given array of numbers, returned in descending order.\n### Signature\nfunc heap_queue_largest(nums: [Int], n: Int) -> [Int] {",
+    "timestamp": "2025-10-25T14:15:25.636707",
+    "response_time": "2.78",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4o",
+    "dataset_row_id": 6,
+    "solution": "```swift\n===START===\nimport Foundation\n\nfunc differ_At_One_Bit_Pos(a: Int, b: Int) -> Bool {\n    // XOR the two numbers\n    let xorResult = a ^ b\n    \n    // Check if the XOR result has exactly one bit set\n    return xorResult != 0 && (xorResult & (xorResult - 1)) == 0\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the two numbers differ at one bit position only or not.\n### Signature\nfunc differ_At_One_Bit_Pos(a: Int, b: Int) -> Bool {",
+    "timestamp": "2025-10-25T14:15:26.660674",
+    "response_time": "1.02",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4o",
+    "dataset_row_id": 8,
+    "solution": "```swift\n===START===\nfunc square_nums(nums: [Int]) -> [Int] {\n    return nums.map { $0 * $0 }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Write a function to find squares of individual elements in an array.\n### Signature\nfunc square_nums(nums: [Int]) -> [Int] {",
+    "timestamp": "2025-10-25T14:15:27.343740",
+    "response_time": "0.68",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4o",
+    "dataset_row_id": 9,
+    "solution": "```swift\n===START===\nimport Foundation\n\nfunc find_Rotations(str: String) -> Int {\n    let n = str.count\n    let doubledStr = str + str\n    \n    for i in 1..<n {\n        let startIndex = doubledStr.index(doubledStr.startIndex, offsetBy: i)\n        let endIndex = doubledStr.index(startIndex, offsetBy: n)\n        let substring = String(doubledStr[startIndex..<endIndex])\n        \n        if substring == str {\n            return i\n        }\n    }\n    \n    return n\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the minimum number of rotations (greater than 0) required to get the same string.\n### Signature\nfunc find_Rotations(str: String) -> Int {",
+    "timestamp": "2025-10-25T14:15:29.532935",
+    "response_time": "2.19",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4o",
+    "dataset_row_id": 11,
+    "solution": "```swift\n===START===\nimport Foundation\n\nfunc remove_Occ(s: String, ch: String) -> String {\n    guard ch.count == 1 else { return s } // Ensure `ch` is a single character\n    var result = s\n    if let firstIndex = result.firstIndex(of: Character(ch)) {\n        result.remove(at: firstIndex)\n    }\n    if let lastIndex = result.lastIndex(of: Character(ch)) {\n        result.remove(at: lastIndex)\n    }\n    return result\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Write a swiftthon function to remove first and last occurrence of a given character from the string.\n### Signature\nfunc remove_Occ(s: String, ch: String) -> String {",
+    "timestamp": "2025-10-25T14:15:30.742283",
+    "response_time": "1.21",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4o",
+    "dataset_row_id": 12,
+    "solution": "```swift\n===START===\nimport Foundation\n\nfunc sort_matrix(M: [[Int]]) -> [[Int]] {\n    return M.sorted { row1, row2 in\n        row1.reduce(0, +) < row2.reduce(0, +)\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Write a function to sort a given matrix in ascending order according to the sum of its rows.\n### Signature\nfunc sort_matrix(M: [[Int]]) -> [[Int]] {",
+    "timestamp": "2025-10-25T14:15:31.929292",
+    "response_time": "1.19",
+    "context": null
+  }
+]

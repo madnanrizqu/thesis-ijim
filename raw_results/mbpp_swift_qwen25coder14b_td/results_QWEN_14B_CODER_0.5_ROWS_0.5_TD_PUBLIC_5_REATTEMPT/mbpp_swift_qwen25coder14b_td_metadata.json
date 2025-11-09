@@ -1,0 +1,16 @@
+{
+    "expected_total": 198,
+    "dataset_rows": 396,
+    "original_dataset_rows": 396,
+    "ratio_of_rows": 0.5,
+    "start_index": 0,
+    "end_index": 197,
+    "generation_errors_count": 0,
+    "successful_generations_count": 198,
+    "dataset_name": "mbpp_swift_qwen25coder14b_td",
+    "original_dataset_name": "mbpp_swift",
+    "research_question": "rq1_mobile_lang",
+    "test_driven": true,
+    "llm_to_use": "QWEN_14B_CODER",
+    "timestamp": "2025-10-29T15:26:24.257439"
+}

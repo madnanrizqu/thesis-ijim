@@ -1,0 +1,25 @@
+{
+  "Qwen/Qwen2.5-Coder-14B-Instruct": {
+    "passed": 288,
+    "failed": 90,
+    "test_errors": 18,
+    "error": 18,
+    "generation_errors": 0,
+    "total": 396,
+    "accuracy": 72.73,
+    "runner_totals": {
+      "unique_tasks_in_runner": 396,
+      "missing_from_runner": 0,
+      "missing_task_ids": []
+    },
+    "remediation": {
+      "passed": 300,
+      "failed": 90,
+      "error": 6,
+      "test_errors": 6,
+      "generation_errors": 0,
+      "total": 396,
+      "accuracy": 75.76
+    }
+  }
+}

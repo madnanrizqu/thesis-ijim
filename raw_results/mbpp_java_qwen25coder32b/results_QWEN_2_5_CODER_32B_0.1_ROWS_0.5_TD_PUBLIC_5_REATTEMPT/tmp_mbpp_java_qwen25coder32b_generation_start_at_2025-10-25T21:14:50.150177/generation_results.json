@@ -1,0 +1,32 @@
+[
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b",
+    "dataset_row_id": 3,
+    "solution": "===START===\nimport java.util.stream.LongStream;\n\nclass Problem {\n    // Write a javathon function to identify non-prime numbers.\n\n    public static boolean isNotPrime(long n) {\n        if (n <= 1) return true;\n        if (n <= 3) return false;\n        if (n % 2 == 0 || n % 3 == 0) return true;\n        for (long i = 5; i * i <= n; i += 6) {\n            if (n % i == 0 || n % (i + 2) == 0) return true;\n        }\n        return false;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to identify non-prime numbers.\n\n### Signature\n    public static boolean isNotPrime(long n) {\n\n### Test\nassert(Problem.isNotPrime((2l)) == (false));\nassert(Problem.isNotPrime((10l)) == (true));",
+    "timestamp": "2025-10-25T21:14:55.083110",
+    "response_time": "4.93",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b",
+    "dataset_row_id": 4,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.PriorityQueue;\n\nclass Problem {\n    public static ArrayList<Long> heapQueueLargest(ArrayList<Long> nums, long n) {\n        PriorityQueue<Long> minHeap = new PriorityQueue<>();\n        for (Long num : nums) {\n            minHeap.offer(num);\n            if (minHeap.size() > n) {\n                minHeap.poll();\n            }\n        }\n        ArrayList<Long> result = new ArrayList<>(minHeap);\n        Collections.sort(result, Collections.reverseOrder());\n        return result;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the n largest integers from a given array list of numbers, returned in descending order.\n\n### Signature\n    public static ArrayList<Long> heapQueueLargest(ArrayList<Long> nums, long n) {\n\n### Test\nassert(Problem.heapQueueLargest((new ArrayList<Long>(Arrays.asList((long)25l, (long)35l, (long)22l, (long)85l, (long)14l, (long)65l, (long)75l, (long)22l, (long)58l))), (3l)).equals((new ArrayList<Long>(Arrays.asList((long)85l, (long)75l, (long)65l)))));",
+    "timestamp": "2025-10-25T21:14:58.706995",
+    "response_time": "3.62",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b",
+    "dataset_row_id": 6,
+    "solution": "===START===\nimport java.lang.*;\n\nclass Problem {\n    // Write a javathon function to check whether the two numbers differ at one bit position only or not.\n\n    public static boolean differAtOneBitPos(long a, long b) {\n        long xor = a ^ b;\n        return (xor & (xor - 1)) == 0 && xor != 0;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the two numbers differ at one bit position only or not.\n\n### Signature\n    public static boolean differAtOneBitPos(long a, long b) {\n\n### Test\nassert(Problem.differAtOneBitPos((13l), (9l)) == (true));\nassert(Problem.differAtOneBitPos((15l), (8l)) == (false));\nassert(Problem.differAtOneBitPos((2l), (4l)) == (false));",
+    "timestamp": "2025-10-25T21:15:01.506438",
+    "response_time": "2.80",
+    "context": null
+  }
+]

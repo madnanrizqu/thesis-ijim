@@ -1,0 +1,310 @@
+{
+  "Qwen/Qwen2.5-Coder-32B-Instruct": [
+    {
+      "task_id": 3,
+      "prompt": "### Prompt\n/// Write a swiftthon function to identify non-prime numbers.\n\n### Signature\nfunc is_not_prime(n: Int) -> Bool {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc is_not_prime(n: Int) -> Bool {\n    if n <= 1 {\n        return true\n    }\n    if n <= 3 {\n        return false\n    }\n    if n % 2 == 0 || n % 3 == 0 {\n        return true\n    }\n    var i = 5\n    while i * i <= n {\n        if n % i == 0 || n % (i + 2) == 0 {\n            return true\n        }\n        i += 6\n    }\n    return false\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(is_not_prime(n: 2) == false)\nassert(is_not_prime(n: 10) == true)\nassert(is_not_prime(n: 35) == true)\nassert(is_not_prime(n: 37) == false)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 4,
+      "prompt": "### Prompt\n/// Write a function to find the n largest integers from a given array of numbers, returned in descending order.\n\n### Signature\nfunc heap_queue_largest(nums: [Int], n: Int) -> [Int] {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc heap_queue_largest(nums: [Int], n: Int) -> [Int] {\n    guard n > 0, !nums.isEmpty else { return [] }\n    \n    var maxHeap = nums\n    heapify(&maxHeap)\n    \n    var result = [Int]()\n    for _ in 0..<min(n, nums.count) {\n        result.append(extractMax(&maxHeap))\n    }\n    \n    return result.sorted(by: >)\n}\n\nprivate func heapify(_ array: inout [Int]) {\n    for i in stride(from: (array.count / 2) - 1, through: 0, by: -1) {\n        siftDown(&array, i, array.count)\n    }\n}\n\nprivate func siftDown(_ array: inout [Int], _ start: Int, _ end: Int) {\n    var root = start\n    while root * 2 + 1 < end {\n        var child = root * 2 + 1\n        let swap = child + 1 < end && array[child] < array[child + 1] ? child + 1 : child\n        if array[root] < array[swap] {\n            array.swapAt(root, swap)\n            root = swap\n        } else {\n            return\n        }\n    }\n}\n\nprivate func extractMax(_ heap: inout [Int]) -> Int {\n    guard !heap.isEmpty else { fatalError(\"Heap is empty\") }\n    let max = heap[0]\n    heap[0] = heap.removeLast()\n    siftDown(&heap, 0, heap.count)\n    return max\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(heap_queue_largest(nums: [25, 35, 22, 85, 14, 65, 75, 22, 58], n: 3) == [85, 75, 65])\nassert(heap_queue_largest(nums: [25, 35, 22, 85, 14, 65, 75, 22, 58], n: 2) == [85, 75])\nassert(heap_queue_largest(nums: [25, 35, 22, 85, 14, 65, 75, 22, 58], n: 5) == [85, 75, 65, 58, 35])",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 6,
+      "prompt": "### Prompt\n/// Write a swiftthon function to check whether the two numbers differ at one bit position only or not.\n\n### Signature\nfunc differ_At_One_Bit_Pos(a: Int, b: Int) -> Bool {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc differ_At_One_Bit_Pos(a: Int, b: Int) -> Bool {\n    let xorResult = a ^ b\n    return xorResult != 0 && (xorResult & (xorResult - 1)) == 0\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(differ_At_One_Bit_Pos(a: 13, b: 9) == true)\nassert(differ_At_One_Bit_Pos(a: 15, b: 8) == false)\nassert(differ_At_One_Bit_Pos(a: 2, b: 4) == false)\nassert(differ_At_One_Bit_Pos(a: 2, b: 3) == true)\nassert(differ_At_One_Bit_Pos(a: 5, b: 1) == true)\nassert(differ_At_One_Bit_Pos(a: 1, b: 5) == true)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 8,
+      "prompt": "### Prompt\n/// Write a function to find squares of individual elements in an array.\n\n### Signature\nfunc square_nums(nums: [Int]) -> [Int] {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc square_nums(nums: [Int]) -> [Int] {\n    return nums.map { $0 * $0 }\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(square_nums(nums: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == [1, 4, 9, 16, 25, 36, 49, 64, 81, 100])\nassert(square_nums(nums: [10, 20, 30]) == [100, 400, 900])\nassert(square_nums(nums: [12, 15]) == [144, 225])",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 9,
+      "prompt": "### Prompt\n/// Write a swiftthon function to find the minimum number of rotations (greater than 0) required to get the same string.\n\n### Signature\nfunc find_Rotations(str: String) -> Int {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc find_Rotations(str: String) -> Int {\n    guard !str.isEmpty else { return 0 }\n    \n    let concatenated = str + str\n    let length = str.count\n    \n    for i in 1...length {\n        let startIndex = concatenated.index(concatenated.startIndex, offsetBy: i)\n        let endIndex = concatenated.index(startIndex, offsetBy: length)\n        let rotatedSubstring = concatenated[startIndex..<endIndex]\n        \n        if rotatedSubstring == str {\n            return i\n        }\n    }\n    \n    return length\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(find_Rotations(str: \"aaaa\") == 1)\nassert(find_Rotations(str: \"ab\") == 2)\nassert(find_Rotations(str: \"abc\") == 3)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 11,
+      "prompt": "### Prompt\n/// Write a swiftthon function to remove first and last occurrence of a given character from the string.\n\n### Signature\nfunc remove_Occ(s: String, ch: String) -> String {\n### Remediation Message\nThis code is not correct as it led to the following issues:\nllm_output_test/main.swift:14: Assertion failed\n",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc remove_Occ(s: String, ch: String) -> String {\n    guard let firstIndex = s.firstIndex(of: Character(ch)) else {\n        return s\n    }\n    \n    let firstRemoved = s.replacingCharacters(in: firstIndex...firstIndex, with: \"\")\n    \n    guard let lastIndex = firstRemoved.lastIndex(of: Character(ch)) else {\n        return firstRemoved\n    }\n    \n    let result = firstRemoved.replacingCharacters(in: lastIndex...lastIndex, with: \"\")\n    \n    return result\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(remove_Occ(s: \"hello\", ch: \"l\") == \"heo\")\nassert(remove_Occ(s: \"abcda\", ch: \"a\") == \"bcd\")\nassert(remove_Occ(s: \"PHP\", ch: \"P\") == \"H\")",
+      "context": null,
+      "attempt_num": 5
+    },
+    {
+      "task_id": 12,
+      "prompt": "### Prompt\n/// Write a function to sort a given matrix in ascending order according to the sum of its rows.\n\n### Signature\nfunc sort_matrix(M: [[Int]]) -> [[Int]] {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc sort_matrix(M: [[Int]]) -> [[Int]] {\n    return M.sorted { ($0.reduce(0, +)) < ($1.reduce(0, +)) }\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(sort_matrix(M: [[1, 2, 3], [2, 4, 5], [1, 1, 1]]) == [[1, 1, 1], [1, 2, 3], [2, 4, 5]])\nassert(sort_matrix(M: [[1, 2, 3], [-2, 4, -5], [1, -1, 1]]) == [[-2, 4, -5], [1, -1, 1], [1, 2, 3]])\nassert(sort_matrix(M: [[5, 8, 9], [6, 4, 3], [2, 1, 4]]) == [[2, 1, 4], [6, 4, 3], [5, 8, 9]])",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 14,
+      "prompt": "### Prompt\n/// Write a swiftthon function to find the volume of a triangular prism.\n\n### Signature\nfunc find_Volume(l: Int, b: Int, h: Int) -> Int {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc find_Volume(l: Int, b: Int, h: Int) -> Int {\n    // Volume of a triangular prism = (Base Area) * Height\n    // Base Area of a triangle = (base * height) / 2\n    let baseArea = (b * h) / 2\n    let volume = baseArea * l\n    return volume\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(find_Volume(l: 10, b: 8, h: 6) == 240)\nassert(find_Volume(l: 3, b: 2, h: 2) == 6)\nassert(find_Volume(l: 1, b: 2, h: 1) == 1)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 16,
+      "prompt": "### Prompt\n/// Write a function to that returns true if the input string contains sequences of lowercase letters joined with an underscore and false otherwise.\n\n### Signature\nfunc text_lowercase_underscore(text: String) -> Bool {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc text_lowercase_underscore(text: String) -> Bool {\n    let pattern = \"^[a-z]+(_[a-z]+)*$\"\n    let regex = try? NSRegularExpression(pattern: pattern)\n    let range = NSRange(location: 0, length: text.utf16.count)\n    return regex?.firstMatch(in: text, options: [], range: range) != nil\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(text_lowercase_underscore(text: \"aab_cbbbc\") == true)\nassert(text_lowercase_underscore(text: \"aab_Abbbc\") == false)\nassert(text_lowercase_underscore(text: \"Aaab_abbbc\") == false)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 17,
+      "prompt": "### Prompt\n/// Write a function that returns the perimeter of a square given its side length as input.\n\n### Signature\nfunc square_perimeter(a: Int) -> Int {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc square_perimeter(a: Int) -> Int {\n    return 4 * a\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(square_perimeter(a: 10) == 40)\nassert(square_perimeter(a: 5) == 20)\nassert(square_perimeter(a: 4) == 16)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 18,
+      "prompt": "### Prompt\n/// Write a function to remove characters from the first string which are present in the second string.\n\n### Signature\nfunc remove_dirty_chars(string: String, second_string: String) -> String {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc remove_dirty_chars(string: String, second_string: String) -> String {\n    let charsToRemove = Set(second_string)\n    return string.filter { !charsToRemove.contains($0) }\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(remove_dirty_chars(string: \"probasscurve\", second_string: \"pros\") == \"bacuve\")\nassert(remove_dirty_chars(string: \"digitalindia\", second_string: \"talent\") == \"digiidi\")\nassert(remove_dirty_chars(string: \"exoticmiles\", second_string: \"toxic\") == \"emles\")",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 19,
+      "prompt": "### Prompt\n/// Write a function to find whether a given array of integers contains any duplicate element.\n\n### Signature\nfunc test_duplicate(arraynums: [Int]) -> Bool {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc test_duplicate(arraynums: [Int]) -> Bool {\n    var seenNumbers = Set<Int>()\n    for number in arraynums {\n        if seenNumbers.contains(number) {\n            return true\n        }\n        seenNumbers.insert(number)\n    }\n    return false\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(test_duplicate(arraynums: [1, 2, 3, 4, 5]) == false)\nassert(test_duplicate(arraynums: [1, 2, 3, 4, 4]) == true)\nassert(test_duplicate(arraynums: [1, 1, 2, 2, 3, 3, 4, 4, 5]) == true)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 20,
+      "prompt": "### Prompt\n/// Write a function to check if the given number is woodball or not.\n\n### Signature\nfunc is_woodall(x: Int) -> Bool {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc is_woodall(x: Int) -> Bool {\n    if x < 0 {\n        return false\n    }\n    \n    var n = 0\n    while true {\n        let woodallNumber = (n * (1 << n)) - 1\n        if woodallNumber == x {\n            return true\n        }\n        if woodallNumber > x {\n            return false\n        }\n        n += 1\n    }\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(is_woodall(x: 383) == true)\nassert(is_woodall(x: 254) == false)\nassert(is_woodall(x: 200) == false)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 56,
+      "prompt": "### Prompt\n/// Write a swiftthon function to check if a given number is one less than twice its reverse.\n\n### Signature\nfunc checks(n: Int) -> Bool {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc checks(n: Int) -> Bool {\n    let reversedNumber = Int(String(String(n).reversed())) ?? 0\n    return n == 2 * reversedNumber - 1\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(checks(n: 70) == false)\nassert(checks(n: 23) == false)\nassert(checks(n: 73) == true)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 57,
+      "prompt": "### Prompt\n/// Write a swiftthon function to find the largest number that can be formed with the given array of digits.\n\n### Signature\nfunc find_Max_Num(arr: [Int]) -> Int {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc find_Max_Num(arr: [Int]) -> Int {\n    let sortedArray = arr.sorted(by: >)\n    let maxNumberString = sortedArray.map { String($0) }.joined()\n    return Int(maxNumberString) ?? 0\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(find_Max_Num(arr: [1, 2, 3]) == 321)\nassert(find_Max_Num(arr: [4, 5, 6, 1]) == 6541)\nassert(find_Max_Num(arr: [1, 2, 3, 9]) == 9321)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 58,
+      "prompt": "### Prompt\n/// Write a swiftthon function to check whether the given two integers have opposite sign or not.\n\n### Signature\nfunc opposite_Signs(x: Int, y: Int) -> Bool {\n### Remediation Message\nThis code is not correct as it led to the following issues:\nllm_output_test/main.swift:13: Assertion failed\n",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc opposite_Signs(x: Int, y: Int) -> Bool {\n    return (x ^ y) < 0\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(opposite_Signs(x: 1, y: -2) == true)\nassert(opposite_Signs(x: 3, y: 2) == false)\nassert(opposite_Signs(x: -10, y: -10) == false)\nassert(opposite_Signs(x: -2, y: 2) == true)",
+      "context": null,
+      "attempt_num": 2
+    },
+    {
+      "task_id": 59,
+      "prompt": "### Prompt\n/// Write a function to find the nth octagonal number.\n\n### Signature\nfunc is_octagonal(n: Int) -> Int {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc is_octagonal(n: Int) -> Int {\n    // Formula to find the nth octagonal number: O_n = n * (3 * n - 2)\n    return n * (3 * n - 2)\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(is_octagonal(n: 5) == 65)\nassert(is_octagonal(n: 10) == 280)\nassert(is_octagonal(n: 15) == 645)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 61,
+      "prompt": "### Prompt\n/// Write a swiftthon function to count the number of substrings with the sum of digits equal to their length.\n\n### Signature\nfunc count_Substrings(s: String) -> Int {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc count_Substrings(s: String) -> Int {\n    let characters = Array(s)\n    var count = 0\n    \n    for i in 0..<characters.count {\n        var sum = 0\n        for j in i..<characters.count {\n            if let digit = characters[j].wholeNumberValue {\n                sum += digit\n                if sum == (j - i + 1) {\n                    count += 1\n                }\n            } else {\n                break\n            }\n        }\n    }\n    \n    return count\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(count_Substrings(s: \"112112\") == 6)\nassert(count_Substrings(s: \"111\") == 6)\nassert(count_Substrings(s: \"1101112\") == 12)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 62,
+      "prompt": "### Prompt\n/// Write a swiftthon function to find smallest number in an array.\n\n### Signature\nfunc smallest_num(xs: [Int]) -> Int {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc smallest_num(xs: [Int]) -> Int {\n    guard let smallest = xs.min() else {\n        fatalError(\"Array is empty\")\n    }\n    return smallest\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(smallest_num(xs: [10, 20, 1, 45, 99]) == 1)\nassert(smallest_num(xs: [1, 2, 3]) == 1)\nassert(smallest_num(xs: [45, 46, 50, 60]) == 45)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 63,
+      "prompt": "### Prompt\n/// Write a function to find the maximum difference between available pairs in the given tuple array.\n\n### Signature\nfunc max_difference(test_list: [(Int, Int)]) -> Int {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc max_difference(test_list: [(Int, Int)]) -> Int {\n    var maxDiff = Int.min\n    \n    for pair in test_list {\n        let diff = abs(pair.0 - pair.1)\n        if diff > maxDiff {\n            maxDiff = diff\n        }\n    }\n    \n    return maxDiff\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(max_difference(test_list: [(3, 5), (1, 7), (10, 3), (1, 2)]) == 7)\nassert(max_difference(test_list: [(4, 6), (2, 17), (9, 13), (11, 12)]) == 15)\nassert(max_difference(test_list: [(12, 35), (21, 27), (13, 23), (41, 22)]) == 23)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 65,
+      "prompt": "### Prompt\nextension [Int]: Error {}\n/// Write a function to flatten an array and sum all of its elements.\n\n### Signature\nfunc recursive_list_sum(data_list: [Result<Int, [Int]>]) -> Int {\n### Remediation Message\nThis code is not correct as it led to the following issues:\nllm_output.swift:3:37: error: type '[Int]' does not conform to protocol 'Error'\nfunc recursive_list_sum(data_list: [Result<Int, [Int]>]) -> Int {\n                                    ^\n",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nextension Array: Error where Element == Int {}\n\nfunc recursive_list_sum(data_list: [Result<Int, [Int]>]) -> Int {\n    var sum = 0\n    \n    for item in data_list {\n        switch item {\n        case .success(let value):\n            sum += value\n        case .failure(let nestedList):\n            sum += recursive_list_sum(data_list: nestedList.map { .success($0) })\n        }\n    }\n    \n    return sum\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(recursive_list_sum(data_list: [.success(1), .success(2), .failure([3, 4]), .failure([5, 6])]) == 21)\nassert(recursive_list_sum(data_list: [.success(7), .success(10), .failure([15, 14]), .failure([19, 41])]) == 106)\nassert(recursive_list_sum(data_list: [.success(10), .success(20), .failure([30, 40]), .failure([50, 60])]) == 210)",
+      "context": null,
+      "attempt_num": 2
+    },
+    {
+      "task_id": 66,
+      "prompt": "### Prompt\n/// Write a swiftthon function to count the number of positive numbers in an array.\n\n### Signature\nfunc pos_count(list: [Int]) -> Int {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc pos_count(list: [Int]) -> Int {\n    return list.filter { $0 > 0 }.count\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(pos_count(list: [1, -2, 3, -4]) == 2)\nassert(pos_count(list: [3, 4, 5, -1]) == 3)\nassert(pos_count(list: [1, 2, 3, 4]) == 4)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 68,
+      "prompt": "### Prompt\n/// Write a swiftthon function to check whether the given array is monotonic or not.\n\n### Signature\nfunc is_Monotonic(A: [Int]) -> Bool {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc is_Monotonic(A: [Int]) -> Bool {\n    if A.isEmpty {\n        return true\n    }\n    \n    var isIncreasing = true\n    var isDecreasing = true\n    \n    for i in 1..<A.count {\n        if A[i] > A[i - 1] {\n            isDecreasing = false\n        }\n        if A[i] < A[i - 1] {\n            isIncreasing = false\n        }\n    }\n    \n    return isIncreasing || isDecreasing\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(is_Monotonic(A: [6, 5, 4, 4]) == true)\nassert(is_Monotonic(A: [1, 2, 2, 3]) == true)\nassert(is_Monotonic(A: [1, 3, 2]) == false)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 69,
+      "prompt": "### Prompt\n/// Write a function to check whether an array contains the given subarray or not.\n\n### Signature\nfunc is_sublist(l: [Int], s: [Int]) -> Bool {\n### Remediation Message\nThis code is not correct as it led to the following issues:\nllm_output.swift:8:32: error: cannot convert value of type '[Int]' to expected argument type 'ArraySlice<Int>'\n        if l[i..<i+s.count] == s {\n                               ^\n",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc is_sublist(l: [Int], s: [Int]) -> Bool {\n    guard !s.isEmpty else { return true }\n    guard s.count <= l.count else { return false }\n    \n    for i in 0...(l.count - s.count) {\n        if Array(l[i..<i+s.count]) == s {\n            return true\n        }\n    }\n    \n    return false\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(is_sublist(l: [2, 4, 3, 5, 7], s: [3, 7]) == false)\nassert(is_sublist(l: [2, 4, 3, 5, 7], s: [4, 3]) == true)\nassert(is_sublist(l: [2, 4, 3, 5, 7], s: [1, 6]) == false)",
+      "context": null,
+      "attempt_num": 2
+    },
+    {
+      "task_id": 70,
+      "prompt": "### Prompt\n/// Write a function to find whether all the given arrays have equal length or not.\n\n### Signature\nfunc get_equal(Input: [[Int]]) -> Bool {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc get_equal(Input: [[Int]]) -> Bool {\n    guard let firstLength = Input.first?.count else { return true }\n    return Input.allSatisfy { $0.count == firstLength }\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(get_equal(Input: [[11, 22, 33], [44, 55, 66]]) == true)\nassert(get_equal(Input: [[1, 2, 3], [4, 5, 6, 7]]) == false)\nassert(get_equal(Input: [[1, 2], [3, 4]]) == true)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 71,
+      "prompt": "### Prompt\n/// Write a function to sort an array of elements.\n\n### Signature\nfunc comb_sort(nums: [Int]) -> [Int] {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc comb_sort(nums: [Int]) -> [Int] {\n    var sortedNums = nums\n    var gap = sortedNums.count\n    let shrinkFactor = 1.3\n    var sorted = false\n\n    while !sorted {\n        gap = Int(Double(gap) / shrinkFactor)\n        if gap <= 1 {\n            gap = 1\n            sorted = true\n        }\n\n        for i in 0..<(sortedNums.count - gap) {\n            if sortedNums[i] > sortedNums[i + gap] {\n                sortedNums.swapAt(i, i + gap)\n                sorted = false\n            }\n        }\n    }\n\n    return sortedNums\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(comb_sort(nums: [5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79])\nassert(comb_sort(nums: [41, 32, 15, 19, 22]) == [15, 19, 22, 32, 41])\nassert(comb_sort(nums: [99, 15, 13, 47]) == [13, 15, 47, 99])",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 72,
+      "prompt": "### Prompt\n/// Write a swiftthon function to check whether the given number can be represented as the difference of two squares or not.\n\n### Signature\nfunc dif_Square(n: Int) -> Bool {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc dif_Square(n: Int) -> Bool {\n    // A number can be represented as the difference of two squares if and only if it is not of the form 4k+2\n    return n % 4 != 2\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(dif_Square(n: 5) == true)\nassert(dif_Square(n: 10) == false)\nassert(dif_Square(n: 15) == true)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 74,
+      "prompt": "### Prompt\n/// Write a function to check whether it follows the sequence given in the patterns array.\n\n### Signature\nfunc is_samepatterns(colors: [String], patterns: [String]) -> Bool {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc is_samepatterns(colors: [String], patterns: [String]) -> Bool {\n    guard colors.count == patterns.count else {\n        return false\n    }\n    \n    var patternToColor = [String: String]()\n    var colorToPattern = [String: String]()\n    \n    for i in 0..<colors.count {\n        let color = colors[i]\n        let pattern = patterns[i]\n        \n        if let existingColor = patternToColor[pattern] {\n            if existingColor != color {\n                return false\n            }\n        } else {\n            patternToColor[pattern] = color\n        }\n        \n        if let existingPattern = colorToPattern[color] {\n            if existingPattern != pattern {\n                return false\n            }\n        } else {\n            colorToPattern[color] = pattern\n        }\n    }\n    \n    return true\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(is_samepatterns(colors: [\"red\", \"green\", \"green\"], patterns: [\"a\", \"b\", \"b\"]) == true)\nassert(is_samepatterns(colors: [\"red\", \"green\", \"greenn\"], patterns: [\"a\", \"b\", \"b\"]) == false)\nassert(is_samepatterns(colors: [\"red\", \"green\", \"greenn\"], patterns: [\"a\", \"b\"]) == false)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 77,
+      "prompt": "### Prompt\n/// Write a swiftthon function to find whether a number is divisible by 11.\n\n### Signature\nfunc is_Diff(n: Int) -> Bool {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc is_Diff(n: Int) -> Bool {\n    var num = abs(n)\n    var sum = 0\n    var isPositive = true\n    \n    while num > 0 {\n        if isPositive {\n            sum += num % 10\n        } else {\n            sum -= num % 10\n        }\n        num /= 10\n        isPositive = !isPositive\n    }\n    \n    return sum % 11 == 0\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(is_Diff(n: 12345) == false)\nassert(is_Diff(n: 1212112) == true)\nassert(is_Diff(n: 1212) == false)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 79,
+      "prompt": "### Prompt\n/// Write a swiftthon function to check whether the length of the word is odd or not.\n\n### Signature\nfunc word_len(s: String) -> Bool {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc word_len(s: String) -> Bool {\n    return s.count % 2 != 0\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(word_len(s: \"Hadoop\") == false)\nassert(word_len(s: \"great\") == true)\nassert(word_len(s: \"structure\") == true)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 80,
+      "prompt": "### Prompt\n/// Write a function to find the nth tetrahedral number.\n\n### Signature\nfunc tetrahedral_number(n: Int) -> Int {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc tetrahedral_number(n: Int) -> Int {\n    return (n * (n + 1) * (n + 2)) / 6\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(tetrahedral_number(n: 5) == 35)\nassert(tetrahedral_number(n: 6) == 56)\nassert(tetrahedral_number(n: 7) == 84)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 86,
+      "prompt": "### Prompt\n/// Write a function to find nth centered hexagonal number.\n\n### Signature\nfunc centered_hexagonal_number(n: Int) -> Int {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc centered_hexagonal_number(n: Int) -> Int {\n    return 3 * n * (n - 1) + 1\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(centered_hexagonal_number(n: 10) == 271)\nassert(centered_hexagonal_number(n: 2) == 7)\nassert(centered_hexagonal_number(n: 9) == 217)",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 87,
+      "prompt": "### Prompt\n/// Write a function to merge three dictionaries into a single dictionary.\n\n### Signature\nfunc merge_dictionaries_three(dict1: [String : String], dict2: [String : String], dict3: [String : String]) -> [String : String] {\n### Remediation Message\nThis code is not correct as it led to the following issues:\nllm_output_test/main.swift:14: Assertion failed\n",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc merge_dictionaries_three(dict1: [String : String], dict2: [String : String], dict3: [String : String]) -> [String : String] {\n    var mergedDict = dict1\n    mergedDict.merge(dict2) { (current, _) in current }\n    mergedDict.merge(dict3) { (current, _) in current }\n    return mergedDict\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(merge_dictionaries_three(dict1: [\"R\" : \"Red\", \"B\" : \"Black\", \"P\" : \"Pink\"], dict2: [\"G\" : \"Green\", \"W\" : \"White\"], dict3: [\"O\" : \"Orange\", \"W\" : \"White\", \"B\" : \"Black\"]) == [\"B\" : \"Black\", \"R\" : \"Red\", \"P\" : \"Pink\", \"G\" : \"Green\", \"W\" : \"White\", \"O\" : \"Orange\"])\nassert(merge_dictionaries_three(dict1: [\"R\" : \"Red\", \"B\" : \"Black\", \"P\" : \"Pink\"], dict2: [\"G\" : \"Green\", \"W\" : \"White\"], dict3: [\"L\" : \"lavender\", \"B\" : \"Blue\"]) == [\"W\" : \"White\", \"P\" : \"Pink\", \"B\" : \"Black\", \"R\" : \"Red\", \"G\" : \"Green\", \"L\" : \"lavender\"])\nassert(merge_dictionaries_three(dict1: [\"R\" : \"Red\", \"B\" : \"Black\", \"P\" : \"Pink\"], dict2: [\"L\" : \"lavender\", \"B\" : \"Blue\"], dict3: [\"G\" : \"Green\", \"W\" : \"White\"]) == [\"B\" : \"Black\", \"P\" : \"Pink\", \"R\" : \"Red\", \"G\" : \"Green\", \"L\" : \"lavender\", \"W\" : \"White\"])",
+      "context": null,
+      "attempt_num": 3
+    },
+    {
+      "task_id": 88,
+      "prompt": "### Prompt\n/// Write a function to get the frequency of all the elements in an array, returned as a dictionary.\n\n### Signature\nfunc freq_count(list1: [Int]) -> [Int : Int] {",
+      "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "solution": "import Foundation\n\nfunc freq_count(list1: [Int]) -> [Int : Int] {\n    var frequencyDict: [Int: Int] = [:]\n    for number in list1 {\n        frequencyDict[number, default: 0] += 1\n    }\n    return frequencyDict\n}",
+      "test_content": "func ==(left: [(Int, Int)], right: [(Int, Int)]) -> Bool {\n    if left.count != right.count {\n        return false\n    }\n    for (l, r) in zip(left, right) {\n        if l != r {\n            return false\n        }\n    }\n    return true\n}\n            \nassert(freq_count(list1: [10, 10, 10, 10, 20, 20, 20, 20, 40, 40, 50, 50, 30]) == [10 : 4, 20 : 4, 40 : 2, 50 : 2, 30 : 1])\nassert(freq_count(list1: [1, 2, 3, 4, 3, 2, 4, 1, 3, 1, 4]) == [1 : 3, 2 : 2, 3 : 3, 4 : 3])\nassert(freq_count(list1: [5, 6, 7, 4, 9, 10, 4, 5, 6, 7, 9, 5]) == [10 : 1, 5 : 3, 6 : 2, 7 : 2, 4 : 2, 9 : 2])",
+      "context": null,
+      "attempt_num": 1
+    }
+  ]
+}

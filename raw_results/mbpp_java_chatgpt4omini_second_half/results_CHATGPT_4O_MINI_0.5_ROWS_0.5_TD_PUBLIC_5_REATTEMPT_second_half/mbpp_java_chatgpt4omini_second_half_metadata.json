@@ -1,0 +1,16 @@
+{
+    "expected_total": 193,
+    "dataset_rows": 386,
+    "original_dataset_rows": 386,
+    "ratio_of_rows": "ALL",
+    "start_index": 193,
+    "end_index": null,
+    "generation_errors_count": 0,
+    "successful_generations_count": 193,
+    "dataset_name": "mbpp_java_chatgpt4omini_second_half",
+    "original_dataset_name": "mbpp_java",
+    "research_question": "rq1_mobile_lang",
+    "test_driven": false,
+    "llm_to_use": "CHATGPT_4O_MINI",
+    "timestamp": "2025-10-30T22:52:05.805118"
+}

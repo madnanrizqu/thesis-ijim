@@ -1,0 +1,12 @@
+[
+  {
+    "dataset_name": "mbpp_swift_chatgpt4o_second_half_td",
+    "dataset_row_id": 433,
+    "solution": "```swift\n===START===\nfunc check_greater(arr: [Int], number: Int) -> Bool {\n    for element in arr {\n        if number <= element {\n            return false\n        }\n    }\n    return true\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Write a function to check whether the entered number is greater than the elements of the given array.\n\n### Signature\nfunc check_greater(arr: [Int], number: Int) -> Bool {\n\n### Test\nassert(check_greater(arr: [1, 2, 3, 4, 5], number: 4) == false)",
+    "timestamp": "2025-10-25T21:14:10.876222",
+    "response_time": "1.03",
+    "context": null
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_second_half_td",
+    "dataset_row_id": 82,
+    "solution": "===START===\nimport java.util.stream.IntStream;\n\nclass Problem {\n    public static boolean primeLength(String string) {\n        int length = string.length();\n        if (length < 2) return false;\n        return IntStream.rangeClosed(2, (int) Math.sqrt(length))\n                        .noneMatch(i -> length % i == 0);\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function that takes a string and returns true if the string\n    // length is a prime number or false otherwise\n    // Examples\n    // >>> primeLength((\"Hello\"))\n    // (true)\n    // >>> primeLength((\"abcdcba\"))\n    // (true)\n    // >>> primeLength((\"kittens\"))\n    // (true)\n    // >>> primeLength((\"orange\"))\n    // (false)\n\n### Signature\n    public static boolean primeLength(String string) {\n\n### Test\nassert(Problem.primeLength((\"Hello\")) == (true));\nassert(Problem.primeLength((\"abcdcba\")) == (true));\nassert(Problem.primeLength((\"kittens\")) == (true));\nassert(Problem.primeLength((\"orange\")) == (false));\nassert(Problem.primeLength((\"wow\")) == (true));\nassert(Problem.primeLength((\"world\")) == (true));\nassert(Problem.primeLength((\"MadaM\")) == (true));\nassert(Problem.primeLength((\"Wow\")) == (true));",
+    "timestamp": "2025-10-26T01:46:47.608359",
+    "response_time": "6.10",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_second_half_td",
+    "dataset_row_id": 83,
+    "solution": "===START===\nimport java.math.BigInteger;\n\nclass Problem {\n    public static long startsOneEnds(long n) {\n        if (n < 1) return 0;\n\n        // Count of n-digit numbers\n        long totalCount = (long) Math.pow(10, n) - (long) Math.pow(10, n - 1);\n\n        // Count of n-digit numbers starting with 1\n        long startWithOneCount = (long) Math.pow(10, n - 1);\n\n        // Count of n-digit numbers ending with 1\n        long endWithOneCount = (long) Math.pow(10, n - 1);\n\n        // Count of n-digit numbers starting and ending with 1\n        long startAndEndWithOneCount = (long) Math.pow(10, n - 2);\n\n        // Total count of numbers starting or ending with 1\n        return startWithOneCount + endWithOneCount - startAndEndWithOneCount;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive integer n, return the count of the numbers of n-digit\n    // positive integers that start or end with 1.\n\n### Signature\n    public static long startsOneEnds(long n) {\n\n### Test\nassert(Problem.startsOneEnds((1l)) == (1l));\nassert(Problem.startsOneEnds((2l)) == (18l));",
+    "timestamp": "2025-10-26T01:46:55.063311",
+    "response_time": "7.45",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_second_half_td",
+    "dataset_row_id": 84,
+    "solution": "===START===\npublic class Problem {\n    public static String solve(long N) {\n        int sum = 0;\n        while (N > 0) {\n            sum += N % 10;\n            N /= 10;\n        }\n        return Integer.toBinaryString(sum);\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive integer N, return the total sum of its digits in binary.\n    // Example\n    // >>> solve((1000l))\n    // (\"1\")\n    // >>> solve((150l))\n    // (\"110\")\n    // >>> solve((147l))\n    // (\"1100\")\n    // Variables:\n    // @N integer\n    // Constraints: 0 \u2264 N \u2264 10000.\n    // Output:\n    // a string of binary number\n\n### Signature\n    public static String solve(long N) {\n\n### Test\nassert(Problem.solve((1000l)).equals((\"1\")));\nassert(Problem.solve((150l)).equals((\"110\")));",
+    "timestamp": "2025-10-26T01:46:59.940615",
+    "response_time": "4.87",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_second_half_td",
+    "dataset_row_id": 85,
+    "solution": "===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static long add(ArrayList<Long> lst) {\n        long sum = 0;\n        for (int i = 1; i < lst.size(); i += 2) {\n            if (lst.get(i) % 2 == 0) {\n                sum += lst.get(i);\n            }\n        }\n        return sum;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a non-empty array list of integers lst. add the even elements that are at odd indices..\n    // Examples:\n    // >>> add((new ArrayList<Long>(Arrays.asList((long)4l, (long)2l, (long)6l, (long)7l))))\n    // (2l)\n\n### Signature\n    public static long add(ArrayList<Long> lst) {\n\n### Test\nassert(Problem.add((new ArrayList<Long>(Arrays.asList((long)4l, (long)88l)))) == (88l));\nassert(Problem.add((new ArrayList<Long>(Arrays.asList((long)4l, (long)5l, (long)6l, (long)7l, (long)2l, (long)122l)))) == (122l));",
+    "timestamp": "2025-10-26T01:47:05.180436",
+    "response_time": "5.24",
+    "context": null
+  }
+]

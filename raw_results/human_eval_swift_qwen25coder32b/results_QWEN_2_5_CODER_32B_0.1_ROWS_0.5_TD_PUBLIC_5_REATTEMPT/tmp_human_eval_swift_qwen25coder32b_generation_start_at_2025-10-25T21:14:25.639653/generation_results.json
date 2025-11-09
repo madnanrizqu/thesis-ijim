@@ -1,0 +1,32 @@
+[
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b",
+    "dataset_row_id": 0,
+    "solution": "===START===\nimport Foundation\n\nfunc has_close_elements(numbers: [Double], threshold: Double) -> Bool {\n    let sortedNumbers = numbers.sorted()\n    for i in 0..<sortedNumbers.count - 1 {\n        if abs(sortedNumbers[i] - sortedNumbers[i + 1]) < threshold {\n            return true\n        }\n    }\n    return false\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Check if in given array of numbers, are any two numbers closer to each other than\n/// given threshold.\n/// >>> has_close_elements(numbers: [1.0, 2.0, 3.0], threshold: 0.5)\n/// false\n/// >>> has_close_elements(numbers: [1.0, 2.8, 3.0, 4.0, 5.0, 2.0], threshold: 0.3)\n/// true\n\n### Signature\nfunc has_close_elements(numbers: [Double], threshold: Double) -> Bool {",
+    "timestamp": "2025-10-25T21:14:28.879387",
+    "response_time": "3.24",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b",
+    "dataset_row_id": 1,
+    "solution": "===START===\nimport Foundation\n\nfunc separate_paren_groups(paren_string: String) -> [String] {\n    var result: [String] = []\n    var currentGroup = \"\"\n    var balance = 0\n\n    for char in paren_string {\n        if char == \" \" {\n            continue\n        }\n        currentGroup.append(char)\n        if char == \"(\" {\n            balance += 1\n        } else if char == \")\" {\n            balance -= 1\n        }\n        if balance == 0 && !currentGroup.isEmpty {\n            result.append(currentGroup)\n            currentGroup = \"\"\n        }\n    }\n    return result\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n/// separate those group into separate strings and return the array of those.\n/// Separate groups are balanced (each open brace is properly closed) and not nested within each other\n/// Ignore any spaces in the input string.\n/// >>> separate_paren_groups(paren_string: \"( ) (( )) (( )( ))\")\n/// [\"()\", \"(())\", \"(()())\"]\n\n### Signature\nfunc separate_paren_groups(paren_string: String) -> [String] {",
+    "timestamp": "2025-10-25T21:14:33.000300",
+    "response_time": "4.12",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_qwen25coder32b",
+    "dataset_row_id": 2,
+    "solution": "===START===\nimport Foundation\n\nfunc truncate_number(number: Double) -> Double {\n    let integerPart = floor(number)\n    let decimalPart = number - integerPart\n    return decimalPart\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\n/// Given a positive floating point number, it can be decomposed into\n/// and integer part (largest integer smaller than given number) and decimals\n/// (leftover part always smaller than 1).\n/// Return the decimal part of the number.\n/// >>> truncate_number(number: 3.5)\n/// 0.5\n\n### Signature\nfunc truncate_number(number: Double) -> Double {",
+    "timestamp": "2025-10-25T21:14:34.464430",
+    "response_time": "1.46",
+    "context": null
+  }
+]

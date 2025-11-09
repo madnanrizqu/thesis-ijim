@@ -1,0 +1,1982 @@
+[
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 3,
+    "solution": "===START===\nimport Foundation\n\nfunc is_not_prime(n: Int) -> Bool {\n    if n < 2 {\n        return true\n    }\n    for i in 2..<Int(sqrt(Double(n))) + 1 {\n        if n % i == 0 {\n            return true\n        }\n    }\n    return false\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to identify non-prime numbers.\n\n### Signature\nfunc is_not_prime(n: Int) -> Bool {\n\n### Test\nassert(is_not_prime(n: 2) == false)\nassert(is_not_prime(n: 10) == true)",
+    "timestamp": "2025-10-30T22:52:13.241044",
+    "response_time": "1.83",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 4,
+    "solution": "===START===\nimport Foundation\n\nfunc heap_queue_largest(nums: [Int], n: Int) -> [Int] {\n    guard n > 0 else { return [] }\n    var maxHeap = Array(nums.prefix(n))\n    maxHeap.sort(by: >)\n    \n    for num in nums.dropFirst(n) {\n        if num > maxHeap.last! {\n            maxHeap.removeLast()\n            maxHeap.append(num)\n            maxHeap.sort(by: >)\n        }\n    }\n    \n    return maxHeap\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the n largest integers from a given array of numbers, returned in descending order.\n\n### Signature\nfunc heap_queue_largest(nums: [Int], n: Int) -> [Int] {\n\n### Test\nassert(heap_queue_largest(nums: [25, 35, 22, 85, 14, 65, 75, 22, 58], n: 3) == [85, 75, 65])",
+    "timestamp": "2025-10-30T22:52:15.086440",
+    "response_time": "1.84",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 6,
+    "solution": "===START===\nimport Foundation\n\nfunc differ_At_One_Bit_Pos(a: Int, b: Int) -> Bool {\n    let xorResult = a ^ b\n    return xorResult != 0 && (xorResult & (xorResult - 1)) == 0\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the two numbers differ at one bit position only or not.\n\n### Signature\nfunc differ_At_One_Bit_Pos(a: Int, b: Int) -> Bool {\n\n### Test\nassert(differ_At_One_Bit_Pos(a: 13, b: 9) == true)\nassert(differ_At_One_Bit_Pos(a: 15, b: 8) == false)\nassert(differ_At_One_Bit_Pos(a: 2, b: 4) == false)",
+    "timestamp": "2025-10-30T22:52:20.637929",
+    "response_time": "5.55",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 8,
+    "solution": "===START===\nimport Foundation\n\nfunc square_nums(nums: [Int]) -> [Int] {\n    return nums.map { $0 * $0 }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find squares of individual elements in an array.\n\n### Signature\nfunc square_nums(nums: [Int]) -> [Int] {\n\n### Test\nassert(square_nums(nums: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == [1, 4, 9, 16, 25, 36, 49, 64, 81, 100])",
+    "timestamp": "2025-10-30T22:52:21.938063",
+    "response_time": "1.30",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 9,
+    "solution": "===START===\nimport Foundation\n\nfunc find_Rotations(str: String) -> Int {\n    let n = str.count\n    let doubledStr = str + str\n    \n    for i in 1..<n {\n        let rotated = String(doubledStr[doubledStr.index(doubledStr.startIndex, offsetBy: i)..<doubledStr.index(doubledStr.startIndex, offsetBy: i + n)])\n        if rotated == str {\n            return i\n        }\n    }\n    \n    return n\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the minimum number of rotations (greater than 0) required to get the same string.\n\n### Signature\nfunc find_Rotations(str: String) -> Int {\n\n### Test\nassert(find_Rotations(str: \"aaaa\") == 1)",
+    "timestamp": "2025-10-30T22:52:23.651607",
+    "response_time": "1.71",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 11,
+    "solution": "===START===\nimport Foundation\n\nfunc remove_Occ(s: String, ch: String) -> String {\n    guard ch.count == 1 else { return s }\n    \n    var result = s\n    if let firstIndex = result.firstIndex(of: Character(ch)) {\n        result.remove(at: firstIndex)\n    }\n    if let lastIndex = result.lastIndex(of: Character(ch)) {\n        result.remove(at: lastIndex)\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to remove first and last occurrence of a given character from the string.\n\n### Signature\nfunc remove_Occ(s: String, ch: String) -> String {\n\n### Test\nassert(remove_Occ(s: \"hello\", ch: \"l\") == \"heo\")",
+    "timestamp": "2025-10-30T22:52:25.312710",
+    "response_time": "1.66",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 12,
+    "solution": "===START===\nimport Foundation\n\nfunc sort_matrix(M: [[Int]]) -> [[Int]] {\n    return M.sorted { $0.reduce(0, +) < $1.reduce(0, +) }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to sort a given matrix in ascending order according to the sum of its rows.\n\n### Signature\nfunc sort_matrix(M: [[Int]]) -> [[Int]] {\n\n### Test\nassert(sort_matrix(M: [[1, 2, 3], [2, 4, 5], [1, 1, 1]]) == [[1, 1, 1], [1, 2, 3], [2, 4, 5]])",
+    "timestamp": "2025-10-30T22:52:26.283151",
+    "response_time": "0.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 14,
+    "solution": "===START===\nimport Foundation\n\nfunc find_Volume(l: Int, b: Int, h: Int) -> Int {\n    let baseArea = (l * b) / 2\n    let volume = baseArea * h\n    return volume\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the volume of a triangular prism.\n\n### Signature\nfunc find_Volume(l: Int, b: Int, h: Int) -> Int {\n\n### Test\nassert(find_Volume(l: 10, b: 8, h: 6) == 240)",
+    "timestamp": "2025-10-30T22:52:27.448830",
+    "response_time": "1.16",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 16,
+    "solution": "===START===\nimport Foundation\n\nfunc text_lowercase_underscore(text: String) -> Bool {\n    let pattern = \"^[a-z]+(_[a-z]+)*$\"\n    let regex = try! NSRegularExpression(pattern: pattern)\n    let range = NSRange(location: 0, length: text.utf16.count)\n    return regex.firstMatch(in: text, options: [], range: range) != nil\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to that returns true if the input string contains sequences of lowercase letters joined with an underscore and false otherwise.\n\n### Signature\nfunc text_lowercase_underscore(text: String) -> Bool {\n\n### Test\nassert(text_lowercase_underscore(text: \"aab_cbbbc\") == true)",
+    "timestamp": "2025-10-30T22:52:28.954447",
+    "response_time": "1.50",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 17,
+    "solution": "===START===\nimport Foundation\n\nfunc square_perimeter(a: Int) -> Int {\n    return 4 * a\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that returns the perimeter of a square given its side length as input.\n\n### Signature\nfunc square_perimeter(a: Int) -> Int {\n\n### Test\nassert(square_perimeter(a: 10) == 40)",
+    "timestamp": "2025-10-30T22:52:29.918165",
+    "response_time": "0.96",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 18,
+    "solution": "===START===\nimport Foundation\n\nfunc remove_dirty_chars(string: String, second_string: String) -> String {\n    var result = \"\"\n    let charactersToRemove = Set(second_string)\n    \n    for char in string {\n        if !charactersToRemove.contains(char) {\n            result.append(char)\n        }\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to remove characters from the first string which are present in the second string.\n\n### Signature\nfunc remove_dirty_chars(string: String, second_string: String) -> String {\n\n### Test\nassert(remove_dirty_chars(string: \"probasscurve\", second_string: \"pros\") == \"bacuve\")",
+    "timestamp": "2025-10-30T22:52:31.166949",
+    "response_time": "1.25",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 19,
+    "solution": "===START===\nimport Foundation\n\nfunc test_duplicate(arraynums: [Int]) -> Bool {\n    var seen = Set<Int>()\n    for num in arraynums {\n        if seen.contains(num) {\n            return true\n        }\n        seen.insert(num)\n    }\n    return false\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find whether a given array of integers contains any duplicate element.\n\n### Signature\nfunc test_duplicate(arraynums: [Int]) -> Bool {\n\n### Test\nassert(test_duplicate(arraynums: [1, 2, 3, 4, 5]) == false)",
+    "timestamp": "2025-10-30T22:52:32.193973",
+    "response_time": "1.03",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 20,
+    "solution": "===START===\nimport Foundation\n\nfunc is_woodall(x: Int) -> Bool {\n    var n = 1\n    while true {\n        let woodallNumber = (n * (n + 1)) / 2 + 1\n        if woodallNumber == x {\n            return true\n        } else if woodallNumber > x {\n            return false\n        }\n        n += 1\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to check if the given number is woodball or not.\n\n### Signature\nfunc is_woodall(x: Int) -> Bool {\n\n### Test\nassert(is_woodall(x: 383) == true)",
+    "timestamp": "2025-10-30T22:52:33.673651",
+    "response_time": "1.48",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 56,
+    "solution": "===START===\nimport Foundation\n\nfunc checks(n: Int) -> Bool {\n    let reversedNumber = Int(String(String(n).reversed())) ?? 0\n    return n == (2 * reversedNumber) - 1\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check if a given number is one less than twice its reverse.\n\n### Signature\nfunc checks(n: Int) -> Bool {\n\n### Test\nassert(checks(n: 70) == false)",
+    "timestamp": "2025-10-30T22:52:34.613496",
+    "response_time": "0.94",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 57,
+    "solution": "===START===\nimport Foundation\n\nfunc find_Max_Num(arr: [Int]) -> Int {\n    let sortedArr = arr.map { String($0) }.sorted { $0 + $1 > $1 + $0 }\n    let result = sortedArr.joined()\n    return Int(result) ?? 0\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the largest number that can be formed with the given array of digits.\n\n### Signature\nfunc find_Max_Num(arr: [Int]) -> Int {\n\n### Test\nassert(find_Max_Num(arr: [1, 2, 3]) == 321)",
+    "timestamp": "2025-10-30T22:52:35.855686",
+    "response_time": "1.24",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 58,
+    "solution": "===START===\nimport Foundation\n\nfunc opposite_Signs(x: Int, y: Int) -> Bool {\n    return (x < 0 && y >= 0) || (x >= 0 && y < 0)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the given two integers have opposite sign or not.\n\n### Signature\nfunc opposite_Signs(x: Int, y: Int) -> Bool {\n\n### Test\nassert(opposite_Signs(x: 1, y: -2) == true)\nassert(opposite_Signs(x: 3, y: 2) == false)",
+    "timestamp": "2025-10-30T22:52:37.228574",
+    "response_time": "1.37",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 59,
+    "solution": "===START===\nimport Foundation\n\nfunc is_octagonal(n: Int) -> Int {\n    return n * (3 * n - 2)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the nth octagonal number.\n\n### Signature\nfunc is_octagonal(n: Int) -> Int {\n\n### Test\nassert(is_octagonal(n: 5) == 65)",
+    "timestamp": "2025-10-30T22:52:37.988256",
+    "response_time": "0.76",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 61,
+    "solution": "===START===\nimport Foundation\n\nfunc count_Substrings(s: String) -> Int {\n    let digits = Array(s).compactMap { Int(String($0)) }\n    var count = 0\n    \n    for start in 0..<digits.count {\n        var sum = 0\n        for end in start..<digits.count {\n            sum += digits[end]\n            if sum == (end - start + 1) {\n                count += 1\n            }\n        }\n    }\n    \n    return count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to count the number of substrings with the sum of digits equal to their length.\n\n### Signature\nfunc count_Substrings(s: String) -> Int {\n\n### Test\nassert(count_Substrings(s: \"112112\") == 6)",
+    "timestamp": "2025-10-30T22:52:40.248886",
+    "response_time": "2.26",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 62,
+    "solution": "===START===\nimport Foundation\n\nfunc smallest_num(xs: [Int]) -> Int {\n    guard let minValue = xs.min() else {\n        fatalError(\"Array is empty\")\n    }\n    return minValue\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find smallest number in an array.\n\n### Signature\nfunc smallest_num(xs: [Int]) -> Int {\n\n### Test\nassert(smallest_num(xs: [10, 20, 1, 45, 99]) == 1)",
+    "timestamp": "2025-10-30T22:52:42.519306",
+    "response_time": "2.27",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 63,
+    "solution": "===START===\nimport Foundation\n\nfunc max_difference(test_list: [(Int, Int)]) -> Int {\n    var maxDiff = 0\n    \n    for i in 0..<test_list.count {\n        for j in 0..<test_list.count {\n            if i != j {\n                let diff = abs(test_list[i].0 - test_list[j].0) + abs(test_list[i].1 - test_list[j].1)\n                maxDiff = max(maxDiff, diff)\n            }\n        }\n    }\n    \n    return maxDiff\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the maximum difference between available pairs in the given tuple array.\n\n### Signature\nfunc max_difference(test_list: [(Int, Int)]) -> Int {\n\n### Test\nassert(max_difference(test_list: [(3, 5), (1, 7), (10, 3), (1, 2)]) == 7)",
+    "timestamp": "2025-10-30T22:52:44.203163",
+    "response_time": "1.68",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 64,
+    "solution": "===START===\nimport Foundation\n\nfunc subject_marks(subjectmarks: [(String, Int)]) -> [(String, Int)] {\n    return subjectmarks.sorted { $0.1 < $1.1 }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to sort an array of tuples using the second value of each tuple.\n\n### Signature\nfunc subject_marks(subjectmarks: [(String, Int)]) -> [(String, Int)] {\n\n### Test\nassert(subject_marks(subjectmarks: [(\"English\", 88), (\"Science\", 90), (\"Maths\", 97), (\"Social sciences\", 82)]) == [(\"Social sciences\", 82), (\"English\", 88), (\"Science\", 90), (\"Maths\", 97)])",
+    "timestamp": "2025-10-30T22:52:45.057446",
+    "response_time": "0.85",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 65,
+    "solution": "===START===\nimport Foundation\n\nfunc recursive_list_sum(data_list: [Result<Int, [Int]>]) -> Int {\n    var totalSum = 0\n    \n    for result in data_list {\n        switch result {\n        case .success(let value):\n            totalSum += value\n        case .failure(let array):\n            totalSum += recursive_list_sum(data_list: array.map { .failure([$0]) })\n        }\n    }\n    \n    return totalSum\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nextension [Int]: Error {}\n/// Write a function to flatten an array and sum all of its elements.\n\n### Signature\nfunc recursive_list_sum(data_list: [Result<Int, [Int]>]) -> Int {\n\n### Test\nassert(recursive_list_sum(data_list: [.success(1), .success(2), .failure([3, 4]), .failure([5, 6])]) == 21)",
+    "timestamp": "2025-10-30T22:52:46.546574",
+    "response_time": "1.48",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 66,
+    "solution": "===START===\nimport Foundation\n\nfunc pos_count(list: [Int]) -> Int {\n    return list.filter { $0 > 0 }.count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to count the number of positive numbers in an array.\n\n### Signature\nfunc pos_count(list: [Int]) -> Int {\n\n### Test\nassert(pos_count(list: [1, -2, 3, -4]) == 2)",
+    "timestamp": "2025-10-30T22:52:47.588917",
+    "response_time": "1.04",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 67,
+    "solution": "===START===\nimport Foundation\n\nfunc bell_number(n: Int) -> Int {\n    var bell = Array(repeating: Array(repeating: 0, count: n + 1), count: n + 1)\n    bell[0][0] = 1\n\n    for i in 1...n {\n        bell[i][0] = bell[i - 1][i - 1]\n        for j in 1...i {\n            bell[i][j] = bell[i - 1][j - 1] + bell[i][j - 1]\n        }\n    }\n\n    return bell[n][0]\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the number of ways to partition a set of Bell numbers.\n\n### Signature\nfunc bell_number(n: Int) -> Int {\n\n### Test\nassert(bell_number(n: 2) == 2)",
+    "timestamp": "2025-10-30T22:52:49.368994",
+    "response_time": "1.78",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 68,
+    "solution": "===START===\nimport Foundation\n\nfunc is_Monotonic(A: [Int]) -> Bool {\n    guard !A.isEmpty else { return true }\n    \n    var isIncreasing = true\n    var isDecreasing = true\n    \n    for i in 1..<A.count {\n        if A[i] > A[i - 1] {\n            isDecreasing = false\n        } else if A[i] < A[i - 1] {\n            isIncreasing = false\n        }\n    }\n    \n    return isIncreasing || isDecreasing\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the given array is monotonic or not.\n\n### Signature\nfunc is_Monotonic(A: [Int]) -> Bool {\n\n### Test\nassert(is_Monotonic(A: [6, 5, 4, 4]) == true)",
+    "timestamp": "2025-10-30T22:52:51.063913",
+    "response_time": "1.69",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 69,
+    "solution": "===START===\nimport Foundation\n\nfunc is_sublist(l: [Int], s: [Int]) -> Bool {\n    guard !s.isEmpty else { return true }\n    guard l.count >= s.count else { return false }\n    \n    for i in 0...(l.count - s.count) {\n        if Array(l[i..<(i + s.count)]) == s {\n            return true\n        }\n    }\n    return false\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to check whether an array contains the given subarray or not.\n\n### Signature\nfunc is_sublist(l: [Int], s: [Int]) -> Bool {\n\n### Test\nassert(is_sublist(l: [2, 4, 3, 5, 7], s: [3, 7]) == false)",
+    "timestamp": "2025-10-30T22:52:52.501019",
+    "response_time": "1.44",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 70,
+    "solution": "===START===\nimport Foundation\n\nfunc get_equal(Input: [[Int]]) -> Bool {\n    guard let firstArrayLength = Input.first?.count else {\n        return true\n    }\n    for array in Input {\n        if array.count != firstArrayLength {\n            return false\n        }\n    }\n    return true\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find whether all the given arrays have equal length or not.\n\n### Signature\nfunc get_equal(Input: [[Int]]) -> Bool {\n\n### Test\nassert(get_equal(Input: [[11, 22, 33], [44, 55, 66]]) == true)",
+    "timestamp": "2025-10-30T22:52:53.706495",
+    "response_time": "1.20",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 71,
+    "solution": "===START===\nimport Foundation\n\nfunc comb_sort(nums: [Int]) -> [Int] {\n    var array = nums\n    let n = array.count\n    var gap = n\n    var swapped = true\n    \n    while gap != 1 || swapped {\n        gap = max(1, Int(Double(gap) / 1.3))\n        swapped = false\n        \n        for i in 0..<(n - gap) {\n            if array[i] > array[i + gap] {\n                array.swapAt(i, i + gap)\n                swapped = true\n            }\n        }\n    }\n    \n    return array\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to sort an array of elements.\n\n### Signature\nfunc comb_sort(nums: [Int]) -> [Int] {\n\n### Test\nassert(comb_sort(nums: [5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79])",
+    "timestamp": "2025-10-30T22:52:55.489373",
+    "response_time": "1.78",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 72,
+    "solution": "===START===\nimport Foundation\n\nfunc dif_Square(n: Int) -> Bool {\n    return n % 4 == 0 || n % 4 == 1\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the given number can be represented as the difference of two squares or not.\n\n### Signature\nfunc dif_Square(n: Int) -> Bool {\n\n### Test\nassert(dif_Square(n: 5) == true)",
+    "timestamp": "2025-10-30T22:52:56.365801",
+    "response_time": "0.87",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 74,
+    "solution": "===START===\nimport Foundation\n\nfunc is_samepatterns(colors: [String], patterns: [String]) -> Bool {\n    guard colors.count == patterns.count else { return false }\n    \n    var colorToPattern: [String: String] = [:]\n    var patternToColor: [String: String] = [:]\n    \n    for (color, pattern) in zip(colors, patterns) {\n        if let existingPattern = colorToPattern[color] {\n            if existingPattern != pattern {\n                return false\n            }\n        } else {\n            colorToPattern[color] = pattern\n        }\n        \n        if let existingColor = patternToColor[pattern] {\n            if existingColor != color {\n                return false\n            }\n        } else {\n            patternToColor[pattern] = color\n        }\n    }\n    \n    return true\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to check whether it follows the sequence given in the patterns array.\n\n### Signature\nfunc is_samepatterns(colors: [String], patterns: [String]) -> Bool {\n\n### Test\nassert(is_samepatterns(colors: [\"red\", \"green\", \"green\"], patterns: [\"a\", \"b\", \"b\"]) == true)",
+    "timestamp": "2025-10-30T22:52:58.918956",
+    "response_time": "2.55",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 75,
+    "solution": "===START===\nimport Foundation\n\nfunc find_tuples(test_list: [(Int, Int, Int)], K: Int) -> [(Int, Int, Int)] {\n    return test_list.filter { tuple in\n        tuple.0 % K == 0 && tuple.1 % K == 0 && tuple.2 % K == 0\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find tuples which have all elements divisible by k from the given array of tuples.\n\n### Signature\nfunc find_tuples(test_list: [(Int, Int, Int)], K: Int) -> [(Int, Int, Int)] {\n\n### Test\nassert(find_tuples(test_list: [(6, 24, 12), (7, 9, 6), (12, 18, 21)], K: 6) == [(6, 24, 12)])",
+    "timestamp": "2025-10-30T22:53:00.685869",
+    "response_time": "1.77",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 77,
+    "solution": "===START===\nimport Foundation\n\nfunc is_Diff(n: Int) -> Bool {\n    return n % 11 == 0\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find whether a number is divisible by 11.\n\n### Signature\nfunc is_Diff(n: Int) -> Bool {\n\n### Test\nassert(is_Diff(n: 12345) == false)",
+    "timestamp": "2025-10-30T22:53:01.516982",
+    "response_time": "0.83",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 79,
+    "solution": "===START===\nimport Foundation\n\nfunc word_len(s: String) -> Bool {\n    return s.count % 2 == 1\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the length of the word is odd or not.\n\n### Signature\nfunc word_len(s: String) -> Bool {\n\n### Test\nassert(word_len(s: \"Hadoop\") == false)",
+    "timestamp": "2025-10-30T22:53:02.412197",
+    "response_time": "0.89",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 80,
+    "solution": "===START===\nimport Foundation\n\nfunc tetrahedral_number(n: Int) -> Int {\n    return (n * (n + 1) * (n + 2)) / 6\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the nth tetrahedral number.\n\n### Signature\nfunc tetrahedral_number(n: Int) -> Int {\n\n### Test\nassert(tetrahedral_number(n: 5) == 35)",
+    "timestamp": "2025-10-30T22:53:03.460775",
+    "response_time": "1.05",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 83,
+    "solution": "===START===\nimport Foundation\n\nfunc get_Char(strr: String) -> String {\n    let asciiSum = strr.reduce(0) { $0 + Int($1.asciiValue ?? 0) }\n    let charIndex = asciiSum % 26\n    let resultChar = Character(UnicodeScalar(charIndex + 97)!) // 97 is the ASCII value for 'a'\n    return String(resultChar)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the character made by adding the ASCII value of all the characters of the given string modulo 26.\n\n### Signature\nfunc get_Char(strr: String) -> String {\n\n### Test\nassert(get_Char(strr: \"abc\") == \"f\")",
+    "timestamp": "2025-10-30T22:53:04.940150",
+    "response_time": "1.48",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 84,
+    "solution": "===START===\nimport Foundation\n\nfunc sequence(n: Int) -> Int {\n    guard n > 0 else { return 0 }\n    if n == 1 || n == 2 {\n        return 1\n    }\n    \n    var sequenceArray = [0, 1, 1] // Starting with index 0, 1, 2\n    for i in 3...n {\n        let value = sequenceArray[sequenceArray[i - 1]] + sequenceArray[i - sequenceArray[i - 1]]\n        sequenceArray.append(value)\n    }\n    \n    return sequenceArray[n]\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the nth number in the newman conway sequence.\n\n### Signature\nfunc sequence(n: Int) -> Int {\n\n### Test\nassert(sequence(n: 10) == 6)",
+    "timestamp": "2025-10-30T22:53:06.895501",
+    "response_time": "1.95",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 86,
+    "solution": "===START===\nimport Foundation\n\nfunc centered_hexagonal_number(n: Int) -> Int {\n    return 3 * n * (n - 1) + 1\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find nth centered hexagonal number.\n\n### Signature\nfunc centered_hexagonal_number(n: Int) -> Int {\n\n### Test\nassert(centered_hexagonal_number(n: 10) == 271)",
+    "timestamp": "2025-10-30T22:53:07.642495",
+    "response_time": "0.74",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 87,
+    "solution": "===START===\nimport Foundation\n\nfunc merge_dictionaries_three(dict1: [String : String], dict2: [String : String], dict3: [String : String]) -> [String : String] {\n    var mergedDict = dict1\n    for (key, value) in dict2 {\n        mergedDict[key] = value\n    }\n    for (key, value) in dict3 {\n        mergedDict[key] = value\n    }\n    return mergedDict\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to merge three dictionaries into a single dictionary.\n\n### Signature\nfunc merge_dictionaries_three(dict1: [String : String], dict2: [String : String], dict3: [String : String]) -> [String : String] {\n\n### Test\nassert(merge_dictionaries_three(dict1: [\"R\" : \"Red\", \"B\" : \"Black\", \"P\" : \"Pink\"], dict2: [\"G\" : \"Green\", \"W\" : \"White\"], dict3: [\"O\" : \"Orange\", \"W\" : \"White\", \"B\" : \"Black\"]) == [\"B\" : \"Black\", \"R\" : \"Red\", \"P\" : \"Pink\", \"G\" : \"Green\", \"W\" : \"White\", \"O\" : \"Orange\"])",
+    "timestamp": "2025-10-30T22:53:09.527393",
+    "response_time": "1.88",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 88,
+    "solution": "===START===\nimport Foundation\n\nfunc freq_count(list1: [Int]) -> [Int : Int] {\n    var frequency: [Int: Int] = [:]\n    \n    for number in list1 {\n        frequency[number, default: 0] += 1\n    }\n    \n    return frequency\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to get the frequency of all the elements in an array, returned as a dictionary.\n\n### Signature\nfunc freq_count(list1: [Int]) -> [Int : Int] {\n\n### Test\nassert(freq_count(list1: [10, 10, 10, 10, 20, 20, 20, 20, 40, 40, 50, 50, 30]) == [10 : 4, 20 : 4, 40 : 2, 50 : 2, 30 : 1])",
+    "timestamp": "2025-10-30T22:53:10.546953",
+    "response_time": "1.02",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 89,
+    "solution": "===START===\nimport Foundation\n\nfunc closest_num(N: Int) -> Int {\n    return N - 1\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the closest smaller number than n.\n\n### Signature\nfunc closest_num(N: Int) -> Int {\n\n### Test\nassert(closest_num(N: 11) == 10)",
+    "timestamp": "2025-10-30T22:53:11.212171",
+    "response_time": "0.66",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 90,
+    "solution": "===START===\nimport Foundation\n\nfunc len_log(list1: [String]) -> Int {\n    var maxLength = 0\n    for word in list1 {\n        if word.count > maxLength {\n            maxLength = word.count\n        }\n    }\n    return maxLength\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the length of the longest word.\n\n### Signature\nfunc len_log(list1: [String]) -> Int {\n\n### Test\nassert(len_log(list1: [\"python\", \"PHP\", \"bigdata\"]) == 7)",
+    "timestamp": "2025-10-30T22:53:12.829526",
+    "response_time": "1.62",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 91,
+    "solution": "===START===\nimport Foundation\n\nfunc find_substring(str1: [String], sub_str: String) -> Bool {\n    for str in str1 {\n        if str.contains(sub_str) {\n            return true\n        }\n    }\n    return false\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to check if a string is present as a substring in a given array of string values.\n\n### Signature\nfunc find_substring(str1: [String], sub_str: String) -> Bool {\n\n### Test\nassert(find_substring(str1: [\"red\", \"black\", \"white\", \"green\", \"orange\"], sub_str: \"ack\") == true)",
+    "timestamp": "2025-10-30T22:53:13.959864",
+    "response_time": "1.13",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 92,
+    "solution": "===START===\nimport Foundation\n\nfunc is_undulating(n: Int) -> Bool {\n    let digits = String(n).compactMap { Int(String($0)) }\n    \n    guard digits.count > 1 else { return false }\n    \n    for i in 1..<digits.count {\n        if digits[i] == digits[i - 1] {\n            return false\n        }\n    }\n    \n    return true\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to check whether the given number is undulating or not.\n\n### Signature\nfunc is_undulating(n: Int) -> Bool {\n\n### Test\nassert(is_undulating(n: 1212121) == true)",
+    "timestamp": "2025-10-30T22:53:15.286173",
+    "response_time": "1.32",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 93,
+    "solution": "===START===\nimport Foundation\n\nfunc power(a: Int, b: Int) -> Int {\n    return Int(pow(Double(a), Double(b)))\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to calculate the value of 'a' to the power 'b'.\n\n### Signature\nfunc power(a: Int, b: Int) -> Int {\n\n### Test\nassert(power(a: 3, b: 4) == 81)",
+    "timestamp": "2025-10-30T22:53:16.161207",
+    "response_time": "0.87",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 94,
+    "solution": "===START===\nimport Foundation\n\nfunc index_minimum(test_list: [(String, Int)]) -> String {\n    return test_list.min(by: { $0.1 < $1.1 })?.0 ?? \"\"\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Given an array of tuples, write a function that returns the first value of the tuple with the smallest second value.\n\n### Signature\nfunc index_minimum(test_list: [(String, Int)]) -> String {\n\n### Test\nassert(index_minimum(test_list: [(\"Rash\", 143), (\"Manjeet\", 200), (\"Varsha\", 100)]) == \"Varsha\")",
+    "timestamp": "2025-10-30T22:53:17.152844",
+    "response_time": "0.99",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 95,
+    "solution": "===START===\nimport Foundation\n\nfunc Find_Min_Length(lst: [[Int]]) -> Int {\n    return lst.map { $0.count }.min() ?? 0\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the length of the smallest array in an array of arrays.\n\n### Signature\nfunc Find_Min_Length(lst: [[Int]]) -> Int {\n\n### Test\nassert(Find_Min_Length(lst: [[1], [1, 2]]) == 1)",
+    "timestamp": "2025-10-30T22:53:18.396444",
+    "response_time": "1.24",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 96,
+    "solution": "===START===\nimport Foundation\n\nfunc divisor(n: Int) -> Int {\n    var count = 0\n    for i in 1...n {\n        if n % i == 0 {\n            count += 1\n        }\n    }\n    return count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the number of divisors of a given integer.\n\n### Signature\nfunc divisor(n: Int) -> Int {\n\n### Test\nassert(divisor(n: 15) == 4)",
+    "timestamp": "2025-10-30T22:53:19.578445",
+    "response_time": "1.18",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 97,
+    "solution": "===START===\nimport Foundation\n\nfunc frequency_lists(list1: [[Int]]) -> [Int : Int] {\n    var frequencyDict = [Int: Int]()\n    \n    for sublist in list1 {\n        for number in sublist {\n            frequencyDict[number, default: 0] += 1\n        }\n    }\n    \n    return frequencyDict\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find frequency of each element in a flattened array of arrays, returned in a dictionary.\n\n### Signature\nfunc frequency_lists(list1: [[Int]]) -> [Int : Int] {\n\n### Test\nassert(frequency_lists(list1: [[1, 2, 3, 2], [4, 5, 6, 2], [7, 8, 9, 5]]) == [1 : 1, 2 : 3, 3 : 1, 4 : 1, 5 : 2, 6 : 1, 7 : 1, 8 : 1, 9 : 1])",
+    "timestamp": "2025-10-30T22:53:20.881393",
+    "response_time": "1.30",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 99,
+    "solution": "===START===\nimport Foundation\n\nfunc decimal_to_binary(n: Int) -> String {\n    guard n > 0 else { return \"0\" }\n    var number = n\n    var binaryString = \"\"\n    \n    while number > 0 {\n        binaryString = \"\\(number % 2)\" + binaryString\n        number /= 2\n    }\n    \n    return binaryString\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to convert the given decimal number to its binary equivalent, represented as a string with no leading zeros.\n\n### Signature\nfunc decimal_to_binary(n: Int) -> String {\n\n### Test\nassert(decimal_to_binary(n: 8) == \"1000\")",
+    "timestamp": "2025-10-30T22:53:22.101679",
+    "response_time": "1.22",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 100,
+    "solution": "===START===\nimport Foundation\n\nfunc next_smallest_palindrome(num: Int) -> Int {\n    var nextNum = num + 1\n    \n    while true {\n        if isPalindrome(nextNum) {\n            return nextNum\n        }\n        nextNum += 1\n    }\n}\n\nfunc isPalindrome(_ number: Int) -> Bool {\n    let str = String(number)\n    return str == String(str.reversed())\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the next smallest palindrome of a specified integer, returned as an integer.\n\n### Signature\nfunc next_smallest_palindrome(num: Int) -> Int {\n\n### Test\nassert(next_smallest_palindrome(num: 99) == 101)",
+    "timestamp": "2025-10-30T22:53:24.036008",
+    "response_time": "1.93",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 101,
+    "solution": "===START===\nimport Foundation\n\nfunc kth_element(arr: [Int], k: Int) -> Int {\n    return arr[k - 1]\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the kth element in the given array using 1-based indexing.\n\n### Signature\nfunc kth_element(arr: [Int], k: Int) -> Int {\n\n### Test\nassert(kth_element(arr: [12, 3, 5, 7, 19], k: 2) == 3)",
+    "timestamp": "2025-10-30T22:53:24.974358",
+    "response_time": "0.94",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 102,
+    "solution": "===START===\nimport Foundation\n\nfunc snake_to_camel(word: String) -> String {\n    let components = word.split(separator: \"_\")\n    let capitalizedComponents = components.map { $0.capitalized }\n    return capitalizedComponents.joined()\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to convert a snake case string to camel case string.\n\n### Signature\nfunc snake_to_camel(word: String) -> String {\n\n### Test\nassert(snake_to_camel(word: \"python_program\") == \"PythonProgram\")",
+    "timestamp": "2025-10-30T22:53:26.123581",
+    "response_time": "1.15",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 103,
+    "solution": "===START===\nimport Foundation\n\nfunc eulerian_num(n: Int, m: Int) -> Int {\n    var A = Array(repeating: Array(repeating: 0, count: n + 1), count: n + 1)\n    \n    for i in 0...n {\n        A[i][0] = 1\n    }\n    \n    for i in 1...n {\n        for j in 1...i {\n            A[i][j] = (i - j + 1) * A[i - 1][j - 1] + (j + 1) * A[i - 1][j]\n        }\n    }\n    \n    return A[n][m]\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the Eulerian number a(n, m).\n\n### Signature\nfunc eulerian_num(n: Int, m: Int) -> Int {\n\n### Test\nassert(eulerian_num(n: 3, m: 1) == 4)",
+    "timestamp": "2025-10-30T22:53:28.202017",
+    "response_time": "2.08",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 104,
+    "solution": "===START===\nimport Foundation\n\nfunc sort_sublists(input_list: [[String]]) -> [[String]] {\n    return input_list.map { $0.sorted() }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to sort each subarray of strings in a given array of arrays.\n\n### Signature\nfunc sort_sublists(input_list: [[String]]) -> [[String]] {\n\n### Test\nassert(sort_sublists(input_list: [[\"green\", \"orange\"], [\"black\", \"white\"], [\"white\", \"black\", \"orange\"]]) == [[\"green\", \"orange\"], [\"black\", \"white\"], [\"black\", \"orange\", \"white\"]])",
+    "timestamp": "2025-10-30T22:53:29.301982",
+    "response_time": "1.10",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 105,
+    "solution": "===START===\nimport Foundation\n\nfunc count(lst: [Bool]) -> Int {\n    return lst.filter { $0 }.count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to count true booleans in the given array.\n\n### Signature\nfunc count(lst: [Bool]) -> Int {\n\n### Test\nassert(count(lst: [true, false, true]) == 2)",
+    "timestamp": "2025-10-30T22:53:30.296713",
+    "response_time": "0.99",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 106,
+    "solution": "===START===\nimport Foundation\n\nfunc add_lists(test_list: [Int], test_tup: (Int, Int)) -> (Int, Int, Int, Int, Int) {\n    return (test_tup.0, test_tup.1, test_list[0], test_list[1], test_list[2])\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to append the given array to the given tuples.\n\n### Signature\nfunc add_lists(test_list: [Int], test_tup: (Int, Int)) -> (Int, Int, Int, Int, Int) {\n\n### Test\nassert(add_lists(test_list: [5, 6, 7], test_tup: (9, 10)) == (9, 10, 5, 6, 7))",
+    "timestamp": "2025-10-30T22:53:31.326213",
+    "response_time": "1.03",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 108,
+    "solution": "===START===\nimport Foundation\n\nfunc merge_sorted_list(num1: [Int], num2: [Int], num3: [Int]) -> [Int] {\n    let mergedArray = num1 + num2 + num3\n    return mergedArray.sorted()\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to merge three arrays into a single sorted array.\n\n### Signature\nfunc merge_sorted_list(num1: [Int], num2: [Int], num3: [Int]) -> [Int] {\n\n### Test\nassert(merge_sorted_list(num1: [25, 24, 15, 4, 5, 29, 110], num2: [19, 20, 11, 56, 25, 233, 154], num3: [24, 26, 54, 48]) == [4, 5, 11, 15, 19, 20, 24, 24, 25, 25, 26, 29, 48, 54, 56, 110, 154, 233])",
+    "timestamp": "2025-10-30T22:53:32.936799",
+    "response_time": "1.61",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 109,
+    "solution": "===START===\nimport Foundation\n\nfunc odd_Equivalent(s: String, n: Int) -> Int {\n    var count = 0\n    let length = s.count\n    let binaryArray = Array(s)\n    \n    for i in 0..<length {\n        let rotatedString = String(binaryArray[(i % length)...]) + String(binaryArray[0..<(i % length)])\n        if let number = Int(rotatedString, radix: 2), number % 2 != 0 {\n            count += 1\n        }\n    }\n    \n    return count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the number of numbers with an odd value when rotating a binary string the given number of times.\n\n### Signature\nfunc odd_Equivalent(s: String, n: Int) -> Int {\n\n### Test\nassert(odd_Equivalent(s: \"011001\", n: 6) == 3)",
+    "timestamp": "2025-10-30T22:53:34.737908",
+    "response_time": "1.80",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 113,
+    "solution": "===START===\nimport Foundation\n\nfunc check_integer(text: String) -> Bool {\n    return Int(text) != nil\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to check if a string represents an integer or not.\n\n### Signature\nfunc check_integer(text: String) -> Bool {\n\n### Test\nassert(check_integer(text: \"python\") == false)",
+    "timestamp": "2025-10-30T22:53:35.487977",
+    "response_time": "0.75",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 116,
+    "solution": "===START===\nimport Foundation\n\nfunc tuple_to_int(nums: (Int, Int, Int)) -> Int {\n    return nums.0 * 100 + nums.1 * 10 + nums.2\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to convert a given tuple of positive integers into a single integer.\n\n### Signature\nfunc tuple_to_int(nums: (Int, Int, Int)) -> Int {\n\n### Test\nassert(tuple_to_int(nums: (1, 2, 3)) == 123)",
+    "timestamp": "2025-10-30T22:53:37.250575",
+    "response_time": "1.76",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 117,
+    "solution": "===START===\nimport Foundation\n\nfunc list_to_float(test_list: [(String, String)]) -> [(Double, Double)] {\n    return test_list.map { (str1, str2) in\n        let float1 = Double(str1) ?? 0.0\n        let float2 = Double(str2) ?? 0.0\n        return (float1, float2)\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to convert all possible convertible elements in an array of arrays to floats.\n\n### Signature\nfunc list_to_float(test_list: [(String, String)]) -> [(Double, Double)] {\n\n### Test\nassert(list_to_float(test_list: [(\"3\", \"4\"), (\"1\", \"26.45\"), (\"7.32\", \"8\"), (\"4\", \"8\")]) == [(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)])",
+    "timestamp": "2025-10-30T22:53:38.812637",
+    "response_time": "1.56",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 118,
+    "solution": "===START===\nimport Foundation\n\nfunc string_to_list(string: String) -> [String] {\n    return string.split(separator: \" \").map { String($0) }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to convert a string to an array of strings split on the space character.\n\n### Signature\nfunc string_to_list(string: String) -> [String] {\n\n### Test\nassert(string_to_list(string: \"python programming\") == [\"python\", \"programming\"])",
+    "timestamp": "2025-10-30T22:53:39.894433",
+    "response_time": "1.08",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 119,
+    "solution": "===START===\nimport Foundation\n\nfunc search(arr: [Int]) -> Int {\n    var left = 0\n    var right = arr.count - 1\n    \n    while left < right {\n        let mid = left + (right - left) / 2\n        \n        // Check if mid is even or odd\n        if mid % 2 == 0 {\n            if mid + 1 < arr.count && arr[mid] == arr[mid + 1] {\n                left = mid + 2\n            } else {\n                right = mid\n            }\n        } else {\n            if mid - 1 >= 0 && arr[mid] == arr[mid - 1] {\n                left = mid + 1\n            } else {\n                right = mid\n            }\n        }\n    }\n    \n    return arr[left]\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the element that appears only once in a sorted array.\n\n### Signature\nfunc search(arr: [Int]) -> Int {\n\n### Test\nassert(search(arr: [1, 1, 2, 2, 3]) == 3)",
+    "timestamp": "2025-10-30T22:53:42.196284",
+    "response_time": "2.30",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 120,
+    "solution": "===START===\nimport Foundation\n\nfunc max_product_tuple(list1: [(Int, Int)]) -> Int {\n    var maxProduct = 0\n    \n    for tuple in list1 {\n        let product = abs(tuple.0 * tuple.1)\n        if product > maxProduct {\n            maxProduct = product\n        }\n    }\n    \n    return maxProduct\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the maximum absolute product between numbers in pairs of tuples within a given array.\n\n### Signature\nfunc max_product_tuple(list1: [(Int, Int)]) -> Int {\n\n### Test\nassert(max_product_tuple(list1: [(2, 7), (2, 6), (1, 8), (4, 9)]) == 36)",
+    "timestamp": "2025-10-30T22:53:44.213879",
+    "response_time": "2.01",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 123,
+    "solution": "===START===\nimport Foundation\n\nfunc amicable_numbers_sum(limit: Int) -> Int {\n    func sumOfDivisors(_ n: Int) -> Int {\n        var sum = 1\n        for i in 2...Int(sqrt(Double(n))) {\n            if n % i == 0 {\n                sum += i\n                if i != n / i {\n                    sum += n / i\n                }\n            }\n        }\n        return sum\n    }\n    \n    var amicableNumbers = Set<Int>()\n    \n    for number in 2..<limit {\n        let partner = sumOfDivisors(number)\n        if partner != number && partner < limit && sumOfDivisors(partner) == number {\n            amicableNumbers.insert(number)\n            amicableNumbers.insert(partner)\n        }\n    }\n    \n    return amicableNumbers.reduce(0, +)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to sum all amicable numbers from 1 to a specified number.\n\n### Signature\nfunc amicable_numbers_sum(limit: Int) -> Int {\n\n### Test\nassert(amicable_numbers_sum(limit: 999) == 504)",
+    "timestamp": "2025-10-30T22:53:46.628517",
+    "response_time": "2.41",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 125,
+    "solution": "===START===\nimport Foundation\n\nfunc find_length(string: String) -> Int {\n    var maxDiff = 0\n    var currentDiff = 0\n    \n    for char in string {\n        if char == \"0\" {\n            currentDiff += 1\n        } else if char == \"1\" {\n            currentDiff -= 1\n        }\n        \n        if currentDiff < 0 {\n            currentDiff = 0\n        }\n        \n        maxDiff = max(maxDiff, currentDiff)\n    }\n    \n    return maxDiff\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string.\n\n### Signature\nfunc find_length(string: String) -> Int {\n\n### Test\nassert(find_length(string: \"11000010001\") == 6)",
+    "timestamp": "2025-10-30T22:53:48.259069",
+    "response_time": "1.63",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 126,
+    "solution": "===START===\nimport Foundation\n\nfunc sum(a: Int, b: Int) -> Int {\n    func gcd(_ x: Int, _ y: Int) -> Int {\n        return y == 0 ? x : gcd(y, x % y)\n    }\n    \n    let greatestCommonDivisor = gcd(a, b)\n    var sumOfDivisors = 0\n    \n    for i in 1...greatestCommonDivisor {\n        if greatestCommonDivisor % i == 0 {\n            sumOfDivisors += i\n        }\n    }\n    \n    return sumOfDivisors\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the sum of common divisors of two given numbers.\n\n### Signature\nfunc sum(a: Int, b: Int) -> Int {\n\n### Test\nassert(sum(a: 10, b: 15) == 6)",
+    "timestamp": "2025-10-30T22:53:50.049333",
+    "response_time": "1.79",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 127,
+    "solution": "===START===\nimport Foundation\n\nfunc multiply_int(x: Int, y: Int) -> Int {\n    return x * y\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to multiply two integers.\n\n### Signature\nfunc multiply_int(x: Int, y: Int) -> Int {\n\n### Test\nassert(multiply_int(x: 10, y: 20) == 200)",
+    "timestamp": "2025-10-30T22:53:50.914372",
+    "response_time": "0.86",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 128,
+    "solution": "===START===\nimport Foundation\n\nfunc long_words(n: Int, str: String) -> [String] {\n    let words = str.split(separator: \" \").map { String($0) }\n    return words.filter { $0.count > n }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find words that are longer than n characters from a given array of words.\n\n### Signature\nfunc long_words(n: Int, str: String) -> [String] {\n\n### Test\nassert(long_words(n: 3, str: \"python is a programming language\") == [\"python\", \"programming\", \"language\"])",
+    "timestamp": "2025-10-30T22:53:52.175845",
+    "response_time": "1.25",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 129,
+    "solution": "===START===\nimport Foundation\n\nfunc magic_square_test(my_matrix: [[Int]]) -> Bool {\n    let n = my_matrix.count\n    guard n > 0, my_matrix.allSatisfy({ $0.count == n }) else { return false }\n    \n    let magicConstant = n * (n * n + 1) / 2\n    \n    // Check rows and columns\n    for i in 0..<n {\n        if my_matrix[i].reduce(0, +) != magicConstant {\n            return false\n        }\n        \n        let columnSum = my_matrix.reduce(0) { $0 + $1[i] }\n        if columnSum != magicConstant {\n            return false\n        }\n    }\n    \n    // Check diagonals\n    let diagonal1Sum = (0..<n).reduce(0) { $0 + my_matrix[$1][$1] }\n    let diagonal2Sum = (0..<n).reduce(0) { $0 + my_matrix[$1][n - 1 - $1] }\n    \n    return diagonal1Sum == magicConstant && diagonal2Sum == magicConstant\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to calculate whether the matrix is a magic square.\n\n### Signature\nfunc magic_square_test(my_matrix: [[Int]]) -> Bool {\n\n### Test\nassert(magic_square_test(my_matrix: [[7, 12, 1, 14], [2, 13, 8, 11], [16, 3, 10, 5], [9, 6, 15, 4]]) == true)",
+    "timestamp": "2025-10-30T22:53:55.509403",
+    "response_time": "3.33",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 130,
+    "solution": "===START===\nimport Foundation\n\nfunc max_occurrences(nums: [Int]) -> Int {\n    var frequency: [Int: Int] = [:]\n    \n    for num in nums {\n        frequency[num, default: 0] += 1\n    }\n    \n    return frequency.max(by: { $0.value < $1.value })?.key ?? 0\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the item with maximum frequency in a given array.\n\n### Signature\nfunc max_occurrences(nums: [Int]) -> Int {\n\n### Test\nassert(max_occurrences(nums: [2, 3, 8, 4, 7, 9, 8, 2, 6, 5, 1, 6, 1, 2, 3, 2, 4, 6, 9, 1, 2]) == 2)",
+    "timestamp": "2025-10-30T22:53:56.832783",
+    "response_time": "1.32",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 131,
+    "solution": "===START===\nimport Foundation\n\nfunc reverse_vowels(str1: String) -> String {\n    let vowels = \"aeiouAEIOU\"\n    var characters = Array(str1)\n    var left = 0\n    var right = characters.count - 1\n    \n    while left < right {\n        while left < right && !vowels.contains(characters[left]) {\n            left += 1\n        }\n        while left < right && !vowels.contains(characters[right]) {\n            right -= 1\n        }\n        if left < right {\n            characters.swapAt(left, right)\n            left += 1\n            right -= 1\n        }\n    }\n    \n    return String(characters)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to reverse only the vowels of a given string (where y is not a vowel).\n\n### Signature\nfunc reverse_vowels(str1: String) -> String {\n\n### Test\nassert(reverse_vowels(str1: \"Python\") == \"Python\")",
+    "timestamp": "2025-10-30T22:53:59.804731",
+    "response_time": "2.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 132,
+    "solution": "===START===\nimport Foundation\n\nfunc tup_string(tup1: [String]) -> String {\n    return tup1.joined()\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to convert an array to a string.\n\n### Signature\nfunc tup_string(tup1: [String]) -> String {\n\n### Test\nassert(tup_string(tup1: [\"e\", \"x\", \"e\", \"r\", \"c\", \"i\", \"s\", \"e\", \"s\"]) == \"exercises\")",
+    "timestamp": "2025-10-30T22:54:00.647771",
+    "response_time": "0.84",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 133,
+    "solution": "===START===\nimport Foundation\n\nfunc sum_negativenum(nums: [Int]) -> Int {\n    return nums.filter { $0 < 0 }.reduce(0, +)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to calculate the sum of the negative numbers of a given array of numbers.\n\n### Signature\nfunc sum_negativenum(nums: [Int]) -> Int {\n\n### Test\nassert(sum_negativenum(nums: [2, 4, -6, -9, 11, -12, 14, -5, 17]) == -32)",
+    "timestamp": "2025-10-30T22:54:01.484744",
+    "response_time": "0.83",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 135,
+    "solution": "===START===\nimport Foundation\n\nfunc hexagonal_num(n: Int) -> Int {\n    return n * (2 * n - 1)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the nth hexagonal number.\n\n### Signature\nfunc hexagonal_num(n: Int) -> Int {\n\n### Test\nassert(hexagonal_num(n: 10) == 190)",
+    "timestamp": "2025-10-30T22:54:02.279007",
+    "response_time": "0.79",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 138,
+    "solution": "===START===\nimport Foundation\n\nfunc is_Sum_Of_Powers_Of_Two(n: Int) -> Bool {\n    var num = n\n    while num > 0 {\n        if num % 2 == 1 {\n            num -= 1\n        }\n        num /= 2\n    }\n    return n > 0\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the given number can be represented as sum of non-zero powers of 2 or not.\n\n### Signature\nfunc is_Sum_Of_Powers_Of_Two(n: Int) -> Bool {\n\n### Test\nassert(is_Sum_Of_Powers_Of_Two(n: 10) == true)",
+    "timestamp": "2025-10-30T22:54:03.838226",
+    "response_time": "1.55",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 141,
+    "solution": "===START===\nimport Foundation\n\nfunc pancake_sort(nums: [Int]) -> [Int] {\n    var arr = nums\n    let n = arr.count\n    \n    func flip(_ k: Int) {\n        var left = 0\n        var right = k\n        while left < right {\n            arr.swapAt(left, right)\n            left += 1\n            right -= 1\n        }\n    }\n    \n    for i in (1..<n).reversed() {\n        let maxIndex = arr[0..<i+1].enumerated().max(by: { $0.element < $1.element })?.offset ?? 0\n        \n        if maxIndex != i {\n            if maxIndex != 0 {\n                flip(maxIndex)\n            }\n            flip(i)\n        }\n    }\n    \n    return arr\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to sort an array of elements.\n\n### Signature\nfunc pancake_sort(nums: [Int]) -> [Int] {\n\n### Test\nassert(pancake_sort(nums: [15, 79, 25, 38, 69]) == [15, 25, 38, 69, 79])",
+    "timestamp": "2025-10-30T22:54:05.831830",
+    "response_time": "1.99",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 142,
+    "solution": "===START===\nimport Foundation\n\nfunc count_samepair(list1: [Int], list2: [Int], list3: [Int]) -> Int {\n    var count = 0\n    let minLength = min(list1.count, list2.count, list3.count)\n    \n    for i in 0..<minLength {\n        if list1[i] == list2[i] && list2[i] == list3[i] {\n            count += 1\n        }\n    }\n    \n    return count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to count number items that are identical in the same position of three given arrays.\n\n### Signature\nfunc count_samepair(list1: [Int], list2: [Int], list3: [Int]) -> Int {\n\n### Test\nassert(count_samepair(list1: [1, 2, 3, 4, 5, 6, 7, 8], list2: [2, 2, 3, 1, 2, 6, 7, 9], list3: [2, 1, 3, 1, 2, 6, 7, 9]) == 3)",
+    "timestamp": "2025-10-30T22:54:07.306757",
+    "response_time": "1.47",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 143,
+    "solution": "===START===\nimport Foundation\n\nfunc find_lists(Input: [AnyHashable]) -> Int {\n    var count = 0\n    for element in Input {\n        if let _ = element as? [AnyHashable] {\n            count += 1\n        }\n    }\n    return count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find number of arrays present in the given array.\n\n### Signature\nfunc find_lists(Input: [AnyHashable]) -> Int {\n\n### Test\nassert(find_lists(Input: [[1, 2, 3, 4], [5, 6, 7, 8]]) == 2)",
+    "timestamp": "2025-10-30T22:54:08.459114",
+    "response_time": "1.15",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 145,
+    "solution": "===START===\nimport Foundation\n\nfunc max_Abs_Diff(arr: [Int]) -> Int {\n    guard let minElement = arr.min(), let maxElement = arr.max() else {\n        return 0\n    }\n    return maxElement - minElement\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the maximum difference between any two elements in a given array.\n\n### Signature\nfunc max_Abs_Diff(arr: [Int]) -> Int {\n\n### Test\nassert(max_Abs_Diff(arr: [2, 1, 5, 3]) == 4)",
+    "timestamp": "2025-10-30T22:54:09.513606",
+    "response_time": "1.05",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 160,
+    "solution": "===START===\nimport Foundation\n\nfunc find_solution(a: Int, b: Int, n: Int) -> (Int, Int)? {\n    for x in 0...n/a {\n        let remaining = n - a * x\n        if remaining % b == 0 {\n            let y = remaining / b\n            return (x, y)\n        }\n    }\n    return nil\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return nil if no solution exists.\n\n### Signature\nfunc find_solution(a: Int, b: Int, n: Int) -> (Int, Int)? {\n\n### Test\nassert(find_solution(a: 2, b: 3, n: 7) == (2, 1))",
+    "timestamp": "2025-10-30T22:54:10.865914",
+    "response_time": "1.35",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 161,
+    "solution": "===START===\nimport Foundation\n\nfunc remove_elements(list1: [Int], list2: [Int]) -> [Int] {\n    return list1.filter { !list2.contains($0) }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to remove all elements from a given array present in another array.\n\n### Signature\nfunc remove_elements(list1: [Int], list2: [Int]) -> [Int] {\n\n### Test\nassert(remove_elements(list1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], list2: [2, 4, 6, 8]) == [1, 3, 5, 7, 9, 10])",
+    "timestamp": "2025-10-30T22:54:11.986195",
+    "response_time": "1.12",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 162,
+    "solution": "===START===\nimport Foundation\n\nfunc sum_series(n: Int) -> Int {\n    var sum = 0\n    for i in 0...(n / 2) {\n        let term = n - 2 * i\n        if term > 0 {\n            sum += term\n        }\n    }\n    return sum\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to calculate the sum (n - 2*i) from i=0 to n // 2, for instance n + (n-2) + (n-4)... (until n-x =< 0).\n\n### Signature\nfunc sum_series(n: Int) -> Int {\n\n### Test\nassert(sum_series(n: 6) == 12)",
+    "timestamp": "2025-10-30T22:54:13.060339",
+    "response_time": "1.07",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 164,
+    "solution": "===START===\nimport Foundation\n\nfunc are_equivalent(num1: Int, num2: Int) -> Bool {\n    func sumOfDivisors(_ num: Int) -> Int {\n        var sum = 0\n        for i in 1...num {\n            if num % i == 0 {\n                sum += i\n            }\n        }\n        return sum\n    }\n    \n    return sumOfDivisors(num1) == sumOfDivisors(num2)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to determine if the sum of the divisors of two integers are the same.\n\n### Signature\nfunc are_equivalent(num1: Int, num2: Int) -> Bool {\n\n### Test\nassert(are_equivalent(num1: 36, num2: 57) == false)",
+    "timestamp": "2025-10-30T22:54:22.899545",
+    "response_time": "9.84",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 165,
+    "solution": "===START===\nimport Foundation\n\nfunc count_char_position(str1: String) -> Int {\n    let alphabet = \"abcdefghijklmnopqrstuvwxyz\"\n    var count = 0\n    \n    for (index, char) in str1.lowercased().enumerated() {\n        if index < alphabet.count {\n            let alphabetChar = alphabet[alphabet.index(alphabet.startIndex, offsetBy: index)]\n            if char == alphabetChar {\n                count += 1\n            }\n        }\n    }\n    \n    return count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to count the number of characters in a string that occur at the same position in the string as in the English alphabet (case insensitive).\n\n### Signature\nfunc count_char_position(str1: String) -> Int {\n\n### Test\nassert(count_char_position(str1: \"xbcefg\") == 2)",
+    "timestamp": "2025-10-30T22:54:24.600288",
+    "response_time": "1.70",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 166,
+    "solution": "===START===\nimport Foundation\n\nfunc find_even_pair(A: [Int]) -> Int {\n    var count = 0\n    let n = A.count\n    \n    for i in 0..<n {\n        for j in i + 1..<n {\n            if (A[i] ^ A[j]) % 2 == 0 {\n                count += 1\n            }\n        }\n    }\n    \n    return count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that counts the number of pairs of integers in an array that xor to an even number.\n\n### Signature\nfunc find_even_pair(A: [Int]) -> Int {\n\n### Test\nassert(find_even_pair(A: [5, 4, 7, 2, 1]) == 4)",
+    "timestamp": "2025-10-30T22:54:26.016485",
+    "response_time": "1.41",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 167,
+    "solution": "===START===\nimport Foundation\n\nfunc next_power_of_2(n: Int) -> Int {\n    guard n > 0 else { return 1 }\n    var power = 1\n    while power < n {\n        power *= 2\n    }\n    return power\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the smallest power of 2 greater than or equal to n.\n\n### Signature\nfunc next_power_of_2(n: Int) -> Int {\n\n### Test\nassert(next_power_of_2(n: 0) == 1)",
+    "timestamp": "2025-10-30T22:54:27.448231",
+    "response_time": "1.43",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 168,
+    "solution": "===START===\nimport Foundation\n\nfunc frequency(a: [Int], x: Int) -> Int {\n    return a.filter { $0 == x }.count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to count the number of occurrences of a number in a given array.\n\n### Signature\nfunc frequency(a: [Int], x: Int) -> Int {\n\n### Test\nassert(frequency(a: [1, 2, 3], x: 4) == 0)",
+    "timestamp": "2025-10-30T22:54:28.455925",
+    "response_time": "1.00",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 170,
+    "solution": "===START===\nimport Foundation\n\nfunc sum_range_list(list1: [Int], m: Int, n: Int) -> Int {\n    guard m >= 0, n < list1.count, m <= n else {\n        return 0\n    }\n    return list1[m...n].reduce(0, +)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the sum of numbers in an array within a range specified by two indices.\n\n### Signature\nfunc sum_range_list(list1: [Int], m: Int, n: Int) -> Int {\n\n### Test\nassert(sum_range_list(list1: [2, 1, 5, 6, 8, 3, 4, 9, 10, 11, 8, 12], m: 8, n: 10) == 29)",
+    "timestamp": "2025-10-30T22:54:30.024434",
+    "response_time": "1.57",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 171,
+    "solution": "===START===\nimport Foundation\n\nfunc perimeter_pentagon(a: Int) -> Int {\n    return 5 * a\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the perimeter of a regular pentagon from the length of its sides.\n\n### Signature\nfunc perimeter_pentagon(a: Int) -> Int {\n\n### Test\nassert(perimeter_pentagon(a: 5) == 25)",
+    "timestamp": "2025-10-30T22:54:30.999217",
+    "response_time": "0.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 172,
+    "solution": "===START===\nimport Foundation\n\nfunc count_occurance(s: String) -> Int {\n    return s.components(separatedBy: \"std\").count - 1\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to count the number of occurence of the string 'std' in a given string.\n\n### Signature\nfunc count_occurance(s: String) -> Int {\n\n### Test\nassert(count_occurance(s: \"letstdlenstdporstd\") == 3)\nassert(count_occurance(s: \"truststdsolensporsd\") == 1)",
+    "timestamp": "2025-10-30T22:54:32.173617",
+    "response_time": "1.17",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 222,
+    "solution": "===START===\nimport Foundation\n\nfunc check_type(test_tuple: AnyHashable) -> Bool {\n    guard let tuple = test_tuple as? (Any, Any, Any, Any, Any, Any) else {\n        return false\n    }\n    \n    let types = Set([\n        type(of: tuple.0),\n        type(of: tuple.1),\n        type(of: tuple.2),\n        type(of: tuple.3),\n        type(of: tuple.4),\n        type(of: tuple.5)\n    ])\n    \n    return types.count == 1\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to check if all the elements in tuple have same data type or not.\n\n### Signature\nfunc check_type(test_tuple: AnyHashable) -> Bool {\n\n### Test\nassert(check_type(test_tuple: (5, 6, 7, 3, 5, 6)) == true)",
+    "timestamp": "2025-10-30T22:54:34.155719",
+    "response_time": "1.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 223,
+    "solution": "===START===\nimport Foundation\n\nfunc is_majority(arr: [Int], n: Int, x: Int) -> Bool {\n    let count = arr.filter { $0 == x }.count\n    return count > n / 2\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in a sorted array, its length (n), and an element and returns whether the element is the majority element in the given sorted array. (The majority element is the element that occurs more than n/2 times.)\n\n### Signature\nfunc is_majority(arr: [Int], n: Int, x: Int) -> Bool {\n\n### Test\nassert(is_majority(arr: [1, 2, 3, 3, 3, 3, 10], n: 7, x: 3) == true)\nassert(is_majority(arr: [1, 1, 2, 4, 4, 4, 6, 6], n: 8, x: 4) == false)",
+    "timestamp": "2025-10-30T22:54:35.660678",
+    "response_time": "1.50",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 224,
+    "solution": "===START===\nimport Foundation\n\nfunc count_Set_Bits(n: Int) -> Int {\n    var count = 0\n    var number = n\n    \n    while number > 0 {\n        count += number & 1\n        number >>= 1\n    }\n    \n    return count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to count the number of set bits (binary digits with value 1) in a given number.\n\n### Signature\nfunc count_Set_Bits(n: Int) -> Int {\n\n### Test\nassert(count_Set_Bits(n: 2) == 1)",
+    "timestamp": "2025-10-30T22:54:36.865705",
+    "response_time": "1.20",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 226,
+    "solution": "===START===\nimport Foundation\n\nfunc odd_values_string(str: String) -> String {\n    var result = \"\"\n    for (index, character) in str.enumerated() {\n        if index % 2 == 0 {\n            result.append(character)\n        }\n    }\n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to remove the characters which have odd index values of a given string.\n\n### Signature\nfunc odd_values_string(str: String) -> String {\n\n### Test\nassert(odd_values_string(str: \"abcdef\") == \"ace\")\nassert(odd_values_string(str: \"python\") == \"pto\")",
+    "timestamp": "2025-10-30T22:54:38.091672",
+    "response_time": "1.22",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 227,
+    "solution": "===START===\nimport Foundation\n\nfunc min_of_three(a: Int, b: Int, c: Int) -> Int {\n    return min(a, min(b, c))\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find minimum of three numbers.\n\n### Signature\nfunc min_of_three(a: Int, b: Int, c: Int) -> Int {\n\n### Test\nassert(min_of_three(a: 10, b: 20, c: 0) == 0)",
+    "timestamp": "2025-10-30T22:54:39.169873",
+    "response_time": "1.07",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 228,
+    "solution": "===START===\nimport Foundation\n\nfunc all_Bits_Set_In_The_Given_Range(n: Int, l: Int, r: Int) -> Bool {\n    let mask = ((1 << (r - l + 1)) - 1) << (l - 1)\n    return (n & mask) == 0\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether all the bits are unset in the given range or not.\n\n### Signature\nfunc all_Bits_Set_In_The_Given_Range(n: Int, l: Int, r: Int) -> Bool {\n\n### Test\nassert(all_Bits_Set_In_The_Given_Range(n: 4, l: 1, r: 2) == true)",
+    "timestamp": "2025-10-30T22:54:40.999059",
+    "response_time": "1.83",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 229,
+    "solution": "===START===\nimport Foundation\n\nfunc re_arrange_array(arr: [Int], n: Int) -> [Int] {\n    var negative = [Int]()\n    var positive = [Int]()\n    \n    for i in 0..<n {\n        if arr[i] < 0 {\n            negative.append(arr[i])\n        } else {\n            positive.append(arr[i])\n        }\n    }\n    \n    return negative + positive\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.\n\n### Signature\nfunc re_arrange_array(arr: [Int], n: Int) -> [Int] {\n\n### Test\nassert(re_arrange_array(arr: [-1, 2, -3, 4, 5, 6, -7, 8, 9], n: 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9])",
+    "timestamp": "2025-10-30T22:54:42.891696",
+    "response_time": "1.89",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 230,
+    "solution": "===START===\nimport Foundation\n\nfunc replace_blank(str1: String, char: String) -> String {\n    return str1.replacingOccurrences(of: \" \", with: char)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in a string and character, replaces blank spaces in the string with the character, and returns the string.\n\n### Signature\nfunc replace_blank(str1: String, char: String) -> String {\n\n### Test\nassert(replace_blank(str1: \"hello people\", char: \"@\") == \"hello@people\")",
+    "timestamp": "2025-10-30T22:54:43.862328",
+    "response_time": "0.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 234,
+    "solution": "===START===\nimport Foundation\n\nfunc volume_cube(l: Int) -> Int {\n    return l * l * l\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the volume of a cube given its side length.\n\n### Signature\nfunc volume_cube(l: Int) -> Int {\n\n### Test\nassert(volume_cube(l: 3) == 27)",
+    "timestamp": "2025-10-30T22:54:44.911520",
+    "response_time": "1.04",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 237,
+    "solution": "===START===\nimport Foundation\n\nfunc check_occurences(test_list: [(Int, Int)]) -> [(Int, Int) : Int] {\n    var occurrences: [String: Int] = [:]\n    \n    for tuple in test_list {\n        let key = \"\\(tuple.0),\\(tuple.1)\"\n        occurrences[key, default: 0] += 1\n    }\n    \n    var result: [(Int, Int) : Int] = [:]\n    for (key, count) in occurrences {\n        let components = key.split(separator: \",\").map { Int($0)! }\n        let tuple = (components[0], components[1])\n        result[tuple] = count\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in an array of tuples and returns a dictionary mapping each unique tuple to the number of times it occurs in the array.\n\n### Signature\nfunc check_occurences(test_list: [(Int, Int)]) -> [(Int, Int) : Int] {\n\n### Test\nassert(check_occurences(test_list: [(3, 1), (1, 3), (2, 5), (5, 2), (6, 3)]) == [(1, 3) : 2, (2, 5) : 2, (3, 6) : 1])",
+    "timestamp": "2025-10-30T22:54:47.150709",
+    "response_time": "2.24",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 238,
+    "solution": "===START===\nimport Foundation\n\nfunc number_of_substrings(str: String) -> Int {\n    let n = str.count\n    return n * (n + 1) / 2\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to count the number of non-empty substrings of a given string.\n\n### Signature\nfunc number_of_substrings(str: String) -> Int {\n\n### Test\nassert(number_of_substrings(str: \"abc\") == 6)",
+    "timestamp": "2025-10-30T22:54:48.551732",
+    "response_time": "1.40",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 239,
+    "solution": "===START===\nimport Foundation\n\nfunc get_total_number_of_sequences(m: Int, n: Int) -> Int {\n    if n == 0 { return 1 }\n    if m < 1 { return 0 }\n    \n    var count = 0\n    \n    func countSequences(last: Int, length: Int) {\n        if length == n {\n            count += 1\n            return\n        }\n        \n        let nextMin = last * 2\n        let nextMax = m\n        \n        for next in nextMin...nextMax {\n            countSequences(last: next, length: length + 1)\n        }\n    }\n    \n    for start in 1...m {\n        countSequences(last: start, length: 1)\n    }\n    \n    return count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in positive integers m and n and finds the number of possible sequences of length n, such that each element is a positive integer and is greater than or equal to twice the previous element but less than or equal to m.\n\n### Signature\nfunc get_total_number_of_sequences(m: Int, n: Int) -> Int {\n\n### Test\nassert(get_total_number_of_sequences(m: 10, n: 4) == 4)",
+    "timestamp": "2025-10-30T22:54:51.056264",
+    "response_time": "2.50",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 240,
+    "solution": "===START===\nimport Foundation\n\nfunc replace_list(list1: [AnyHashable], list2: [AnyHashable]) -> [AnyHashable] {\n    var result = list1\n    if !result.isEmpty {\n        result.removeLast()\n    }\n    result.append(contentsOf: list2)\n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in two arrays and replaces the last element of the first array with the elements of the second array.\n\n### Signature\nfunc replace_list(list1: [AnyHashable], list2: [AnyHashable]) -> [AnyHashable] {\n\n### Test\nassert(replace_list(list1: [1, 3, 5, 7, 9, 10], list2: [2, 4, 6, 8]) == [1, 3, 5, 7, 9, 2, 4, 6, 8])",
+    "timestamp": "2025-10-30T22:54:52.426660",
+    "response_time": "1.37",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 242,
+    "solution": "===START===\nimport Foundation\n\nfunc count_charac(str1: String) -> Int {\n    return str1.count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to count the total number of characters in a string.\n\n### Signature\nfunc count_charac(str1: String) -> Int {\n\n### Test\nassert(count_charac(str1: \"python programming\") == 18)",
+    "timestamp": "2025-10-30T22:54:53.351192",
+    "response_time": "0.92",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 244,
+    "solution": "===START===\nimport Foundation\n\nfunc next_Perfect_Square(N: Int) -> Int {\n    let nextRoot = Int(sqrt(Double(N))) + 1\n    return nextRoot * nextRoot\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the next perfect square greater than a given number.\n\n### Signature\nfunc next_Perfect_Square(N: Int) -> Int {\n\n### Test\nassert(next_Perfect_Square(N: 35) == 36)",
+    "timestamp": "2025-10-30T22:54:54.485121",
+    "response_time": "1.13",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 245,
+    "solution": "===START===\nimport Foundation\n\nfunc max_sum(arr: [Int]) -> Int {\n    let n = arr.count\n    if n == 0 { return 0 }\n    \n    // Create an array to store the maximum sum of increasing subsequence\n    var inc = Array(repeating: 0, count: n)\n    for i in 0..<n {\n        inc[i] = arr[i]\n        for j in 0..<i {\n            if arr[i] > arr[j] {\n                inc[i] = max(inc[i], inc[j] + arr[i])\n            }\n        }\n    }\n    \n    // Create an array to store the maximum sum of decreasing subsequence\n    var dec = Array(repeating: 0, count: n)\n    for i in (0..<n).reversed() {\n        dec[i] = arr[i]\n        for j in (i+1)..<n {\n            if arr[i] > arr[j] {\n                dec[i] = max(dec[i], dec[j] + arr[i])\n            }\n        }\n    }\n    \n    // Find the maximum sum of bitonic subsequence\n    var maxBitonicSum = 0\n    for i in 0..<n {\n        maxBitonicSum = max(maxBitonicSum, inc[i] + dec[i] - arr[i])\n    }\n    \n    return maxBitonicSum\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.\n\n### Signature\nfunc max_sum(arr: [Int]) -> Int {\n\n### Test\nassert(max_sum(arr: [1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194)",
+    "timestamp": "2025-10-30T22:54:58.628725",
+    "response_time": "4.14",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 247,
+    "solution": "===START===\nimport Foundation\n\nfunc lps(str: String) -> Int {\n    let s = Array(str)\n    let n = s.count\n    var dp = Array(repeating: Array(repeating: 0, count: n), count: n)\n\n    for i in 0..<n {\n        dp[i][i] = 1\n    }\n\n    for length in 2...n {\n        for i in 0...(n - length) {\n            let j = i + length - 1\n            if s[i] == s[j] {\n                dp[i][j] = dp[i + 1][j - 1] + 2\n            } else {\n                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])\n            }\n        }\n    }\n\n    return dp[0][n - 1]\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the length of the longest palindromic subsequence in the given string.\n\n### Signature\nfunc lps(str: String) -> Int {\n\n### Test\nassert(lps(str: \"TENS FOR TENS\") == 5)",
+    "timestamp": "2025-10-30T22:55:02.184396",
+    "response_time": "3.55",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 249,
+    "solution": "===START===\nimport Foundation\n\nfunc intersection_array(array_nums1: [Int], array_nums2: [Int]) -> [Int] {\n    let set1 = Set(array_nums1)\n    let set2 = Set(array_nums2)\n    let intersection = set1.intersection(set2)\n    return Array(intersection).sorted()\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the intersection of two arrays.\n\n### Signature\nfunc intersection_array(array_nums1: [Int], array_nums2: [Int]) -> [Int] {\n\n### Test\nassert(intersection_array(array_nums1: [1, 2, 3, 5, 7, 8, 9, 10], array_nums2: [1, 2, 4, 8, 9]) == [1, 2, 8, 9])",
+    "timestamp": "2025-10-30T22:55:03.887788",
+    "response_time": "1.70",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 250,
+    "solution": "===START===\nimport Foundation\n\nfunc count_X(tup: [Int], x: Int) -> Int {\n    return tup.filter { $0 == x }.count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function that takes in a tuple and an element and counts the occcurences of the element in the array.\n\n### Signature\nfunc count_X(tup: [Int], x: Int) -> Int {\n\n### Test\nassert(count_X(tup: [10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2], x: 4) == 0)",
+    "timestamp": "2025-10-30T22:55:04.747131",
+    "response_time": "0.86",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 251,
+    "solution": "===START===\nimport Foundation\n\nfunc insert_element(list: [String], element: String) -> [String] {\n    var result: [String] = []\n    for item in list {\n        result.append(element)\n        result.append(item)\n    }\n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and an element and inserts the element before each element in the array, and returns the resulting array.\n\n### Signature\nfunc insert_element(list: [String], element: String) -> [String] {\n\n### Test\nassert(insert_element(list: [\"Red\", \"Green\", \"Black\"], element: \"c\") == [\"c\", \"Red\", \"c\", \"Green\", \"c\", \"Black\"])",
+    "timestamp": "2025-10-30T22:55:05.921903",
+    "response_time": "1.17",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 252,
+    "solution": "===START===\nimport Foundation\n\nfunc convert(numbers: Int) -> (Double, Double) {\n    let realPart = Double(numbers)\n    let imaginaryPart = 0.0\n    let radius = sqrt(realPart * realPart + imaginaryPart * imaginaryPart)\n    let angle = atan2(imaginaryPart, realPart)\n    return (radius, angle)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to convert complex numbers to polar coordinates.\n\n### Signature\nfunc convert(numbers: Int) -> (Double, Double) {\n\n### Test\nassert(convert(numbers: 1) == (1.0, 0.0))",
+    "timestamp": "2025-10-30T22:55:08.006250",
+    "response_time": "2.08",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 253,
+    "solution": "===START===\nimport Foundation\n\nfunc count_integer(list1: [Value]) -> Int {\n    return list1.filter { \n        if case .intValue(_) = $0 {\n            return true\n        }\n        return false\n    }.count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nenum Value: Equatable, Hashable {\n    case intValue(Int)\n    case stringValue(String)\n    case doubleValue(Double)\n}\n/// Write a swiftthon function that returns the number of integer elements in a given array.\n\n### Signature\nfunc count_integer(list1: [Value]) -> Int {\n\n### Test\nassert(count_integer(list1: [.intValue(1), .intValue(2), .stringValue(\"abc\"), .doubleValue(1.2)]) == 2)",
+    "timestamp": "2025-10-30T22:55:09.891023",
+    "response_time": "1.88",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 255,
+    "solution": "===START===\nimport Foundation\n\nfunc combinations_colors(l: [String], n: Int) -> [[String]] {\n    var result: [[String]] = []\n    \n    func backtrack(_ combination: [String], _ start: Int) {\n        if combination.count == n {\n            result.append(combination)\n            return\n        }\n        \n        for i in start..<l.count {\n            backtrack(combination + [l[i]], i) // Allow repetition by passing i\n        }\n    }\n    \n    backtrack([], 0)\n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and length n, and generates all combinations (with repetition) of the elements of the array and returns an array with an array for each combination.\n\n### Signature\nfunc combinations_colors(l: [String], n: Int) -> [[String]] {\n\n### Test\nassert(combinations_colors(l: [\"Red\", \"Green\", \"Blue\"], n: 1) == [[\"Red\"], [\"Green\"], [\"Blue\"]])",
+    "timestamp": "2025-10-30T22:55:12.713256",
+    "response_time": "2.82",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 256,
+    "solution": "===START===\nimport Foundation\n\nfunc count_Primes_nums(n: Int) -> Int {\n    guard n > 1 else { return 0 }\n    \n    var isPrime = [Bool](repeating: true, count: n)\n    isPrime[0] = false\n    isPrime[1] = false\n    \n    for i in 2..<Int(sqrt(Double(n))) + 1 {\n        if isPrime[i] {\n            for j in stride(from: i * i, to: n, by: i) {\n                isPrime[j] = false\n            }\n        }\n    }\n    \n    return isPrime.filter { $0 }.count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function that takes in a non-negative number and returns the number of prime numbers less than the given non-negative number.\n\n### Signature\nfunc count_Primes_nums(n: Int) -> Int {\n\n### Test\nassert(count_Primes_nums(n: 5) == 2)",
+    "timestamp": "2025-10-30T22:55:15.177332",
+    "response_time": "2.46",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 257,
+    "solution": "===START===\nimport Foundation\n\nfunc swap_numbers(a: Int, b: Int) -> [Int] {\n    return [b, a]\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in two numbers and returns an array with the second number and then the first number.\n\n### Signature\nfunc swap_numbers(a: Int, b: Int) -> [Int] {\n\n### Test\nassert(swap_numbers(a: 10, b: 20) == [20, 10])",
+    "timestamp": "2025-10-30T22:55:15.877373",
+    "response_time": "0.70",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 259,
+    "solution": "===START===\nimport Foundation\n\nfunc maximize_elements(test_tup1: [[Int]], test_tup2: [[Int]]) -> [[Int]] {\n    var result: [[Int]] = []\n    \n    for i in 0..<test_tup1.count {\n        let maxFirst = max(test_tup1[i][0], test_tup2[i][0])\n        let maxSecond = max(test_tup1[i][1], test_tup2[i][1])\n        result.append([maxFirst, maxSecond])\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to maximize the given two arrays.\n\n### Signature\nfunc maximize_elements(test_tup1: [[Int]], test_tup2: [[Int]]) -> [[Int]] {\n\n### Test\nassert(maximize_elements(test_tup1: [[1, 3], [4, 5], [2, 9], [1, 10]], test_tup2: [[6, 7], [3, 9], [1, 1], [7, 3]]) == [[6, 7], [4, 9], [2, 9], [7, 10]])",
+    "timestamp": "2025-10-30T22:55:17.651922",
+    "response_time": "1.77",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 260,
+    "solution": "===START===\nimport Foundation\n\nfunc newman_prime(n: Int) -> Int {\n    var primes: [Int] = []\n    var candidate = 2\n    \n    while primes.count < n {\n        var isPrime = true\n        for prime in primes {\n            if prime * prime > candidate {\n                break\n            }\n            if candidate % prime == 0 {\n                isPrime = false\n                break\n            }\n        }\n        if isPrime {\n            primes.append(candidate)\n        }\n        candidate += 1\n    }\n    \n    return primes[n - 1]\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the nth newman\u2013shanks\u2013williams prime number.\n\n### Signature\nfunc newman_prime(n: Int) -> Int {\n\n### Test\nassert(newman_prime(n: 3) == 7)",
+    "timestamp": "2025-10-30T22:55:19.535105",
+    "response_time": "1.88",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 261,
+    "solution": "===START===\nimport Foundation\n\nfunc division_elements(test_tup1: (Int, Int, Int, Int), test_tup2: (Int, Int, Int, Int)) -> (Int, Int, Int, Int) {\n    return (test_tup1.0 / test_tup2.0, test_tup1.1 / test_tup2.1, test_tup1.2 / test_tup2.2, test_tup1.3 / test_tup2.3)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in two tuples and performs mathematical division operation element-wise across the given tuples.\n\n### Signature\nfunc division_elements(test_tup1: (Int, Int, Int, Int), test_tup2: (Int, Int, Int, Int)) -> (Int, Int, Int, Int) {\n\n### Test\nassert(division_elements(test_tup1: (10, 4, 6, 9), test_tup2: (5, 2, 3, 3)) == (2, 2, 2, 3))",
+    "timestamp": "2025-10-30T22:55:21.088060",
+    "response_time": "1.55",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 262,
+    "solution": "===START===\nimport Foundation\n\nfunc split_two_parts(list1: [AnyHashable], L: Int) -> AnyHashable {\n    let firstPart = Array(list1.prefix(L))\n    let secondPart = Array(list1.dropFirst(L))\n    return (firstPart, secondPart)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and an integer L and splits the given array into two parts where the length of the first part of the array is L, and returns the resulting arrays in a tuple.\n\n### Signature\nfunc split_two_parts(list1: [AnyHashable], L: Int) -> AnyHashable {\n\n### Test\nassert(split_two_parts(list1: [1, 1, 2, 3, 4, 4, 5, 1], L: 3) == ([1, 1, 2], [3, 4, 4, 5, 1]))",
+    "timestamp": "2025-10-30T22:55:22.559994",
+    "response_time": "1.47",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 264,
+    "solution": "===START===\nimport Foundation\n\nfunc dog_age(h_age: Int) -> Int {\n    return h_age * 5 + 1\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to calculate a dog's age in dog's years.\n\n### Signature\nfunc dog_age(h_age: Int) -> Int {\n\n### Test\nassert(dog_age(h_age: 12) == 61)",
+    "timestamp": "2025-10-30T22:55:23.314599",
+    "response_time": "0.75",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 265,
+    "solution": "===START===\nimport Foundation\n\nfunc list_split(S: [AnyHashable], step: Int) -> [[AnyHashable]] {\n    var result: [[AnyHashable]] = Array(repeating: [], count: step)\n    \n    for (index, element) in S.enumerated() {\n        result[index % step].append(element)\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and an integer n and splits an array for every nth element, returning an array of the resulting arrays.\n\n### Signature\nfunc list_split(S: [AnyHashable], step: Int) -> [[AnyHashable]] {\n\n### Test\nassert(list_split(S: [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\", \"j\", \"k\", \"l\", \"m\", \"n\"], step: 3) == [[\"a\", \"d\", \"g\", \"j\", \"m\"], [\"b\", \"e\", \"h\", \"k\", \"n\"], [\"c\", \"f\", \"i\", \"l\"]])",
+    "timestamp": "2025-10-30T22:55:24.794965",
+    "response_time": "1.48",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 266,
+    "solution": "===START===\nimport Foundation\n\nfunc lateralsurface_cube(l: Int) -> Int {\n    return 4 * l * l\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the lateral surface area of a cube given its side length.\n\n### Signature\nfunc lateralsurface_cube(l: Int) -> Int {\n\n### Test\nassert(lateralsurface_cube(l: 5) == 100)",
+    "timestamp": "2025-10-30T22:55:26.370528",
+    "response_time": "1.57",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 267,
+    "solution": "===START===\nimport Foundation\n\nfunc square_Sum(n: Int) -> Int {\n    var sum = 0\n    for i in 0..<n {\n        let oddNumber = 2 * i + 1\n        sum += oddNumber * oddNumber\n    }\n    return sum\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function that takes in an integer n and returns the sum of the squares of the first n odd natural numbers.\n\n### Signature\nfunc square_Sum(n: Int) -> Int {\n\n### Test\nassert(square_Sum(n: 2) == 10)",
+    "timestamp": "2025-10-30T22:55:27.493079",
+    "response_time": "1.12",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 268,
+    "solution": "===START===\nimport Foundation\n\nfunc find_star_num(n: Int) -> Int {\n    return n * (2 * n - 1) * (n + 1) / 6\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the n'th star number.\n\n### Signature\nfunc find_star_num(n: Int) -> Int {\n\n### Test\nassert(find_star_num(n: 3) == 37)",
+    "timestamp": "2025-10-30T22:55:28.659693",
+    "response_time": "1.16",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 269,
+    "solution": "===START===\nimport Foundation\n\nfunc ascii_value(k: String) -> Int {\n    guard let character = k.first else {\n        return 0\n    }\n    return Int(character.asciiValue ?? 0)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the ascii value of a character.\n\n### Signature\nfunc ascii_value(k: String) -> Int {\n\n### Test\nassert(ascii_value(k: \"A\") == 65)",
+    "timestamp": "2025-10-30T22:55:29.648235",
+    "response_time": "0.98",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 270,
+    "solution": "===START===\nimport Foundation\n\nfunc sum_even_and_even_index(arr: [Int]) -> Int {\n    var sum = 0\n    for index in stride(from: 0, to: arr.count, by: 2) {\n        if arr[index] % 2 == 0 {\n            sum += arr[index]\n        }\n    }\n    return sum\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the sum of even numbers at even positions of an array.\n\n### Signature\nfunc sum_even_and_even_index(arr: [Int]) -> Int {\n\n### Test\nassert(sum_even_and_even_index(arr: [5, 6, 12, 1, 18, 8]) == 30)",
+    "timestamp": "2025-10-30T22:55:31.310033",
+    "response_time": "1.66",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 271,
+    "solution": "===START===\nimport Foundation\n\nfunc even_Power_Sum(n: Int) -> Int {\n    var sum = 0\n    for i in 1...n {\n        let evenNumber = 2 * i\n        sum += evenNumber * evenNumber * evenNumber * evenNumber * evenNumber\n    }\n    return sum\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function that takes in an integer n and finds the sum of the first n even natural numbers that are raised to the fifth power.\n\n### Signature\nfunc even_Power_Sum(n: Int) -> Int {\n\n### Test\nassert(even_Power_Sum(n: 2) == 1056)",
+    "timestamp": "2025-10-30T22:55:33.814560",
+    "response_time": "2.50",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 272,
+    "solution": "===START===\nimport Foundation\n\nfunc rear_extract(test_list: [(Int, String, Int)]) -> [Int] {\n    return test_list.map { $0.2 }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in an array of tuples and returns an array containing the rear element of each tuple.\n\n### Signature\nfunc rear_extract(test_list: [(Int, String, Int)]) -> [Int] {\n\n### Test\nassert(rear_extract(test_list: [(1, \"Rash\", 21), (2, \"Varsha\", 20), (3, \"Kil\", 19)]) == [21, 20, 19])",
+    "timestamp": "2025-10-30T22:55:35.390538",
+    "response_time": "1.57",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 273,
+    "solution": "===START===\nimport Foundation\n\nfunc substract_elements(test_tup1: (Int, Int, Int), test_tup2: (Int, Int, Int)) -> (Int, Int, Int) {\n    return (test_tup1.0 - test_tup2.0, test_tup1.1 - test_tup2.1, test_tup1.2 - test_tup2.2)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in two tuples and subtracts the elements of the first tuple by the elements of the second tuple with the same index.\n\n### Signature\nfunc substract_elements(test_tup1: (Int, Int, Int), test_tup2: (Int, Int, Int)) -> (Int, Int, Int) {\n\n### Test\nassert(substract_elements(test_tup1: (10, 4, 5), test_tup2: (2, 5, 18)) == (8, -1, -13))",
+    "timestamp": "2025-10-30T22:55:37.467902",
+    "response_time": "2.07",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 274,
+    "solution": "===START===\nimport Foundation\n\nfunc even_binomial_Coeff_Sum(n: Int) -> Int {\n    var sum = 0\n    for k in stride(from: 0, through: n, by: 2) {\n        sum += binomialCoefficient(n: n, k: k)\n    }\n    return sum\n}\n\nfunc binomialCoefficient(n: Int, k: Int) -> Int {\n    if k > n {\n        return 0\n    }\n    if k == 0 || k == n {\n        return 1\n    }\n    var res = 1\n    for i in 0..<k {\n        res *= (n - i)\n        res /= (i + 1)\n    }\n    return res\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function that takes in a positive integer n and finds the sum of even index binomial coefficients.\n\n### Signature\nfunc even_binomial_Coeff_Sum(n: Int) -> Int {\n\n### Test\nassert(even_binomial_Coeff_Sum(n: 4) == 8)",
+    "timestamp": "2025-10-30T22:55:40.543697",
+    "response_time": "3.07",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 277,
+    "solution": "===START===\nimport Foundation\n\nfunc dict_filter(dict: [String : Int], n: Int) -> [String : Int] {\n    return dict.filter { $0.value >= n }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in a dictionary and integer n and filters the dictionary to only include entries with values greater than or equal to n.\n\n### Signature\nfunc dict_filter(dict: [String : Int], n: Int) -> [String : Int] {\n\n### Test\nassert(dict_filter(dict: [\"Cierra Vega\" : 175, \"Alden Cantrell\" : 180, \"Kierra Gentry\" : 165, \"Pierre Cox\" : 190], n: 170) == [\"Cierra Vega\" : 175, \"Alden Cantrell\" : 180, \"Pierre Cox\" : 190])",
+    "timestamp": "2025-10-30T22:55:41.535991",
+    "response_time": "0.98",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 278,
+    "solution": "===START===\nimport Foundation\n\nfunc count_first_elements(test_tup: [Result<Int, (Int, Int)>]) -> Int {\n    var count = 0\n    for result in test_tup {\n        if case .success(_) = result {\n            count += 1\n        } else {\n            break\n        }\n    }\n    return count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nextension (Int, Int): Error {}\n/// Write a function to find the number of elements that occurs before the array element in the given tuple.\n\n### Signature\nfunc count_first_elements(test_tup: [Result<Int, (Int, Int)>]) -> Int {\n\n### Test\nassert(count_first_elements(test_tup: [.success(1), .success(5), .success(7), .failure((4, 6)), .success(10)]) == 3)",
+    "timestamp": "2025-10-30T22:55:42.951769",
+    "response_time": "1.41",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 279,
+    "solution": "===START===\nimport Foundation\n\nfunc is_num_decagonal(n: Int) -> Int {\n    return n * (4 * n - 3)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the nth decagonal number.\n\n### Signature\nfunc is_num_decagonal(n: Int) -> Int {\n\n### Test\nassert(is_num_decagonal(n: 3) == 27)",
+    "timestamp": "2025-10-30T22:55:43.718586",
+    "response_time": "0.76",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 280,
+    "solution": "===START===\nimport Foundation\n\nfunc sequential_search(dlist: [Int], item: Int) -> (Bool, Int) {\n    for (index, element) in dlist.enumerated() {\n        if element == item {\n            return (true, index)\n        }\n    }\n    return (false, -1)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and element and returns a tuple containing a boolean that indicates if the element is in the array and the index position of the element (or -1 if the element is not found).\n\n### Signature\nfunc sequential_search(dlist: [Int], item: Int) -> (Bool, Int) {\n\n### Test\nassert(sequential_search(dlist: [11, 23, 58, 31, 56, 77, 43, 12, 65, 19], item: 31) == (true, 3))",
+    "timestamp": "2025-10-30T22:55:45.328713",
+    "response_time": "1.61",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 281,
+    "solution": "===START===\nimport Foundation\n\nfunc all_unique(test_list: [Int]) -> Bool {\n    var seen = Set<Int>()\n    for number in test_list {\n        if seen.contains(number) {\n            return false\n        }\n        seen.insert(number)\n    }\n    return true\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check if the elements of a given array are unique or not.\n\n### Signature\nfunc all_unique(test_list: [Int]) -> Bool {\n\n### Test\nassert(all_unique(test_list: [1, 2, 3]) == true)",
+    "timestamp": "2025-10-30T22:55:46.445263",
+    "response_time": "1.11",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 282,
+    "solution": "===START===\nimport Foundation\n\nfunc sub_list(nums1: [Int], nums2: [Int]) -> [Int] {\n    guard nums1.count == nums2.count else {\n        return []\n    }\n    \n    return zip(nums1, nums2).map { $0 - $1 }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to subtract two arrays element-wise.\n\n### Signature\nfunc sub_list(nums1: [Int], nums2: [Int]) -> [Int] {\n\n### Test\nassert(sub_list(nums1: [1, 2, 3], nums2: [4, 5, 6]) == [-3, -3, -3])",
+    "timestamp": "2025-10-30T22:55:47.718201",
+    "response_time": "1.27",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 283,
+    "solution": "===START===\nimport Foundation\n\nfunc validate(n: Int) -> Bool {\n    var digitCount = [Int](repeating: 0, count: 10)\n    let digits = String(n).compactMap { Int(String($0)) }\n    \n    for digit in digits {\n        digitCount[digit] += 1\n    }\n    \n    for (index, count) in digitCount.enumerated() {\n        if count > index {\n            return false\n        }\n    }\n    \n    return true\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.\n\n### Signature\nfunc validate(n: Int) -> Bool {\n\n### Test\nassert(validate(n: 1234) == true)",
+    "timestamp": "2025-10-30T22:55:49.561461",
+    "response_time": "1.84",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 284,
+    "solution": "===START===\nimport Foundation\n\nfunc check_element(list: [AnyHashable], element: AnyHashable) -> Bool {\n    for item in list {\n        if item != element {\n            return false\n        }\n    }\n    return true\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and element and checks whether all items in the array are equal to the given element.\n\n### Signature\nfunc check_element(list: [AnyHashable], element: AnyHashable) -> Bool {\n\n### Test\nassert(check_element(list: [\"green\", \"orange\", \"black\", \"white\"], element: \"blue\") == false)",
+    "timestamp": "2025-10-30T22:55:50.665088",
+    "response_time": "1.10",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 285,
+    "solution": "===START===\nimport Foundation\n\nfunc text_match_two_three(text: String) -> Bool {\n    let pattern = \"a(b{2,3})\"\n    let regex = try! NSRegularExpression(pattern: pattern)\n    let range = NSRange(location: 0, length: text.utf16.count)\n    return regex.firstMatch(in: text, options: [], range: range) != nil\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that checks whether a string contains the 'a' character followed by two or three 'b' characters.\n\n### Signature\nfunc text_match_two_three(text: String) -> Bool {\n\n### Test\nassert(text_match_two_three(text: \"ac\") == false)",
+    "timestamp": "2025-10-30T22:55:52.189300",
+    "response_time": "1.52",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 286,
+    "solution": "===START===\nimport Foundation\n\nfunc max_sub_array_sum_repeated(a: [Int], n: Int, k: Int) -> Int {\n    let totalSum = a.reduce(0, +)\n    let maxEndingHere = a.reduce(Int.min) { max($0, $0 + $1) }\n    let maxSoFar = maxEndingHere\n    \n    if k == 1 {\n        return maxSoFar\n    }\n    \n    let maxPrefixSum = a.prefix(n).reduce(Int.min) { max($0, $0 + $1) }\n    let maxSuffixSum = a.suffix(n).reduce(Int.min) { max($0, $0 + $1) }\n    \n    if totalSum > 0 {\n        return max(maxSoFar, maxSuffixSum + maxPrefixSum + (k - 2) * totalSum)\n    } else {\n        return max(maxSoFar, maxSuffixSum + maxPrefixSum)\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the largest sum of a contiguous array in the modified array which is formed by repeating the given array k times.\n\n### Signature\nfunc max_sub_array_sum_repeated(a: [Int], n: Int, k: Int) -> Int {\n\n### Test\nassert(max_sub_array_sum_repeated(a: [10, 20, -30, -1], n: 4, k: 3) == 30)",
+    "timestamp": "2025-10-30T22:55:55.330487",
+    "response_time": "3.13",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 287,
+    "solution": "===START===\nimport Foundation\n\nfunc square_Sum(n: Int) -> Int {\n    var sum = 0\n    for i in 1...n {\n        let evenNumber = 2 * i\n        sum += evenNumber * evenNumber\n    }\n    return sum\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function takes in an integer n and returns the sum of squares of first n even natural numbers.\n\n### Signature\nfunc square_Sum(n: Int) -> Int {\n\n### Test\nassert(square_Sum(n: 2) == 20)",
+    "timestamp": "2025-10-30T22:55:56.342108",
+    "response_time": "1.01",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 290,
+    "solution": "===START===\nimport Foundation\n\nfunc max_length(list1: [[Int]]) -> (Int, [Int]) {\n    var maxLength = 0\n    var maxArray: [Int] = []\n    \n    for array in list1 {\n        if array.count > maxLength {\n            maxLength = array.count\n            maxArray = array\n        }\n    }\n    \n    return (maxLength, maxArray)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the array of maximum length in an array of arrays.\n\n### Signature\nfunc max_length(list1: [[Int]]) -> (Int, [Int]) {\n\n### Test\nassert(max_length(list1: [[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]]) == (3, [13, 15, 17]))",
+    "timestamp": "2025-10-30T22:55:57.719473",
+    "response_time": "1.37",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 291,
+    "solution": "===START===\nimport Foundation\n\nfunc count_no_of_ways(n: Int, k: Int) -> Int {\n    if n == 0 { return 0 }\n    if n == 1 { return k }\n    if n == 2 { return k * k }\n    \n    let same = k\n    let diff = k - 1\n    var total = 0\n    \n    for i in 3...n {\n        total = (same + diff) * (i == 3 ? k : total)\n        let temp = same\n        same = diff\n        diff = temp * (k - 1)\n    }\n    \n    return total\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find out the number of ways of painting the fence such that at most 2 adjacent posts have the same color for the given fence with n posts and k colors.\n\n### Signature\nfunc count_no_of_ways(n: Int, k: Int) -> Int {\n\n### Test\nassert(count_no_of_ways(n: 2, k: 4) == 16)",
+    "timestamp": "2025-10-30T22:55:59.913369",
+    "response_time": "2.19",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 292,
+    "solution": "===START===\nimport Foundation\n\nfunc find(n: Int, m: Int) -> Int {\n    return n / m\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find quotient of two numbers (rounded down to the nearest integer).\n\n### Signature\nfunc find(n: Int, m: Int) -> Int {\n\n### Test\nassert(find(n: 10, m: 3) == 3)",
+    "timestamp": "2025-10-30T22:56:00.901652",
+    "response_time": "0.98",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 293,
+    "solution": "===START===\nimport Foundation\n\nfunc otherside_rightangle(w: Int, h: Int) -> Double {\n    return sqrt(Double(w * w + h * h))\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the third side of a right angled triangle.\n\n### Signature\nfunc otherside_rightangle(w: Int, h: Int) -> Double {\n\n### Test\nassert(otherside_rightangle(w: 7, h: 8) == 10.63014581273465)",
+    "timestamp": "2025-10-30T22:56:01.831896",
+    "response_time": "0.93",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 294,
+    "solution": "===START===\nimport Foundation\n\nfunc max_val(listval: [Result<String, Int>]) -> Int {\n    var maxValue: Int = Int.min\n    \n    for result in listval {\n        switch result {\n        case .failure(let value):\n            if value > maxValue {\n                maxValue = value\n            }\n        case .success:\n            continue\n        }\n    }\n    \n    return maxValue\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nextension Int: Error {}\n/// Write a function to find the maximum value in a given heterogeneous array.\n\n### Signature\nfunc max_val(listval: [Result<String, Int>]) -> Int {\n\n### Test\nassert(max_val(listval: [.success(\"Python\"), .failure(3), .failure(2), .failure(4), .failure(5), .success(\"version\")]) == 5)",
+    "timestamp": "2025-10-30T22:56:03.343536",
+    "response_time": "1.51",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 295,
+    "solution": "===START===\nimport Foundation\n\nfunc sum_div(number: Int) -> Int {\n    var sum = 0\n    for i in 1...number {\n        if number % i == 0 {\n            sum += i\n        }\n    }\n    return sum - number // Exclude the number itself\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to return the sum of all divisors of a number.\n\n### Signature\nfunc sum_div(number: Int) -> Int {\n\n### Test\nassert(sum_div(number: 8) == 7)",
+    "timestamp": "2025-10-30T22:56:04.718624",
+    "response_time": "1.37",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 296,
+    "solution": "===START===\nimport Foundation\n\nfunc get_Inv_Count(arr: [Int]) -> Int {\n    var tempArr = Array(repeating: 0, count: arr.count)\n    return mergeSortAndCount(arr: arr, tempArr: &tempArr, left: 0, right: arr.count - 1)\n}\n\nprivate func mergeSortAndCount(arr: [Int], tempArr: inout [Int], left: Int, right: Int) -> Int {\n    var mid: Int\n    var invCount = 0\n    \n    if left < right {\n        mid = (left + right) / 2\n        \n        invCount += mergeSortAndCount(arr: arr, tempArr: &tempArr, left: left, right: mid)\n        invCount += mergeSortAndCount(arr: arr, tempArr: &tempArr, left: mid + 1, right: right)\n        invCount += mergeAndCount(arr: arr, tempArr: &tempArr, left: left, mid: mid, right: right)\n    }\n    \n    return invCount\n}\n\nprivate func mergeAndCount(arr: [Int], tempArr: inout [Int], left: Int, mid: Int, right: Int) -> Int {\n    var i = left\n    var j = mid + 1\n    var k = left\n    var invCount = 0\n    \n    while i <= mid && j <= right {\n        if arr[i] <= arr[j] {\n            tempArr[k] = arr[i]\n            i += 1\n        } else {\n            tempArr[k] = arr[j]\n            invCount += (mid - i + 1)\n            j += 1\n        }\n        k += 1\n    }\n    \n    while i <= mid {\n        tempArr[k] = arr[i]\n        i += 1\n        k += 1\n    }\n    \n    while j <= right {\n        tempArr[k] = arr[j]\n        j += 1\n        k += 1\n    }\n    \n    for index in left...right {\n        arr[index] = tempArr[index]\n    }\n    \n    return invCount\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to count inversions in an array.\n\n### Signature\nfunc get_Inv_Count(arr: [Int]) -> Int {\n\n### Test\nassert(get_Inv_Count(arr: [1, 20, 6, 4, 5]) == 5)",
+    "timestamp": "2025-10-30T22:56:10.249924",
+    "response_time": "5.53",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 297,
+    "solution": "===START===\nimport Foundation\n\nfunc flatten_list(list1: [Result<Int, [Int]>]) -> [Int] {\n    var flattenedArray: [Int] = []\n    \n    for result in list1 {\n        switch result {\n        case .success(let value):\n            flattenedArray.append(value)\n        case .failure(let array):\n            flattenedArray.append(contentsOf: array)\n        }\n    }\n    \n    return flattenedArray\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nextension [Int]: Error {}\n/// Write a function to flatten a given nested array structure.\n\n### Signature\nfunc flatten_list(list1: [Result<Int, [Int]>]) -> [Int] {\n\n### Test\nassert(flatten_list(list1: [.success(0), .success(10), .failure([20, 30]), .success(40), .success(50), .failure([60, 70, 80]), .failure([90, 100, 110, 120])]) == [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120])",
+    "timestamp": "2025-10-30T22:56:11.688635",
+    "response_time": "1.44",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 299,
+    "solution": "===START===\nimport Foundation\n\nfunc max_aggregate(stdata: [(String, Int)]) -> (String, Int) {\n    var aggregateScores = [String: Int]()\n    \n    for (name, score) in stdata {\n        aggregateScores[name, default: 0] += score\n    }\n    \n    return aggregateScores.max(by: { $0.value < $1.value }) ?? (\"\", 0)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to calculate the maximum aggregate from the array of tuples.\n\n### Signature\nfunc max_aggregate(stdata: [(String, Int)]) -> (String, Int) {\n\n### Test\nassert(max_aggregate(stdata: [(\"Juan Whelan\", 90), (\"Sabah Colley\", 88), (\"Peter Nichols\", 7), (\"Juan Whelan\", 122), (\"Sabah Colley\", 84)]) == (\"Juan Whelan\", 212))",
+    "timestamp": "2025-10-30T22:56:13.462380",
+    "response_time": "1.77",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 304,
+    "solution": "===START===\nimport Foundation\n\nfunc find_Element(arr: [Int], ranges: [[Int]], rotations: Int, index: Int) -> Int {\n    let n = arr.count\n    let effectiveRotations = rotations % n\n    var rotatedArray = Array(arr[(n - effectiveRotations)...]) + Array(arr[0..<(n - effectiveRotations)])\n    \n    for range in ranges {\n        let start = range[0]\n        let end = range[1]\n        if index >= start && index <= end {\n            return rotatedArray[index]\n        }\n    }\n    \n    return -1 // Return -1 if index is out of bounds of all ranges\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find element at a given index after number of rotations.\n\n### Signature\nfunc find_Element(arr: [Int], ranges: [[Int]], rotations: Int, index: Int) -> Int {\n\n### Test\nassert(find_Element(arr: [1, 2, 3, 4, 5], ranges: [[0, 2], [0, 3]], rotations: 2, index: 1) == 3)",
+    "timestamp": "2025-10-30T22:56:15.841864",
+    "response_time": "2.36",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 305,
+    "solution": "===START===\nimport Foundation\n\nfunc start_withp(words: [String]) -> (String, String) {\n    var result: [String] = []\n    \n    for word in words {\n        let splitWords = word.split(separator: \" \")\n        for w in splitWords {\n            if w.hasPrefix(\"p\") || w.hasPrefix(\"P\") {\n                result.append(String(w))\n                if result.count == 2 {\n                    return (result[0], result[1])\n                }\n            }\n        }\n    }\n    \n    return (\"\", \"\") // Return empty strings if less than two words found\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to return two words from an array of words starting with letter 'p'.\n\n### Signature\nfunc start_withp(words: [String]) -> (String, String) {\n\n### Test\nassert(start_withp(words: [\"Python PHP\", \"Java JavaScript\", \"c c++\"]) == (\"Python\", \"PHP\"))",
+    "timestamp": "2025-10-30T22:56:18.175692",
+    "response_time": "2.33",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 306,
+    "solution": "===START===\nimport Foundation\n\nfunc max_sum_increasing_subseq(a: [Int], n: Int, index: Int, k: Int) -> Int {\n    var maxSum = 0\n    var dp = Array(repeating: 0, count: n)\n    \n    for i in 0...index {\n        dp[i] = a[i]\n        for j in 0..<i {\n            if a[j] < a[i] {\n                dp[i] = max(dp[i], dp[j] + a[i])\n            }\n        }\n        maxSum = max(maxSum, dp[i])\n    }\n    \n    if index < k && a[index] < a[k] {\n        maxSum += a[k]\n    }\n    \n    return maxSum\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .\n\n### Signature\nfunc max_sum_increasing_subseq(a: [Int], n: Int, index: Int, k: Int) -> Int {\n\n### Test\nassert(max_sum_increasing_subseq(a: [1, 101, 2, 3, 100, 4, 5], n: 7, index: 4, k: 6) == 11)",
+    "timestamp": "2025-10-30T22:56:20.850065",
+    "response_time": "2.67",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 308,
+    "solution": "===START===\nimport Foundation\n\nfunc large_product(nums1: [Int], nums2: [Int], N: Int) -> [Int] {\n    var products: [Int] = []\n    \n    for num1 in nums1 {\n        for num2 in nums2 {\n            products.append(num1 * num2)\n        }\n    }\n    \n    products.sort(by: >)\n    \n    return Array(products.prefix(N))\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the specified number of largest products from two given arrays, selecting one factor from each array.\n\n### Signature\nfunc large_product(nums1: [Int], nums2: [Int], N: Int) -> [Int] {\n\n### Test\nassert(large_product(nums1: [1, 2, 3, 4, 5, 6], nums2: [3, 6, 8, 9, 10, 6], N: 3) == [60, 54, 50])",
+    "timestamp": "2025-10-30T22:56:22.419394",
+    "response_time": "1.56",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 309,
+    "solution": "===START===\nimport Foundation\n\nfunc maximum(a: Int, b: Int) -> Int {\n    return a > b ? a : b\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the maximum of two numbers.\n\n### Signature\nfunc maximum(a: Int, b: Int) -> Int {\n\n### Test\nassert(maximum(a: 5, b: 10) == 10)",
+    "timestamp": "2025-10-30T22:56:23.387796",
+    "response_time": "0.96",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 310,
+    "solution": "===START===\nimport Foundation\n\nfunc string_to_tuple(str1: String) -> [String] {\n    return str1.map { String($0) }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to convert a given string to an array of characters.\n\n### Signature\nfunc string_to_tuple(str1: String) -> [String] {\n\n### Test\nassert(string_to_tuple(str1: \"python 3.0\") == [\"p\", \"y\", \"t\", \"h\", \"o\", \"n\", \"3\", \".\", \"0\"])",
+    "timestamp": "2025-10-30T22:56:24.284176",
+    "response_time": "0.89",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 388,
+    "solution": "===START===\nimport Foundation\n\nfunc highest_Power_of_2(n: Int) -> Int {\n    var power = 1\n    while power <= n {\n        power *= 2\n    }\n    return power / 2\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the highest power of 2 that is less than or equal to n.\n\n### Signature\nfunc highest_Power_of_2(n: Int) -> Int {\n\n### Test\nassert(highest_Power_of_2(n: 10) == 8)",
+    "timestamp": "2025-10-30T22:56:25.394586",
+    "response_time": "1.11",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 389,
+    "solution": "===START===\nimport Foundation\n\nfunc find_lucas(n: Int) -> Int {\n    if n == 0 {\n        return 2\n    } else if n == 1 {\n        return 1\n    } else {\n        var a = 2\n        var b = 1\n        var lucas = 0\n        for _ in 2...n {\n            lucas = a + b\n            a = b\n            b = lucas\n        }\n        return lucas\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the n'th lucas number.\n\n### Signature\nfunc find_lucas(n: Int) -> Int {\n\n### Test\nassert(find_lucas(n: 9) == 76)",
+    "timestamp": "2025-10-30T22:56:27.121152",
+    "response_time": "1.72",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 390,
+    "solution": "===START===\nimport Foundation\n\nfunc add_string(list_: [AnyHashable], string: String) -> [String] {\n    return list_.enumerated().map { index, element in\n        String(format: string, \"\\(element)\")\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to apply a given format string to all of the elements in an array.\n\n### Signature\nfunc add_string(list_: [AnyHashable], string: String) -> [String] {\n\n### Test\nassert(add_string(list_: [1, 2, 3, 4], string: \"temp{0}\") == [\"temp1\", \"temp2\", \"temp3\", \"temp4\"])",
+    "timestamp": "2025-10-30T22:56:28.296185",
+    "response_time": "1.17",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 391,
+    "solution": "===START===\nimport Foundation\n\nfunc convert_list_dictionary(l1: [String], l2: [String], l3: [Int]) -> [[String : [String : Int]]] {\n    var result: [[String : [String : Int]]] = []\n    \n    for i in 0..<l1.count {\n        let dict: [String : [String : Int]] = [l1[i]: [l2[i]: l3[i]]]\n        result.append(dict)\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to convert more than one array to nested dictionary.\n\n### Signature\nfunc convert_list_dictionary(l1: [String], l2: [String], l3: [Int]) -> [[String : [String : Int]]] {\n\n### Test\nassert(convert_list_dictionary(l1: [\"S001\", \"S002\", \"S003\", \"S004\"], l2: [\"Adina Park\", \"Leyton Marsh\", \"Duncan Boyle\", \"Saim Richards\"], l3: [85, 98, 89, 92]) == [[\"S001\" : [\"Adina Park\" : 85]], [\"S002\" : [\"Leyton Marsh\" : 98]], [\"S003\" : [\"Duncan Boyle\" : 89]], [\"S004\" : [\"Saim Richards\" : 92]]])",
+    "timestamp": "2025-10-30T22:56:30.064394",
+    "response_time": "1.76",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 392,
+    "solution": "===START===\nimport Foundation\n\nfunc get_max_sum(n: Int) -> Int {\n    if n == 0 {\n        return 0\n    }\n    let sum = get_max_sum(n: n / 2) + get_max_sum(n: n / 3) + get_max_sum(n: n / 4) + get_max_sum(n: n / 5)\n    return max(sum, n)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the maximum sum possible by using the given equation f(n) = max( (f(n/2) + f(n/3) + f(n/4) + f(n/5)), n).\n\n### Signature\nfunc get_max_sum(n: Int) -> Int {\n\n### Test\nassert(get_max_sum(n: 60) == 106)",
+    "timestamp": "2025-10-30T22:56:31.701132",
+    "response_time": "1.63",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 393,
+    "solution": "===START===\nimport Foundation\n\nfunc max_length_list(input_list: [[Int]]) -> (Int, [Int]) {\n    var maxLength = 0\n    var longestList: [Int] = []\n    \n    for list in input_list {\n        if list.count > maxLength {\n            maxLength = list.count\n            longestList = list\n        }\n    }\n    \n    return (maxLength, longestList)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the array with maximum length.\n\n### Signature\nfunc max_length_list(input_list: [[Int]]) -> (Int, [Int]) {\n\n### Test\nassert(max_length_list(input_list: [[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]]) == (3, [13, 15, 17]))",
+    "timestamp": "2025-10-30T22:56:33.220062",
+    "response_time": "1.51",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 394,
+    "solution": "===START===\nimport Foundation\n\nfunc check_distinct(test_tup: [Int]) -> Bool {\n    var seen = Set<Int>()\n    for number in test_tup {\n        if seen.contains(number) {\n            return false\n        }\n        seen.insert(number)\n    }\n    return true\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to check if given array contains no duplicates.\n\n### Signature\nfunc check_distinct(test_tup: [Int]) -> Bool {\n\n### Test\nassert(check_distinct(test_tup: [1, 4, 5, 6, 1, 4]) == false)",
+    "timestamp": "2025-10-30T22:56:34.385177",
+    "response_time": "1.15",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 395,
+    "solution": "===START===\nimport Foundation\n\nfunc first_non_repeating_character(str1: String) -> String? {\n    var characterCount: [Character: Int] = [:]\n    \n    for character in str1 {\n        characterCount[character, default: 0] += 1\n    }\n    \n    for character in str1 {\n        if characterCount[character] == 1 {\n            return String(character)\n        }\n    }\n    \n    return nil\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the first non-repeated character in a given string.\n\n### Signature\nfunc first_non_repeating_character(str1: String) -> String? {\n\n### Test\nassert(first_non_repeating_character(str1: \"abcabc\") == nil)",
+    "timestamp": "2025-10-30T22:56:36.085485",
+    "response_time": "1.69",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 396,
+    "solution": "===START===\nimport Foundation\n\nfunc check_char(string: String) -> String {\n    guard let firstChar = string.first, let lastChar = string.last else {\n        return \"Invalid\"\n    }\n    return firstChar == lastChar ? \"Valid\" : \"Invalid\"\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to check whether the given string starts and ends with the same character or not.\n\n### Signature\nfunc check_char(string: String) -> String {\n\n### Test\nassert(check_char(string: \"abba\") == \"Valid\")",
+    "timestamp": "2025-10-30T22:56:37.237702",
+    "response_time": "1.14",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 397,
+    "solution": "===START===\nimport Foundation\n\nfunc median_numbers(a: Int, b: Int, c: Int) -> Double {\n    let numbers = [a, b, c]\n    let sortedNumbers = numbers.sorted()\n    return Double(sortedNumbers[1])\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the median of three numbers.\n\n### Signature\nfunc median_numbers(a: Int, b: Int, c: Int) -> Double {\n\n### Test\nassert(median_numbers(a: 25, b: 55, c: 65) == 55.0)",
+    "timestamp": "2025-10-30T22:56:38.952010",
+    "response_time": "1.71",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 398,
+    "solution": "===START===\nimport Foundation\n\nfunc sum_of_digits(nums: [AnyHashable]) -> Int {\n    var totalSum = 0\n    \n    for num in nums {\n        if let number = num as? Int {\n            let digitSum = String(number).compactMap { Int(String($0)) }.reduce(0, +)\n            totalSum += digitSum\n        }\n    }\n    \n    return totalSum\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to compute the sum of digits of each number of a given array.\n\n### Signature\nfunc sum_of_digits(nums: [AnyHashable]) -> Int {\n\n### Test\nassert(sum_of_digits(nums: [10, 2, 56]) == 14)",
+    "timestamp": "2025-10-30T22:56:40.322008",
+    "response_time": "1.36",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 399,
+    "solution": "===START===\nimport Foundation\n\nfunc bitwise_xor(test_tup1: (Int, Int, Int, Int), test_tup2: (Int, Int, Int, Int)) -> (Int, Int, Int, Int) {\n    return (test_tup1.0 ^ test_tup2.0, test_tup1.1 ^ test_tup2.1, test_tup1.2 ^ test_tup2.2, test_tup1.3 ^ test_tup2.3)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to perform the mathematical bitwise xor operation across the given tuples.\n\n### Signature\nfunc bitwise_xor(test_tup1: (Int, Int, Int, Int), test_tup2: (Int, Int, Int, Int)) -> (Int, Int, Int, Int) {\n\n### Test\nassert(bitwise_xor(test_tup1: (10, 4, 6, 9), test_tup2: (5, 2, 3, 3)) == (15, 6, 5, 10))",
+    "timestamp": "2025-10-30T22:56:42.669959",
+    "response_time": "2.34",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 400,
+    "solution": "===START===\nimport Foundation\n\nfunc extract_freq(test_list: [(Int, Int)]) -> Int {\n    let uniqueTuples = Set(test_list)\n    return uniqueTuples.count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to extract the number of unique tuples in the given array.\n\n### Signature\nfunc extract_freq(test_list: [(Int, Int)]) -> Int {\n\n### Test\nassert(extract_freq(test_list: [(3, 4), (1, 2), (4, 3), (5, 6)]) == 3)",
+    "timestamp": "2025-10-30T22:56:43.550832",
+    "response_time": "0.88",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 401,
+    "solution": "===START===\nimport Foundation\n\nfunc add_nested_tuples(test_tup1: [[Int]], test_tup2: [[Int]]) -> [[Int]] {\n    var result: [[Int]] = []\n    \n    for (array1, array2) in zip(test_tup1, test_tup2) {\n        let summedArray = zip(array1, array2).map { $0 + $1 }\n        result.append(summedArray)\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to perform index wise addition of array elements in the given two nested arrays.\n\n### Signature\nfunc add_nested_tuples(test_tup1: [[Int]], test_tup2: [[Int]]) -> [[Int]] {\n\n### Test\nassert(add_nested_tuples(test_tup1: [[1, 3], [4, 5], [2, 9], [1, 10]], test_tup2: [[6, 7], [3, 9], [1, 1], [7, 3]]) == [[7, 10], [7, 14], [3, 10], [8, 13]])",
+    "timestamp": "2025-10-30T22:56:45.212863",
+    "response_time": "1.66",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 404,
+    "solution": "===START===\nimport Foundation\n\nfunc minimum(a: Int, b: Int) -> Int {\n    return a < b ? a : b\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the minimum of two numbers.\n\n### Signature\nfunc minimum(a: Int, b: Int) -> Int {\n\n### Test\nassert(minimum(a: 1, b: 2) == 1)",
+    "timestamp": "2025-10-30T22:56:46.260537",
+    "response_time": "1.04",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 405,
+    "solution": "===START===\nimport Foundation\n\nfunc check_tuplex(tuplex: [Result<String, Int>], tuple1: AnyHashable) -> Bool {\n    for result in tuplex {\n        if case let .success(value) = result {\n            if value == tuple1 as? String {\n                return true\n            }\n        }\n    }\n    return false\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nextension Int: Error {}\n/// Write a function to check whether an element exists within a tuple.\n\n### Signature\nfunc check_tuplex(tuplex: [Result<String, Int>], tuple1: AnyHashable) -> Bool {\n\n### Test\nassert(check_tuplex(tuplex: [.success(\"w\"), .failure(3), .success(\"r\"), .success(\"e\"), .success(\"s\"), .success(\"o\"), .success(\"u\"), .success(\"r\"), .success(\"c\"), .success(\"e\")], tuple1: \"r\") == true)",
+    "timestamp": "2025-10-30T22:56:47.477053",
+    "response_time": "1.21",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 406,
+    "solution": "===START===\nimport Foundation\n\nfunc find_Parity(x: Int) -> Bool {\n    return x % 2 != 0\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find whether the parity of a given number is odd.\n\n### Signature\nfunc find_Parity(x: Int) -> Bool {\n\n### Test\nassert(find_Parity(x: 12) == false)",
+    "timestamp": "2025-10-30T22:56:48.638239",
+    "response_time": "1.16",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 407,
+    "solution": "===START===\nimport Foundation\n\nfunc rearrange_bigger(n: Int) -> AnyHashable {\n    var digits = Array(String(n)).map { $0.wholeNumberValue! }\n    let length = digits.count\n    \n    // Step 1: Find the first decreasing element from the right\n    var i = length - 2\n    while i >= 0 && digits[i] >= digits[i + 1] {\n        i -= 1\n    }\n    \n    // If no such element is found, return -1 (no bigger number)\n    if i < 0 {\n        return -1\n    }\n    \n    // Step 2: Find the element just larger than digits[i] to the right of it\n    var j = length - 1\n    while digits[j] <= digits[i] {\n        j -= 1\n    }\n    \n    // Step 3: Swap the found elements\n    digits.swapAt(i, j)\n    \n    // Step 4: Reverse the sequence after the original position of i\n    let reversedPart = digits[(i + 1)...].reversed()\n    let resultDigits = digits[0...i] + reversedPart\n    \n    // Convert back to integer\n    let result = Int(resultDigits.map { String($0) }.joined())!\n    \n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to create the next bigger number by rearranging the digits of a given number.\n\n### Signature\nfunc rearrange_bigger(n: Int) -> AnyHashable {\n\n### Test\nassert(rearrange_bigger(n: 12) == 21)",
+    "timestamp": "2025-10-30T22:56:54.060115",
+    "response_time": "5.42",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 408,
+    "solution": "===START===\nimport Foundation\n\nfunc k_smallest_pairs(nums1: [Int], nums2: [Int], k: Int) -> [[Int]] {\n    var result: [[Int]] = []\n    var minHeap: [(Int, Int, Int)] = []\n    \n    for i in 0..<min(k, nums1.count) {\n        minHeap.append((nums1[i] + nums2[0], i, 0))\n    }\n    \n    while !minHeap.isEmpty && result.count < k {\n        minHeap.sort { $0.0 < $1.0 }\n        let (sum, i, j) = minHeap.removeFirst()\n        result.append([nums1[i], nums2[j]])\n        \n        if j + 1 < nums2.count {\n            minHeap.append((nums1[i] + nums2[j + 1], i, j + 1))\n        }\n    }\n    \n    return result\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.\n\n### Signature\nfunc k_smallest_pairs(nums1: [Int], nums2: [Int], k: Int) -> [[Int]] {\n\n### Test\nassert(k_smallest_pairs(nums1: [1, 3, 7], nums2: [2, 4, 6], k: 2) == [[1, 2], [1, 4]])",
+    "timestamp": "2025-10-30T22:56:57.256718",
+    "response_time": "3.19",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 409,
+    "solution": "===START===\nimport Foundation\n\nfunc min_product_tuple(list1: [(Int, Int)]) -> Int {\n    var minProduct = Int.max\n    \n    for tuple in list1 {\n        let product = tuple.0 * tuple.1\n        if product < minProduct {\n            minProduct = product\n        }\n    }\n    \n    return minProduct\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the minimum product from the pairs of tuples within a given array.\n\n### Signature\nfunc min_product_tuple(list1: [(Int, Int)]) -> Int {\n\n### Test\nassert(min_product_tuple(list1: [(2, 7), (2, 6), (1, 8), (4, 9)]) == 8)",
+    "timestamp": "2025-10-30T22:56:58.554685",
+    "response_time": "1.29",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 410,
+    "solution": "===START===\nimport Foundation\n\nfunc min_val(listval: [Result<String, Int>]) -> Int {\n    var minValue: Int? = nil\n    \n    for result in listval {\n        if case let .failure(value) = result {\n            if minValue == nil || value < minValue! {\n                minValue = value\n            }\n        }\n    }\n    \n    guard let minimum = minValue else {\n        fatalError(\"No failure values found\")\n    }\n    \n    return minimum\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nextension Int: Error {}\n/// Write a function to find the minimum value in a given heterogeneous array.\n\n### Signature\nfunc min_val(listval: [Result<String, Int>]) -> Int {\n\n### Test\nassert(min_val(listval: [.success(\"Python\"), .failure(3), .failure(2), .failure(4), .failure(5), .success(\"version\")]) == 2)",
+    "timestamp": "2025-10-30T22:57:00.297620",
+    "response_time": "1.74",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 411,
+    "solution": "===START===\nimport Foundation\n\nfunc snake_to_camel(word: String) -> String {\n    let components = word.split(separator: \"_\")\n    let camelCaseString = components.map { $0.capitalized }.joined()\n    return camelCaseString\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to convert the given snake case string to camel case string.\n\n### Signature\nfunc snake_to_camel(word: String) -> String {\n\n### Test\nassert(snake_to_camel(word: \"android_tv\") == \"AndroidTv\")",
+    "timestamp": "2025-10-30T22:57:01.267779",
+    "response_time": "0.96",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 412,
+    "solution": "===START===\nimport Foundation\n\nfunc remove_odd(l: [Int]) -> [Int] {\n    return l.filter { $0 % 2 == 0 }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to remove odd numbers from a given array.\n\n### Signature\nfunc remove_odd(l: [Int]) -> [Int] {\n\n### Test\nassert(remove_odd(l: [1, 2, 3]) == [2])",
+    "timestamp": "2025-10-30T22:57:02.365907",
+    "response_time": "1.09",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 413,
+    "solution": "===START===\nimport Foundation\n\nfunc extract_nth_element(list1: [(String, Int, Int)], n: Int) -> [AnyHashable] {\n    return list1.map { $0.0 }.filter { list1.firstIndex(where: { $0.0 == $0.0 }) == n }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to extract the nth element from a given array of tuples.\n\n### Signature\nfunc extract_nth_element(list1: [(String, Int, Int)], n: Int) -> [AnyHashable] {\n\n### Test\nassert(extract_nth_element(list1: [(\"Greyson Fulton\", 98, 99), (\"Brady Kent\", 97, 96), (\"Wyatt Knott\", 91, 94), (\"Beau Turnbull\", 94, 98)], n: 0) == [\"Greyson Fulton\", \"Brady Kent\", \"Wyatt Knott\", \"Beau Turnbull\"])",
+    "timestamp": "2025-10-30T22:57:08.605336",
+    "response_time": "6.23",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 414,
+    "solution": "===START===\nimport Foundation\n\nfunc overlapping(list1: [Int], list2: [Int]) -> Bool {\n    for value in list1 {\n        if list2.contains(value) {\n            return true\n        }\n    }\n    return false\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether any value in a sequence exists in a sequence or not.\n\n### Signature\nfunc overlapping(list1: [Int], list2: [Int]) -> Bool {\n\n### Test\nassert(overlapping(list1: [1, 2, 3, 4, 5], list2: [6, 7, 8, 9]) == false)",
+    "timestamp": "2025-10-30T22:57:10.111057",
+    "response_time": "1.50",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 415,
+    "solution": "===START===\nimport Foundation\n\nfunc max_Product(arr: [Int]) -> (Int, Int) {\n    guard arr.count >= 2 else {\n        fatalError(\"Array must contain at least two elements.\")\n    }\n    \n    var max1 = Int.min\n    var max2 = Int.min\n    \n    for number in arr {\n        if number > max1 {\n            max2 = max1\n            max1 = number\n        } else if number > max2 {\n            max2 = number\n        }\n    }\n    \n    return (max1, max2)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find a pair with highest product from a given array of integers.\n\n### Signature\nfunc max_Product(arr: [Int]) -> (Int, Int) {\n\n### Test\nassert(max_Product(arr: [1, 2, 3, 4, 7, 0, 8, 4]) == (7, 8))",
+    "timestamp": "2025-10-30T22:57:12.533617",
+    "response_time": "2.42",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 417,
+    "solution": "===START===\nimport Foundation\n\nfunc group_tuples(Input: [[String]]) -> [[String]] {\n    var grouped: [[String]] = []\n    var firstElementMap: [String: [String]] = [:]\n    \n    for array in Input {\n        guard let firstElement = array.first else { continue }\n        if firstElementMap[firstElement] != nil {\n            firstElementMap[firstElement]?.append(contentsOf: array.dropFirst())\n        } else {\n            firstElementMap[firstElement] = array\n        }\n    }\n    \n    for group in firstElementMap.values {\n        grouped.append(group)\n    }\n    \n    return grouped\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find common first element in given array of arrays.\n\n### Signature\nfunc group_tuples(Input: [[String]]) -> [[String]] {\n\n### Test\nassert(group_tuples(Input: [[\"x\", \"y\"], [\"x\", \"z\"], [\"w\", \"t\"]]) == [[\"x\", \"y\", \"z\"], [\"w\", \"t\"]])",
+    "timestamp": "2025-10-30T22:57:15.867276",
+    "response_time": "3.33",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 418,
+    "solution": "===START===\nimport Foundation\n\nfunc Find_Max(lst: [[AnyHashable]]) -> [AnyHashable] {\n    var maxLengthArray: [AnyHashable] = []\n    \n    for array in lst {\n        if array.count > maxLengthArray.count {\n            maxLengthArray = array\n        }\n    }\n    \n    return maxLengthArray\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the element of an array having maximum length.\n\n### Signature\nfunc Find_Max(lst: [[AnyHashable]]) -> [AnyHashable] {\n\n### Test\nassert(Find_Max(lst: [[\"A\"], [\"A\", \"B\"], [\"A\", \"B\", \"C\"]]) == [\"A\", \"B\", \"C\"])",
+    "timestamp": "2025-10-30T22:57:17.249251",
+    "response_time": "1.38",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 419,
+    "solution": "===START===\nimport Foundation\n\nfunc round_and_sum(list1: [Result<Double, Int>]) -> Int {\n    let roundedSum = list1.compactMap { try? $0.get() }.map { Int(round($0)) }.reduce(0, +)\n    return roundedSum * list1.count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nextension Int: Error {}\n/// Write a function to round every number of a given array of numbers and print the total sum multiplied by the length of the array.\n\n### Signature\nfunc round_and_sum(list1: [Result<Double, Int>]) -> Int {\n\n### Test\nassert(round_and_sum(list1: [.success(22.4), .success(4.0), .success(-16.22), .success(-9.1), .success(11.0), .success(-12.22), .success(14.2), .success(-5.2), .success(17.5)]) == 243)",
+    "timestamp": "2025-10-30T22:57:18.724105",
+    "response_time": "1.47",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 420,
+    "solution": "===START===\nimport Foundation\n\nfunc cube_Sum(n: Int) -> Int {\n    var sum = 0\n    for i in 1...n {\n        let evenNumber = 2 * i\n        sum += evenNumber * evenNumber * evenNumber\n    }\n    return sum\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the cube sum of first n even natural numbers.\n\n### Signature\nfunc cube_Sum(n: Int) -> Int {\n\n### Test\nassert(cube_Sum(n: 2) == 72)",
+    "timestamp": "2025-10-30T22:57:20.767501",
+    "response_time": "2.04",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 421,
+    "solution": "===START===\nimport Foundation\n\nfunc concatenate_tuple(test_tup: (String, String, Int, String)) -> String {\n    return \"\\(test_tup.0)-\\(test_tup.1)-\\(test_tup.2)-\\(test_tup.3)\"\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to concatenate each element of tuple by the delimiter.\n\n### Signature\nfunc concatenate_tuple(test_tup: (String, String, Int, String)) -> String {\n\n### Test\nassert(concatenate_tuple(test_tup: (\"ID\", \"is\", 4, \"UTS\")) == \"ID-is-4-UTS\")",
+    "timestamp": "2025-10-30T22:57:21.849959",
+    "response_time": "1.08",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 422,
+    "solution": "===START===\nimport Foundation\n\nfunc find_Average_Of_Cube(n: Int) -> Double {\n    let sumOfCubes = (1...n).reduce(0) { $0 + $1 * $1 * $1 }\n    return Double(sumOfCubes) / Double(n)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the average of cubes of first n natural numbers.\n\n### Signature\nfunc find_Average_Of_Cube(n: Int) -> Double {\n\n### Test\nassert(find_Average_Of_Cube(n: 2) == 4.5)",
+    "timestamp": "2025-10-30T22:57:23.214326",
+    "response_time": "1.36",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 424,
+    "solution": "===START===\nimport Foundation\n\nfunc extract_rear(test_tuple: (String, String, String)) -> [String] {\n    return [String(test_tuple.0.last ?? Character(\"\")), \n            String(test_tuple.1.last ?? Character(\"\")), \n            String(test_tuple.2.last ?? Character(\"\"))]\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to extract only the rear index element of each string in the given tuple.\n\n### Signature\nfunc extract_rear(test_tuple: (String, String, String)) -> [String] {\n\n### Test\nassert(extract_rear(test_tuple: (\"Mers\", \"for\", \"Vers\")) == [\"s\", \"r\", \"s\"])",
+    "timestamp": "2025-10-30T22:57:24.592521",
+    "response_time": "1.37",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 425,
+    "solution": "===START===\nimport Foundation\n\nfunc count_element_in_list(list1: [[AnyHashable]], x: AnyHashable) -> Int {\n    var count = 0\n    \n    for subarray in list1 {\n        if subarray.contains(x) {\n            count += 1\n        }\n    }\n    \n    return count\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to count the number of subarrays containing a particular element.\n\n### Signature\nfunc count_element_in_list(list1: [[AnyHashable]], x: AnyHashable) -> Int {\n\n### Test\nassert(count_element_in_list(list1: [[1, 3], [5, 7], [1, 11], [1, 15, 7]], x: 1) == 3)",
+    "timestamp": "2025-10-30T22:57:26.159079",
+    "response_time": "1.56",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 426,
+    "solution": "===START===\nimport Foundation\n\nfunc filter_oddnumbers(nums: [Int]) -> [Int] {\n    return nums.filter { $0 % 2 != 0 }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to filter odd numbers.\n\n### Signature\nfunc filter_oddnumbers(nums: [Int]) -> [Int] {\n\n### Test\nassert(filter_oddnumbers(nums: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == [1, 3, 5, 7, 9])",
+    "timestamp": "2025-10-30T22:57:26.951997",
+    "response_time": "0.79",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 427,
+    "solution": "===START===\nimport Foundation\n\nfunc change_date_format(dt: String) -> String {\n    let components = dt.split(separator: \"-\")\n    guard components.count == 3 else { return dt }\n    return \"\\(components[2])-\\(components[1])-\\(components[0])\"\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to convert a date of yyyy-mm-dd format to dd-mm-yyyy format.\n\n### Signature\nfunc change_date_format(dt: String) -> String {\n\n### Test\nassert(change_date_format(dt: \"2026-01-02\") == \"02-01-2026\")",
+    "timestamp": "2025-10-30T22:57:28.046581",
+    "response_time": "1.09",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 428,
+    "solution": "===START===\nimport Foundation\n\nfunc shell_sort(my_list: [Int]) -> [Int] {\n    var list = my_list\n    let n = list.count\n    var gap = n / 2\n    \n    while gap > 0 {\n        for i in gap..<n {\n            let temp = list[i]\n            var j = i\n            \n            while j >= gap && list[j - gap] > temp {\n                list[j] = list[j - gap]\n                j -= gap\n            }\n            list[j] = temp\n        }\n        gap /= 2\n    }\n    \n    return list\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to sort the given array by using shell sort.\n\n### Signature\nfunc shell_sort(my_list: [Int]) -> [Int] {\n\n### Test\nassert(shell_sort(my_list: [12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95])",
+    "timestamp": "2025-10-30T22:57:29.960796",
+    "response_time": "1.91",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 429,
+    "solution": "===START===\nimport Foundation\n\nfunc and_tuples(test_tup1: (Int, Int, Int, Int), test_tup2: (Int, Int, Int, Int)) -> (Int, Int, Int, Int) {\n    return (test_tup1.0 & test_tup2.0, test_tup1.1 & test_tup2.1, test_tup1.2 & test_tup2.2, test_tup1.3 & test_tup2.3)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to extract the elementwise and tuples from the given two tuples.\n\n### Signature\nfunc and_tuples(test_tup1: (Int, Int, Int, Int), test_tup2: (Int, Int, Int, Int)) -> (Int, Int, Int, Int) {\n\n### Test\nassert(and_tuples(test_tup1: (10, 4, 6, 9), test_tup2: (5, 2, 3, 3)) == (0, 0, 2, 1))",
+    "timestamp": "2025-10-30T22:57:32.098737",
+    "response_time": "2.13",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 430,
+    "solution": "===START===\nimport Foundation\n\nfunc parabola_directrix(a: Int, b: Int, c: Int) -> Int {\n    return -((b * b) - (4 * a * c)) / (4 * a)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the directrix of a parabola.\n\n### Signature\nfunc parabola_directrix(a: Int, b: Int, c: Int) -> Int {\n\n### Test\nassert(parabola_directrix(a: 5, b: 3, c: 2) == -198)",
+    "timestamp": "2025-10-30T22:57:33.764005",
+    "response_time": "1.65",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 431,
+    "solution": "===START===\nimport Foundation\n\nfunc common_element(list1: [AnyHashable], list2: [AnyHashable]) -> Bool? {\n    let set1 = Set(list1)\n    let set2 = Set(list2)\n    return !set1.isDisjoint(with: set2)\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function that takes two arrays and returns true if they have at least one common element.\n\n### Signature\nfunc common_element(list1: [AnyHashable], list2: [AnyHashable]) -> Bool? {\n\n### Test\nassert(common_element(list1: [1, 2, 3, 4, 5], list2: [5, 6, 7, 8, 9]) == true)",
+    "timestamp": "2025-10-30T22:57:34.962093",
+    "response_time": "1.19",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_chatgpt4omini_td",
+    "dataset_row_id": 432,
+    "solution": "===START===\nimport Foundation\n\nfunc median_trapezium(base1: Int, base2: Int, height: Int) -> Double {\n    return Double(base1 + base2) / 2.0\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\n/// Write a function to find the median length of a trapezium.\n\n### Signature\nfunc median_trapezium(base1: Int, base2: Int, height: Int) -> Double {\n\n### Test\nassert(median_trapezium(base1: 15, base2: 25, height: 35) == 20)",
+    "timestamp": "2025-10-30T22:57:36.135678",
+    "response_time": "1.17",
+    "context": null
+  }
+]

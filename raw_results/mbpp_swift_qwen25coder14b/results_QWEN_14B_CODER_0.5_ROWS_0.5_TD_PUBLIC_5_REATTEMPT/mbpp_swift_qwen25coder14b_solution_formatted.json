@@ -1,0 +1,1982 @@
+[
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 3,
+    "solution": "import Foundation\n\nfunc is_not_prime(n: Int) -> Bool {\n    if n <= 1 {\n        return true\n    }\n    if n <= 3 {\n        return false\n    }\n    if n % 2 == 0 || n % 3 == 0 {\n        return true\n    }\n    var i = 5\n    while i * i <= n {\n        if n % i == 0 || n % (i + 2) == 0 {\n            return true\n        }\n        i += 6\n    }\n    return false\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to identify non-prime numbers.\n\n### Signature\nfunc is_not_prime(n: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:12:19.571918",
+    "response_time": "7.33",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 4,
+    "solution": "import Foundation\n\nfunc heap_queue_largest(nums: [Int], n: Int) -> [Int] {\n    guard n > 0 else { return [] }\n    var heap = nums.prefix(n).map { -$0 }\n    makeHeap(&heap)\n    \n    for num in nums.dropFirst(n) {\n        if -$num > heap[0] {\n            heap[0] = -$num\n            heapify(&heap, from: 0)\n        }\n    }\n    \n    return heap.map { -$0 }.sorted(by: >)\n}\n\nfunc makeHeap(_ array: inout [Int]) {\n    for i in stride(from: (array.count - 2) / 2, through: 0, by: -1) {\n        heapify(&array, from: i)\n    }\n}\n\nfunc heapify(_ array: inout [Int], from index: Int) {\n    let left = 2 * index + 1\n    let right = 2 * index + 2\n    var largest = index\n    \n    if left < array.count && array[left] < array[largest] {\n        largest = left\n    }\n    \n    if right < array.count && array[right] < array[largest] {\n        largest = right\n    }\n    \n    if largest != index {\n        array.swapAt(index, largest)\n        heapify(&array, from: largest)\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the n largest integers from a given array of numbers, returned in descending order.\n\n### Signature\nfunc heap_queue_largest(nums: [Int], n: Int) -> [Int] {",
+    "timestamp": "2025-10-29T15:12:32.466700",
+    "response_time": "12.89",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 6,
+    "solution": "import Foundation\n\nfunc differ_At_One_Bit_Pos(a: Int, b: Int) -> Bool {\n    let xorResult = a ^ b\n    return xorResult != 0 && (xorResult & (xorResult - 1)) == 0\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the two numbers differ at one bit position only or not.\n\n### Signature\nfunc differ_At_One_Bit_Pos(a: Int, b: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:12:35.638644",
+    "response_time": "3.17",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 8,
+    "solution": "import Foundation\n\nfunc square_nums(nums: [Int]) -> [Int] {\n    return nums.map { $0 * $0 }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find squares of individual elements in an array.\n\n### Signature\nfunc square_nums(nums: [Int]) -> [Int] {",
+    "timestamp": "2025-10-29T15:12:37.587877",
+    "response_time": "1.95",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 9,
+    "solution": "import Foundation\n\nfunc find_Rotations(str: String) -> Int {\n    let doubledStr = str + str\n    let length = str.count\n    \n    for i in 1...length {\n        let startIndex = doubledStr.index(doubledStr.startIndex, offsetBy: i)\n        let endIndex = doubledStr.index(startIndex, offsetBy: length)\n        let rotatedStr = String(doubledStr[startIndex..<endIndex])\n        \n        if rotatedStr == str {\n            return i\n        }\n    }\n    \n    return length\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the minimum number of rotations (greater than 0) required to get the same string.\n\n### Signature\nfunc find_Rotations(str: String) -> Int {",
+    "timestamp": "2025-10-29T15:12:43.128048",
+    "response_time": "5.54",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 11,
+    "solution": "import Foundation\n\nfunc remove_Occ(s: String, ch: String) -> String {\n    guard let firstIndex = s.firstIndex(of: ch), let lastIndex = s.lastIndex(of: ch) else {\n        return s\n    }\n    \n    var result = s\n    result.remove(at: firstIndex)\n    \n    if firstIndex != lastIndex {\n        result.remove(at: lastIndex)\n    }\n    \n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to remove first and last occurrence of a given character from the string.\n\n### Signature\nfunc remove_Occ(s: String, ch: String) -> String {",
+    "timestamp": "2025-10-29T15:12:47.713839",
+    "response_time": "4.58",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 12,
+    "solution": "import Foundation\n\nfunc sort_matrix(M: [[Int]]) -> [[Int]] {\n    return M.sorted { row1, row2 in\n        return row1.reduce(0, +) < row2.reduce(0, +)\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to sort a given matrix in ascending order according to the sum of its rows.\n\n### Signature\nfunc sort_matrix(M: [[Int]]) -> [[Int]] {",
+    "timestamp": "2025-10-29T15:12:50.601694",
+    "response_time": "2.89",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 14,
+    "solution": "import Foundation\n\nfunc find_Volume(l: Int, b: Int, h: Int) -> Int {\n    let baseArea = (l * b) / 2\n    let volume = baseArea * h\n    return volume\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the volume of a triangular prism.\n\n### Signature\nfunc find_Volume(l: Int, b: Int, h: Int) -> Int {",
+    "timestamp": "2025-10-29T15:12:53.973932",
+    "response_time": "3.37",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 16,
+    "solution": "import Foundation\n\nfunc text_lowercase_underscore(text: String) -> Bool {\n    let pattern = \"^[a-z]+(_[a-z]+)*$\"\n    let regex = try! NSRegularExpression(pattern: pattern)\n    let range = NSRange(location: 0, length: text.utf16.count)\n    return regex.firstMatch(in: text, options: [], range: range) != nil\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to that returns true if the input string contains sequences of lowercase letters joined with an underscore and false otherwise.\n\n### Signature\nfunc text_lowercase_underscore(text: String) -> Bool {",
+    "timestamp": "2025-10-29T15:12:58.023250",
+    "response_time": "4.05",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 17,
+    "solution": "func square_perimeter(a: Int) -> Int {\n    return 4 * a\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that returns the perimeter of a square given its side length as input.\n\n### Signature\nfunc square_perimeter(a: Int) -> Int {",
+    "timestamp": "2025-10-29T15:12:59.609353",
+    "response_time": "1.58",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 18,
+    "solution": "import Foundation\n\nfunc remove_dirty_chars(string: String, second_string: String) -> String {\n    let dirtySet = Set(second_string)\n    return String(string.filter { !dirtySet.contains($0) })\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to remove characters from the first string which are present in the second string.\n\n### Signature\nfunc remove_dirty_chars(string: String, second_string: String) -> String {",
+    "timestamp": "2025-10-29T15:13:02.260805",
+    "response_time": "2.65",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 19,
+    "solution": "import Foundation\n\nfunc test_duplicate(arraynums: [Int]) -> Bool {\n    var seenNumbers = Set<Int>()\n    for number in arraynums {\n        if seenNumbers.contains(number) {\n            return true\n        }\n        seenNumbers.insert(number)\n    }\n    return false\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find whether a given array of integers contains any duplicate element.\n\n### Signature\nfunc test_duplicate(arraynums: [Int]) -> Bool {",
+    "timestamp": "2025-10-29T15:13:05.534531",
+    "response_time": "3.27",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 20,
+    "solution": "import Foundation\n\nfunc is_woodall(x: Int) -> Bool {\n    if x < 1 {\n        return false\n    }\n    \n    var n = 1\n    var woodallNumber = 2 * n - 1\n    \n    while woodallNumber <= x {\n        if woodallNumber == x {\n            return true\n        }\n        n += 1\n        woodallNumber = 2 * n - 1\n    }\n    \n    return false\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to check if the given number is woodball or not.\n\n### Signature\nfunc is_woodall(x: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:13:10.493564",
+    "response_time": "4.96",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 56,
+    "solution": "import Foundation\n\nfunc checks(n: Int) -> Bool {\n    let reversedString = String(String(n).reversed())\n    if let reversedNumber = Int(reversedString) {\n        return n == 2 * reversedNumber - 1\n    }\n    return false\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check if a given number is one less than twice its reverse.\n\n### Signature\nfunc checks(n: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:13:13.726281",
+    "response_time": "3.23",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 57,
+    "solution": "import Foundation\n\nfunc find_Max_Num(arr: [Int]) -> Int {\n    let sortedArray = arr.sorted(by: >)\n    let maxNumberString = sortedArray.map { String($0) }.joined()\n    if let maxNumber = Int(maxNumberString) {\n        return maxNumber\n    } else {\n        return 0\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the largest number that can be formed with the given array of digits.\n\n### Signature\nfunc find_Max_Num(arr: [Int]) -> Int {",
+    "timestamp": "2025-10-29T15:13:17.355127",
+    "response_time": "3.63",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 58,
+    "solution": "import Foundation\n\nfunc opposite_Signs(x: Int, y: Int) -> Bool {\n    return (x ^ y) < 0\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the given two integers have opposite sign or not.\n\n### Signature\nfunc opposite_Signs(x: Int, y: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:13:19.444287",
+    "response_time": "2.09",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 59,
+    "solution": "func is_octagonal(n: Int) -> Int {\n    return n * (3 * n - 2)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the nth octagonal number.\n\n### Signature\nfunc is_octagonal(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:13:21.239527",
+    "response_time": "1.79",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 61,
+    "solution": "import Foundation\n\nfunc count_Substrings(s: String) -> Int {\n    var count = 0\n    let n = s.count\n    let characters = Array(s)\n    \n    for i in 0..<n {\n        var sum = 0\n        for j in i..<n {\n            if let digit = characters[j].wholeNumberValue {\n                sum += digit\n            }\n            if sum == j - i + 1 {\n                count += 1\n            }\n        }\n    }\n    \n    return count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to count the number of substrings with the sum of digits equal to their length.\n\n### Signature\nfunc count_Substrings(s: String) -> Int {",
+    "timestamp": "2025-10-29T15:13:26.696546",
+    "response_time": "5.45",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 62,
+    "solution": "import Foundation\n\nfunc smallest_num(xs: [Int]) -> Int {\n    guard !xs.isEmpty else {\n        fatalError(\"Array must not be empty\")\n    }\n    \n    var smallest = xs[0]\n    for num in xs {\n        if num < smallest {\n            smallest = num\n        }\n    }\n    return smallest\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find smallest number in an array.\n\n### Signature\nfunc smallest_num(xs: [Int]) -> Int {",
+    "timestamp": "2025-10-29T15:13:30.417878",
+    "response_time": "3.72",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 63,
+    "solution": "import Foundation\n\nfunc max_difference(test_list: [(Int, Int)]) -> Int {\n    guard !test_list.isEmpty else { return 0 }\n    \n    var maxDiff = 0\n    \n    for (a, b) in test_list {\n        let diff = abs(a - b)\n        if diff > maxDiff {\n            maxDiff = diff\n        }\n    }\n    \n    return maxDiff\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the maximum difference between available pairs in the given tuple array.\n\n### Signature\nfunc max_difference(test_list: [(Int, Int)]) -> Int {",
+    "timestamp": "2025-10-29T15:13:34.716307",
+    "response_time": "4.30",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 64,
+    "solution": "import Foundation\n\nfunc subject_marks(subjectmarks: [(String, Int)]) -> [(String, Int)] {\n    return subjectmarks.sorted { $0.1 < $1.1 }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to sort an array of tuples using the second value of each tuple.\n\n### Signature\nfunc subject_marks(subjectmarks: [(String, Int)]) -> [(String, Int)] {",
+    "timestamp": "2025-10-29T15:13:37.127096",
+    "response_time": "2.41",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 65,
+    "solution": "import Foundation\n\nextension Array: Error {}\n\nfunc recursive_list_sum(data_list: [Result<Int, [Int]>]) -> Int {\n    var totalSum = 0\n    \n    for item in data_list {\n        switch item {\n        case .success(let number):\n            totalSum += number\n        case .failure(let subList):\n            totalSum += recursive_list_sum(data_list: subList.map { .success($0) })\n        }\n    }\n    \n    return totalSum\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nextension [Int]: Error {}\n/// Write a function to flatten an array and sum all of its elements.\n\n### Signature\nfunc recursive_list_sum(data_list: [Result<Int, [Int]>]) -> Int {",
+    "timestamp": "2025-10-29T15:13:41.831821",
+    "response_time": "4.70",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 66,
+    "solution": "func pos_count(list: [Int]) -> Int {\n    return list.filter { $0 > 0 }.count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to count the number of positive numbers in an array.\n\n### Signature\nfunc pos_count(list: [Int]) -> Int {",
+    "timestamp": "2025-10-29T15:13:43.637994",
+    "response_time": "1.80",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 67,
+    "solution": "import Foundation\n\nfunc bell_number(n: Int) -> Int {\n    if n == 0 {\n        return 1\n    }\n    \n    var bell = [[Int]](repeating: [Int](repeating: 0, count: n + 1), count: n + 1)\n    bell[0][0] = 1\n    \n    for i in 1...n {\n        bell[i][0] = bell[i - 1][i - 1]\n        for j in 1...i {\n            bell[i][j] = bell[i - 1][j - 1] + bell[i][j - 1]\n        }\n    }\n    \n    return bell[n][0]\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the number of ways to partition a set of Bell numbers.\n\n### Signature\nfunc bell_number(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:13:50.843176",
+    "response_time": "7.20",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 68,
+    "solution": "import Foundation\n\nfunc is_Monotonic(A: [Int]) -> Bool {\n    if A.count <= 1 {\n        return true\n    }\n    \n    var increasing = true\n    var decreasing = true\n    \n    for i in 1..<A.count {\n        if A[i] > A[i - 1] {\n            decreasing = false\n        }\n        if A[i] < A[i - 1] {\n            increasing = false\n        }\n    }\n    \n    return increasing || decreasing\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the given array is monotonic or not.\n\n### Signature\nfunc is_Monotonic(A: [Int]) -> Bool {",
+    "timestamp": "2025-10-29T15:13:56.028445",
+    "response_time": "5.18",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 69,
+    "solution": "import Foundation\n\nfunc is_sublist(l: [Int], s: [Int]) -> Bool {\n    guard !s.isEmpty else { return true }\n    guard s.count <= l.count else { return false }\n    \n    for i in 0...l.count - s.count {\n        if l[i...i + s.count - 1] == s {\n            return true\n        }\n    }\n    \n    return false\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to check whether an array contains the given subarray or not.\n\n### Signature\nfunc is_sublist(l: [Int], s: [Int]) -> Bool {",
+    "timestamp": "2025-10-29T15:14:00.522084",
+    "response_time": "4.49",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 70,
+    "solution": "import Foundation\n\nfunc get_equal(Input: [[Int]]) -> Bool {\n    guard let firstArrayLength = Input.first?.count else {\n        return true // If the input array is empty, consider it as all having equal length\n    }\n    \n    for array in Input {\n        if array.count != firstArrayLength {\n            return false\n        }\n    }\n    \n    return true\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find whether all the given arrays have equal length or not.\n\n### Signature\nfunc get_equal(Input: [[Int]]) -> Bool {",
+    "timestamp": "2025-10-29T15:14:04.719897",
+    "response_time": "4.19",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 71,
+    "solution": "import Foundation\n\nfunc comb_sort(nums: [Int]) -> [Int] {\n    var array = nums\n    let shrinkFactor: Double = 1.3\n    var gap = array.count\n    var sorted = false\n    \n    while !sorted {\n        gap = Int(Double(gap) / shrinkFactor)\n        if gap <= 1 {\n            gap = 1\n            sorted = true\n        }\n        \n        var i = 0\n        while i + gap < array.count {\n            if array[i] > array[i + gap] {\n                array.swapAt(i, i + gap)\n                sorted = false\n            }\n            i += 1\n        }\n    }\n    \n    return array\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to sort an array of elements.\n\n### Signature\nfunc comb_sort(nums: [Int]) -> [Int] {",
+    "timestamp": "2025-10-29T15:14:11.786810",
+    "response_time": "7.06",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 72,
+    "solution": "import Foundation\n\nfunc dif_Square(n: Int) -> Bool {\n    // A number can be represented as the difference of two squares if and only if it is not of the form 4k + 2\n    return n % 4 != 2\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the given number can be represented as the difference of two squares or not.\n\n### Signature\nfunc dif_Square(n: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:14:14.917405",
+    "response_time": "3.13",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 74,
+    "solution": "import Foundation\n\nfunc is_samepatterns(colors: [String], patterns: [String]) -> Bool {\n    guard colors.count == patterns.count else {\n        return false\n    }\n    \n    var colorToPatternMap: [String: String] = [:]\n    var patternToColorMap: [String: String] = [:]\n    \n    for i in 0..<colors.count {\n        let color = colors[i]\n        let pattern = patterns[i]\n        \n        if let mappedPattern = colorToPatternMap[color] {\n            if mappedPattern != pattern {\n                return false\n            }\n        } else {\n            colorToPatternMap[color] = pattern\n        }\n        \n        if let mappedColor = patternToColorMap[pattern] {\n            if mappedColor != color {\n                return false\n            }\n        } else {\n            patternToColorMap[pattern] = color\n        }\n    }\n    \n    return true\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to check whether it follows the sequence given in the patterns array.\n\n### Signature\nfunc is_samepatterns(colors: [String], patterns: [String]) -> Bool {",
+    "timestamp": "2025-10-29T15:14:23.767459",
+    "response_time": "8.85",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 75,
+    "solution": "import Foundation\n\nfunc find_tuples(test_list: [(Int, Int, Int)], K: Int) -> [(Int, Int, Int)] {\n    return test_list.filter { tuple in\n        tuple.0 % K == 0 && tuple.1 % K == 0 && tuple.2 % K == 0\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find tuples which have all elements divisible by k from the given array of tuples.\n\n### Signature\nfunc find_tuples(test_list: [(Int, Int, Int)], K: Int) -> [(Int, Int, Int)] {",
+    "timestamp": "2025-10-29T15:14:27.556734",
+    "response_time": "3.79",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 77,
+    "solution": "import Foundation\n\nfunc is_Diff(n: Int) -> Bool {\n    let str = String(n)\n    var oddSum = 0\n    var evenSum = 0\n    \n    for (index, char) in str.enumerated() {\n        if let digit = Int(String(char)) {\n            if index % 2 == 0 {\n                oddSum += digit\n            } else {\n                evenSum += digit\n            }\n        }\n    }\n    \n    return (oddSum - evenSum) % 11 == 0\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find whether a number is divisible by 11.\n\n### Signature\nfunc is_Diff(n: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:14:33.288459",
+    "response_time": "5.73",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 79,
+    "solution": "import Foundation\n\nfunc word_len(s: String) -> Bool {\n    return s.count % 2 != 0\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the length of the word is odd or not.\n\n### Signature\nfunc word_len(s: String) -> Bool {",
+    "timestamp": "2025-10-29T15:14:35.106307",
+    "response_time": "1.81",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 80,
+    "solution": "import Foundation\n\nfunc tetrahedral_number(n: Int) -> Int {\n    return (n * (n + 1) * (n + 2)) / 6\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the nth tetrahedral number.\n\n### Signature\nfunc tetrahedral_number(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:14:37.522121",
+    "response_time": "2.41",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 83,
+    "solution": "import Foundation\n\nfunc get_Char(strr: String) -> String {\n    let asciiOffset = 65 // ASCII value of 'A'\n    let modulo = 26\n    \n    var sum = 0\n    for char in strr {\n        if let asciiValue = char.asciiValue {\n            sum += Int(asciiValue)\n        }\n    }\n    \n    let resultAscii = (sum % modulo) + asciiOffset\n    if let resultChar = UnicodeScalar(resultAscii) {\n        return String(resultChar)\n    }\n    \n    return \"\"\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the character made by adding the ASCII value of all the characters of the given string modulo 26.\n\n### Signature\nfunc get_Char(strr: String) -> String {",
+    "timestamp": "2025-10-29T15:14:43.121259",
+    "response_time": "5.60",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 84,
+    "solution": "import Foundation\n\nfunc sequence(n: Int) -> Int {\n    guard n > 0 else { return 0 }\n    \n    var sequence = [0, 1, 1]\n    \n    for i in 3...n {\n        let value = sequence[sequence[i - 1]] + sequence[i - sequence[i - 1]]\n        sequence.append(value)\n    }\n    \n    return sequence[n]\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the nth number in the newman conway sequence.\n\n### Signature\nfunc sequence(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:14:47.464575",
+    "response_time": "4.34",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 86,
+    "solution": "func centered_hexagonal_number(n: Int) -> Int {\n    return 3 * n * (n - 1) + 1\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find nth centered hexagonal number.\n\n### Signature\nfunc centered_hexagonal_number(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:14:49.572170",
+    "response_time": "2.10",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 87,
+    "solution": "import Foundation\n\nfunc merge_dictionaries_three(dict1: [String : String], dict2: [String : String], dict3: [String : String]) -> [String : String] {\n    var mergedDict = dict1\n    for (key, value) in dict2 {\n        mergedDict[key] = value\n    }\n    for (key, value) in dict3 {\n        mergedDict[key] = value\n    }\n    return mergedDict\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to merge three dictionaries into a single dictionary.\n\n### Signature\nfunc merge_dictionaries_three(dict1: [String : String], dict2: [String : String], dict3: [String : String]) -> [String : String] {",
+    "timestamp": "2025-10-29T15:14:54.369989",
+    "response_time": "4.79",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 88,
+    "solution": "import Foundation\n\nfunc freq_count(list1: [Int]) -> [Int : Int] {\n    var frequencyDict: [Int: Int] = [:]\n    \n    for element in list1 {\n        if let count = frequencyDict[element] {\n            frequencyDict[element] = count + 1\n        } else {\n            frequencyDict[element] = 1\n        }\n    }\n    \n    return frequencyDict\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to get the frequency of all the elements in an array, returned as a dictionary.\n\n### Signature\nfunc freq_count(list1: [Int]) -> [Int : Int] {",
+    "timestamp": "2025-10-29T15:14:58.789312",
+    "response_time": "4.42",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 89,
+    "solution": "func closest_num(N: Int) -> Int {\n    return N - 1\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the closest smaller number than n.\n\n### Signature\nfunc closest_num(N: Int) -> Int {",
+    "timestamp": "2025-10-29T15:15:00.631251",
+    "response_time": "1.84",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 90,
+    "solution": "import Foundation\n\nfunc len_log(list1: [String]) -> Int {\n    return list1.reduce(0) { max($0, $1.count) }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the length of the longest word.\n\n### Signature\nfunc len_log(list1: [String]) -> Int {",
+    "timestamp": "2025-10-29T15:15:02.985493",
+    "response_time": "2.35",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 91,
+    "solution": "import Foundation\n\nfunc find_substring(str1: [String], sub_str: String) -> Bool {\n    for str in str1 {\n        if str.contains(sub_str) {\n            return true\n        }\n    }\n    return false\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to check if a string is present as a substring in a given array of string values.\n\n### Signature\nfunc find_substring(str1: [String], sub_str: String) -> Bool {",
+    "timestamp": "2025-10-29T15:15:05.953416",
+    "response_time": "2.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 92,
+    "solution": "import Foundation\n\nfunc is_undulating(n: Int) -> Bool {\n    let digits = String(n).compactMap { $0.wholeNumberValue }\n    guard digits.count >= 3 else { return false }\n    \n    for i in stride(from: 0, to: digits.count - 2, by: 2) {\n        if digits[i] != digits[i + 2] || digits[i] == digits[i + 1] {\n            return false\n        }\n    }\n    \n    return true\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to check whether the given number is undulating or not.\n\n### Signature\nfunc is_undulating(n: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:15:11.277850",
+    "response_time": "5.32",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 93,
+    "solution": "func power(a: Int, b: Int) -> Int {\n    return Int(pow(Double(a), Double(b)))\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to calculate the value of 'a' to the power 'b'.\n\n### Signature\nfunc power(a: Int, b: Int) -> Int {",
+    "timestamp": "2025-10-29T15:15:13.120703",
+    "response_time": "1.84",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 94,
+    "solution": "import Foundation\n\nfunc index_minimum(test_list: [(String, Int)]) -> String {\n    guard let minTuple = test_list.min(by: { $0.1 < $1.1 }) else {\n        return \"\"\n    }\n    return minTuple.0\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Given an array of tuples, write a function that returns the first value of the tuple with the smallest second value.\n\n### Signature\nfunc index_minimum(test_list: [(String, Int)]) -> String {",
+    "timestamp": "2025-10-29T15:15:16.177879",
+    "response_time": "3.05",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 95,
+    "solution": "import Foundation\n\nfunc Find_Min_Length(lst: [[Int]]) -> Int {\n    guard !lst.isEmpty else { return 0 }\n    return lst.map { $0.count }.min() ?? 0\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the length of the smallest array in an array of arrays.\n\n### Signature\nfunc Find_Min_Length(lst: [[Int]]) -> Int {",
+    "timestamp": "2025-10-29T15:15:18.747892",
+    "response_time": "2.57",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 96,
+    "solution": "import Foundation\n\nfunc divisor(n: Int) -> Int {\n    var count = 0\n    for i in 1...n {\n        if n % i == 0 {\n            count += 1\n        }\n    }\n    return count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the number of divisors of a given integer.\n\n### Signature\nfunc divisor(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:15:21.826004",
+    "response_time": "3.08",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 97,
+    "solution": "import Foundation\n\nfunc frequency_lists(list1: [[Int]]) -> [Int : Int] {\n    var frequencyDict: [Int: Int] = [:]\n    \n    for sublist in list1 {\n        for element in sublist {\n            frequencyDict[element, default: 0] += 1\n        }\n    }\n    \n    return frequencyDict\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find frequency of each element in a flattened array of arrays, returned in a dictionary.\n\n### Signature\nfunc frequency_lists(list1: [[Int]]) -> [Int : Int] {",
+    "timestamp": "2025-10-29T15:15:25.642958",
+    "response_time": "3.81",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 99,
+    "solution": "import Foundation\n\nfunc decimal_to_binary(n: Int) -> String {\n    if n == 0 {\n        return \"0\"\n    }\n    \n    var number = n\n    var binaryString = \"\"\n    \n    while number > 0 {\n        let remainder = number % 2\n        binaryString = String(remainder) + binaryString\n        number /= 2\n    }\n    \n    return binaryString\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to convert the given decimal number to its binary equivalent, represented as a string with no leading zeros.\n\n### Signature\nfunc decimal_to_binary(n: Int) -> String {",
+    "timestamp": "2025-10-29T15:15:30.122168",
+    "response_time": "4.48",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 100,
+    "solution": "import Foundation\n\nfunc next_smallest_palindrome(num: Int) -> Int {\n    var candidate = num + 1\n    while true {\n        if String(candidate) == String(candidate).reversed() {\n            return candidate\n        }\n        candidate += 1\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the next smallest palindrome of a specified integer, returned as an integer.\n\n### Signature\nfunc next_smallest_palindrome(num: Int) -> Int {",
+    "timestamp": "2025-10-29T15:15:33.399046",
+    "response_time": "3.27",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 101,
+    "solution": "import Foundation\n\nfunc kth_element(arr: [Int], k: Int) -> Int {\n    if k > 0 && k <= arr.count {\n        return arr[k - 1]\n    } else {\n        fatalError(\"Index out of bounds\")\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the kth element in the given array using 1-based indexing.\n\n### Signature\nfunc kth_element(arr: [Int], k: Int) -> Int {",
+    "timestamp": "2025-10-29T15:15:36.673166",
+    "response_time": "3.27",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 102,
+    "solution": "import Foundation\n\nfunc snake_to_camel(word: String) -> String {\n    let components = word.split(separator: \"_\")\n    var camelCaseString = String(components[0])\n    \n    for component in components.dropFirst() {\n        camelCaseString.append(component.capitalized)\n    }\n    \n    return camelCaseString\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to convert a snake case string to camel case string.\n\n### Signature\nfunc snake_to_camel(word: String) -> String {",
+    "timestamp": "2025-10-29T15:15:40.271501",
+    "response_time": "3.60",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 103,
+    "solution": "import Foundation\n\nfunc eulerian_num(n: Int, m: Int) -> Int {\n    if m >= n || n == 0 {\n        return 0\n    }\n    if m == 0 {\n        return 1\n    }\n    return ((n - m) * eulerian_num(n: n - 1, m: m - 1) + (m + 1) * eulerian_num(n: n - 1, m: m))\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the Eulerian number a(n, m).\n\n### Signature\nfunc eulerian_num(n: Int, m: Int) -> Int {",
+    "timestamp": "2025-10-29T15:15:45.277607",
+    "response_time": "5.00",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 104,
+    "solution": "import Foundation\n\nfunc sort_sublists(input_list: [[String]]) -> [[String]] {\n    return input_list.map { $0.sorted() }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to sort each subarray of strings in a given array of arrays.\n\n### Signature\nfunc sort_sublists(input_list: [[String]]) -> [[String]] {",
+    "timestamp": "2025-10-29T15:15:47.341426",
+    "response_time": "2.06",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 105,
+    "solution": "import Foundation\n\nfunc count(lst: [Bool]) -> Int {\n    return lst.filter { $0 }.count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to count true booleans in the given array.\n\n### Signature\nfunc count(lst: [Bool]) -> Int {",
+    "timestamp": "2025-10-29T15:15:49.114126",
+    "response_time": "1.77",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 106,
+    "solution": "func add_lists(test_list: [Int], test_tup: (Int, Int)) -> (Int, Int, Int, Int, Int) {\n    let (a, b) = test_tup\n    let result = (a, b, test_list[0], test_list[1], test_list[2])\n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to append the given array to the given tuples.\n\n### Signature\nfunc add_lists(test_list: [Int], test_tup: (Int, Int)) -> (Int, Int, Int, Int, Int) {",
+    "timestamp": "2025-10-29T15:15:53.071974",
+    "response_time": "3.95",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 108,
+    "solution": "import Foundation\n\nfunc merge_sorted_list(num1: [Int], num2: [Int], num3: [Int]) -> [Int] {\n    let mergedArray = num1 + num2 + num3\n    return mergedArray.sorted()\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to merge three arrays into a single sorted array.\n\n### Signature\nfunc merge_sorted_list(num1: [Int], num2: [Int], num3: [Int]) -> [Int] {",
+    "timestamp": "2025-10-29T15:15:56.043841",
+    "response_time": "2.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 109,
+    "solution": "import Foundation\n\nfunc odd_Equivalent(s: String, n: Int) -> Int {\n    let length = s.count\n    var count = 0\n    \n    for i in 0..<n {\n        let rotatedString = String(s.dropFirst(i) + s.prefix(i))\n        let decimalValue = Int(rotatedString, radix: 2)!\n        \n        if decimalValue % 2 != 0 {\n            count += 1\n        }\n    }\n    \n    return count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the number of numbers with an odd value when rotating a binary string the given number of times.\n\n### Signature\nfunc odd_Equivalent(s: String, n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:16:01.251375",
+    "response_time": "5.20",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 113,
+    "solution": "import Foundation\n\nfunc check_integer(text: String) -> Bool {\n    let scanner = Scanner(string: text)\n    var number: Int?\n    return scanner.scanInt(&number) && scanner.isAtEnd\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to check if a string represents an integer or not.\n\n### Signature\nfunc check_integer(text: String) -> Bool {",
+    "timestamp": "2025-10-29T15:16:03.708480",
+    "response_time": "2.45",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 116,
+    "solution": "import Foundation\n\nfunc tuple_to_int(nums: (Int, Int, Int)) -> Int {\n    return nums.0 * 100 + nums.1 * 10 + nums.2\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to convert a given tuple of positive integers into a single integer.\n\n### Signature\nfunc tuple_to_int(nums: (Int, Int, Int)) -> Int {",
+    "timestamp": "2025-10-29T15:16:06.372537",
+    "response_time": "2.66",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 117,
+    "solution": "import Foundation\n\nfunc list_to_float(test_list: [(String, String)]) -> [(Double, Double)] {\n    return test_list.compactMap { (first, second) in\n        if let firstDouble = Double(first), let secondDouble = Double(second) {\n            return (firstDouble, secondDouble)\n        }\n        return nil\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to convert all possible convertible elements in an array of arrays to floats.\n\n### Signature\nfunc list_to_float(test_list: [(String, String)]) -> [(Double, Double)] {",
+    "timestamp": "2025-10-29T15:16:10.259663",
+    "response_time": "3.88",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 118,
+    "solution": "import Foundation\n\nfunc string_to_list(string: String) -> [String] {\n    return string.split(separator: \" \").map { String($0) }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to convert a string to an array of strings split on the space character.\n\n### Signature\nfunc string_to_list(string: String) -> [String] {",
+    "timestamp": "2025-10-29T15:16:12.402693",
+    "response_time": "2.14",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 119,
+    "solution": "import Foundation\n\nfunc search(arr: [Int]) -> Int {\n    var left = 0\n    var right = arr.count - 1\n    \n    while left < right {\n        let mid = left + (right - left) / 2\n        \n        // Ensure mid is even for comparison\n        let evenMid = mid % 2 == 0 ? mid : mid - 1\n        \n        if arr[evenMid] == arr[evenMid + 1] {\n            left = evenMid + 2\n        } else {\n            right = evenMid\n        }\n    }\n    \n    return arr[left]\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the element that appears only once in a sorted array.\n\n### Signature\nfunc search(arr: [Int]) -> Int {",
+    "timestamp": "2025-10-29T15:16:18.659429",
+    "response_time": "6.25",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 120,
+    "solution": "import Foundation\n\nfunc max_product_tuple(list1: [(Int, Int)]) -> Int {\n    var maxProduct = Int.min\n    \n    for (a, b) in list1 {\n        let product = abs(a * b)\n        if product > maxProduct {\n            maxProduct = product\n        }\n    }\n    \n    return maxProduct\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the maximum absolute product between numbers in pairs of tuples within a given array.\n\n### Signature\nfunc max_product_tuple(list1: [(Int, Int)]) -> Int {",
+    "timestamp": "2025-10-29T15:16:22.408794",
+    "response_time": "3.75",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 123,
+    "solution": "import Foundation\n\nfunc amicable_numbers_sum(limit: Int) -> Int {\n    func sumOfDivisors(_ n: Int) -> Int {\n        var sum = 1\n        for i in 2...Int(sqrt(Double(n))) {\n            if n % i == 0 {\n                sum += i\n                if i != n / i {\n                    sum += n / i\n                }\n            }\n        }\n        return sum\n    }\n    \n    var sum = 0\n    var visited = Set<Int>()\n    \n    for a in 1...limit {\n        if visited.contains(a) {\n            continue\n        }\n        let b = sumOfDivisors(a)\n        if b != a && b <= limit && sumOfDivisors(b) == a {\n            sum += a + b\n            visited.insert(a)\n            visited.insert(b)\n        }\n    }\n    \n    return sum\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to sum all amicable numbers from 1 to a specified number.\n\n### Signature\nfunc amicable_numbers_sum(limit: Int) -> Int {",
+    "timestamp": "2025-10-29T15:16:30.845678",
+    "response_time": "8.43",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 125,
+    "solution": "import Foundation\n\nfunc find_length(string: String) -> Int {\n    var maxDiff = 0\n    var currentDiff = 0\n    var minDiff = 0\n    \n    for char in string {\n        if char == \"0\" {\n            currentDiff += 1\n        } else {\n            currentDiff -= 1\n        }\n        \n        if currentDiff < minDiff {\n            minDiff = currentDiff\n        }\n        \n        maxDiff = max(maxDiff, currentDiff - minDiff)\n    }\n    \n    return maxDiff\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string.\n\n### Signature\nfunc find_length(string: String) -> Int {",
+    "timestamp": "2025-10-29T15:16:36.272298",
+    "response_time": "5.42",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 126,
+    "solution": "import Foundation\n\nfunc sum(a: Int, b: Int) -> Int {\n    func gcd(_ x: Int, _ y: Int) -> Int {\n        if y == 0 {\n            return x\n        }\n        return gcd(y, x % y)\n    }\n    \n    let commonDivisor = gcd(a, b)\n    var sum = 0\n    \n    for i in 1...commonDivisor {\n        if commonDivisor % i == 0 {\n            sum += i\n        }\n    }\n    \n    return sum\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the sum of common divisors of two given numbers.\n\n### Signature\nfunc sum(a: Int, b: Int) -> Int {",
+    "timestamp": "2025-10-29T15:16:41.599924",
+    "response_time": "5.32",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 127,
+    "solution": "func multiply_int(x: Int, y: Int) -> Int {\n    return x * y\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to multiply two integers.\n\n### Signature\nfunc multiply_int(x: Int, y: Int) -> Int {",
+    "timestamp": "2025-10-29T15:16:43.338311",
+    "response_time": "1.73",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 128,
+    "solution": "import Foundation\n\nfunc long_words(n: Int, str: String) -> [String] {\n    return str.split(separator: \" \").compactMap { word in\n        if word.count > n {\n            return String(word)\n        }\n        return nil\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find words that are longer than n characters from a given array of words.\n\n### Signature\nfunc long_words(n: Int, str: String) -> [String] {",
+    "timestamp": "2025-10-29T15:16:46.410443",
+    "response_time": "3.07",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 129,
+    "solution": "import Foundation\n\nfunc magic_square_test(my_matrix: [[Int]]) -> Bool {\n    let n = my_matrix.count\n    \n    // Check if the matrix is square\n    for row in my_matrix {\n        if row.count != n {\n            return false\n        }\n    }\n    \n    // Calculate the sum of the first row to use as the magic sum\n    let magicSum = my_matrix[0].reduce(0, +)\n    \n    // Check the sum of each row\n    for row in my_matrix {\n        if row.reduce(0, +) != magicSum {\n            return false\n        }\n    }\n    \n    // Check the sum of each column\n    for col in 0..<n {\n        var colSum = 0\n        for row in 0..<n {\n            colSum += my_matrix[row][col]\n        }\n        if colSum != magicSum {\n            return false\n        }\n    }\n    \n    // Check the sum of the main diagonal\n    var mainDiagonalSum = 0\n    for i in 0..<n {\n        mainDiagonalSum += my_matrix[i][i]\n    }\n    if mainDiagonalSum != magicSum {\n        return false\n    }\n    \n    // Check the sum of the secondary diagonal\n    var secondaryDiagonalSum = 0\n    for i in 0..<n {\n        secondaryDiagonalSum += my_matrix[i][n - 1 - i]\n    }\n    if secondaryDiagonalSum != magicSum {\n        return false\n    }\n    \n    return true\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to calculate whether the matrix is a magic square.\n\n### Signature\nfunc magic_square_test(my_matrix: [[Int]]) -> Bool {",
+    "timestamp": "2025-10-29T15:17:00.800172",
+    "response_time": "14.39",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 130,
+    "solution": "import Foundation\n\nfunc max_occurrences(nums: [Int]) -> Int {\n    var frequencyDict = [Int: Int]()\n    \n    for num in nums {\n        frequencyDict[num, default: 0] += 1\n    }\n    \n    var maxFrequency = 0\n    var maxElement = nums[0]\n    \n    for (num, frequency) in frequencyDict {\n        if frequency > maxFrequency {\n            maxFrequency = frequency\n            maxElement = num\n        }\n    }\n    \n    return maxElement\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the item with maximum frequency in a given array.\n\n### Signature\nfunc max_occurrences(nums: [Int]) -> Int {",
+    "timestamp": "2025-10-29T15:17:06.273679",
+    "response_time": "5.47",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 131,
+    "solution": "import Foundation\n\nfunc reverse_vowels(str1: String) -> String {\n    let vowels: Set<Character> = [\"a\", \"e\", \"i\", \"o\", \"u\", \"A\", \"E\", \"I\", \"O\", \"U\"]\n    var characters = Array(str1)\n    var left = 0\n    var right = characters.count - 1\n    \n    while left < right {\n        if !vowels.contains(characters[left]) {\n            left += 1\n        } else if !vowels.contains(characters[right]) {\n            right -= 1\n        } else {\n            characters.swapAt(left, right)\n            left += 1\n            right -= 1\n        }\n    }\n    \n    return String(characters)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to reverse only the vowels of a given string (where y is not a vowel).\n\n### Signature\nfunc reverse_vowels(str1: String) -> String {",
+    "timestamp": "2025-10-29T15:17:13.850459",
+    "response_time": "7.57",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 132,
+    "solution": "import Foundation\n\nfunc tup_string(tup1: [String]) -> String {\n    return tup1.joined(separator: \", \")\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to convert an array to a string.\n\n### Signature\nfunc tup_string(tup1: [String]) -> String {",
+    "timestamp": "2025-10-29T15:17:15.916597",
+    "response_time": "2.07",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 133,
+    "solution": "import Foundation\n\nfunc sum_negativenum(nums: [Int]) -> Int {\n    return nums.filter { $0 < 0 }.reduce(0, +)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to calculate the sum of the negative numbers of a given array of numbers.\n\n### Signature\nfunc sum_negativenum(nums: [Int]) -> Int {",
+    "timestamp": "2025-10-29T15:17:18.255367",
+    "response_time": "2.33",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 135,
+    "solution": "import Foundation\n\nfunc hexagonal_num(n: Int) -> Int {\n    return n * (2 * n - 1)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the nth hexagonal number.\n\n### Signature\nfunc hexagonal_num(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:17:20.304857",
+    "response_time": "2.05",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 138,
+    "solution": "import Foundation\n\nfunc is_Sum_Of_Powers_Of_Two(n: Int) -> Bool {\n    return n > 0 && (n & (n - 1)) == 0\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether the given number can be represented as sum of non-zero powers of 2 or not.\n\n### Signature\nfunc is_Sum_Of_Powers_Of_Two(n: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:17:22.795202",
+    "response_time": "2.49",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 141,
+    "solution": "import Foundation\n\nfunc pancake_sort(nums: [Int]) -> [Int] {\n    var arr = nums\n    func flip(_ upTo: Int) {\n        arr = Array(arr[0...upTo].reversed()) + arr[(upTo + 1)...]\n    }\n    \n    for size in (1..<arr.count).reversed() {\n        var maxIndex = 0\n        for i in 0...size {\n            if arr[i] > arr[maxIndex] {\n                maxIndex = i\n            }\n        }\n        if maxIndex != size {\n            flip(maxIndex)\n            flip(size)\n        }\n    }\n    return arr\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to sort an array of elements.\n\n### Signature\nfunc pancake_sort(nums: [Int]) -> [Int] {",
+    "timestamp": "2025-10-29T15:17:29.405412",
+    "response_time": "6.61",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 142,
+    "solution": "import Foundation\n\nfunc count_samepair(list1: [Int], list2: [Int], list3: [Int]) -> Int {\n    let minLength = min(list1.count, list2.count, list3.count)\n    var count = 0\n    \n    for i in 0..<minLength {\n        if list1[i] == list2[i] && list2[i] == list3[i] {\n            count += 1\n        }\n    }\n    \n    return count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to count number items that are identical in the same position of three given arrays.\n\n### Signature\nfunc count_samepair(list1: [Int], list2: [Int], list3: [Int]) -> Int {",
+    "timestamp": "2025-10-29T15:17:34.450674",
+    "response_time": "5.04",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 143,
+    "solution": "import Foundation\n\nfunc find_lists(Input: [AnyHashable]) -> Int {\n    var count = 0\n    for element in Input {\n        if element is [AnyHashable] {\n            count += 1\n        }\n    }\n    return count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find number of arrays present in the given array.\n\n### Signature\nfunc find_lists(Input: [AnyHashable]) -> Int {",
+    "timestamp": "2025-10-29T15:17:37.516721",
+    "response_time": "3.06",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 145,
+    "solution": "import Foundation\n\nfunc max_Abs_Diff(arr: [Int]) -> Int {\n    guard !arr.isEmpty else { return 0 }\n    \n    let minElement = arr.min() ?? 0\n    let maxElement = arr.max() ?? 0\n    \n    return maxElement - minElement\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the maximum difference between any two elements in a given array.\n\n### Signature\nfunc max_Abs_Diff(arr: [Int]) -> Int {",
+    "timestamp": "2025-10-29T15:17:40.920591",
+    "response_time": "3.40",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 160,
+    "solution": "import Foundation\n\nfunc find_solution(a: Int, b: Int, n: Int) -> (Int, Int)? {\n    // Check if the greatest common divisor of a and b divides n\n    if gcd(a, b) != gcd(a, n) {\n        return nil\n    }\n    \n    // Extended Euclidean Algorithm to find x and y such that ax + by = gcd(a, b)\n    func extendedGCD(_ a: Int, _ b: Int) -> (Int, Int, Int) {\n        if a == 0 {\n            return (b, 0, 1)\n        }\n        let (g, x1, y1) = extendedGCD(b % a, a)\n        let x = y1 - (b / a) * x1\n        let y = x1\n        return (g, x, y)\n    }\n    \n    let (g, x0, y0) = extendedGCD(a, b)\n    \n    // Scale the solution to ax + by = n\n    let x = x0 * (n / g)\n    let y = y0 * (n / g)\n    \n    return (x, y)\n}\n\n// Helper function to calculate the greatest common divisor\nfunc gcd(_ a: Int, _ b: Int) -> Int {\n    var a = a\n    var b = b\n    while b != 0 {\n        let temp = b\n        b = a % b\n        a = temp\n    }\n    return a\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that returns integers x and y that satisfy ax + by = n as a tuple, or return nil if no solution exists.\n\n### Signature\nfunc find_solution(a: Int, b: Int, n: Int) -> (Int, Int)? {",
+    "timestamp": "2025-10-29T15:17:54.990743",
+    "response_time": "14.06",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 161,
+    "solution": "import Foundation\n\nfunc remove_elements(list1: [Int], list2: [Int]) -> [Int] {\n    let set2 = Set(list2)\n    return list1.filter { !set2.contains($0) }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to remove all elements from a given array present in another array.\n\n### Signature\nfunc remove_elements(list1: [Int], list2: [Int]) -> [Int] {",
+    "timestamp": "2025-10-29T15:17:57.719709",
+    "response_time": "2.73",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 162,
+    "solution": "func sum_series(n: Int) -> Int {\n    var sum = 0\n    for i in 0...n/2 {\n        sum += n - 2 * i\n    }\n    return sum\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to calculate the sum (n - 2*i) from i=0 to n // 2, for instance n + (n-2) + (n-4)... (until n-x =< 0).\n\n### Signature\nfunc sum_series(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:18:00.547881",
+    "response_time": "2.82",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 164,
+    "solution": "import Foundation\n\nfunc are_equivalent(num1: Int, num2: Int) -> Bool {\n    func sumOfDivisors(_ num: Int) -> Int {\n        var sum = 0\n        for i in 1...num {\n            if num % i == 0 {\n                sum += i\n            }\n        }\n        return sum\n    }\n    \n    return sumOfDivisors(num1) == sumOfDivisors(num2)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to determine if the sum of the divisors of two integers are the same.\n\n### Signature\nfunc are_equivalent(num1: Int, num2: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:18:05.154093",
+    "response_time": "4.60",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 165,
+    "solution": "import Foundation\n\nfunc count_char_position(str1: String) -> Int {\n    let alphabet = \"abcdefghijklmnopqrstuvwxyz\"\n    var count = 0\n    \n    for (index, char) in str1.enumerated() {\n        if let charIndex = alphabet.firstIndex(of: char.lowercased()) {\n            if index == charIndex.unicodeScalars.distance(to: alphabet.startIndex) {\n                count += 1\n            }\n        }\n    }\n    \n    return count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to count the number of characters in a string that occur at the same position in the string as in the English alphabet (case insensitive).\n\n### Signature\nfunc count_char_position(str1: String) -> Int {",
+    "timestamp": "2025-10-29T15:18:09.919320",
+    "response_time": "4.76",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 166,
+    "solution": "import Foundation\n\nfunc find_even_pair(A: [Int]) -> Int {\n    var evenCount = 0\n    var oddCount = 0\n    \n    for number in A {\n        if number % 2 == 0 {\n            evenCount += 1\n        } else {\n            oddCount += 1\n        }\n    }\n    \n    // Two even numbers XOR to an even number\n    // Two odd numbers XOR to an even number\n    let evenPairs = evenCount * (evenCount - 1) / 2\n    let oddPairs = oddCount * (oddCount - 1) / 2\n    \n    return evenPairs + oddPairs\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that counts the number of pairs of integers in an array that xor to an even number.\n\n### Signature\nfunc find_even_pair(A: [Int]) -> Int {",
+    "timestamp": "2025-10-29T15:18:16.624036",
+    "response_time": "6.70",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 167,
+    "solution": "import Foundation\n\nfunc next_power_of_2(n: Int) -> Int {\n    if n <= 1 {\n        return 1\n    }\n    var power = 1\n    while power < n {\n        power *= 2\n    }\n    return power\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the smallest power of 2 greater than or equal to n.\n\n### Signature\nfunc next_power_of_2(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:18:19.593149",
+    "response_time": "2.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 168,
+    "solution": "func frequency(a: [Int], x: Int) -> Int {\n    return a.filter { $0 == x }.count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to count the number of occurrences of a number in a given array.\n\n### Signature\nfunc frequency(a: [Int], x: Int) -> Int {",
+    "timestamp": "2025-10-29T15:18:21.641241",
+    "response_time": "2.05",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 170,
+    "solution": "func sum_range_list(list1: [Int], m: Int, n: Int) -> Int {\n    guard m >= 0, n < list1.count, m <= n else {\n        return 0\n    }\n    return list1[m...n].reduce(0, +)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the sum of numbers in an array within a range specified by two indices.\n\n### Signature\nfunc sum_range_list(list1: [Int], m: Int, n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:18:25.031291",
+    "response_time": "3.39",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 171,
+    "solution": "func perimeter_pentagon(a: Int) -> Int {\n    return 5 * a\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the perimeter of a regular pentagon from the length of its sides.\n\n### Signature\nfunc perimeter_pentagon(a: Int) -> Int {",
+    "timestamp": "2025-10-29T15:18:26.762771",
+    "response_time": "1.73",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 172,
+    "solution": "import Foundation\n\nfunc count_occurance(s: String) -> Int {\n    let target = \"std\"\n    var count = 0\n    var index = s.startIndex\n    \n    while let range = s.range(of: target, range: index..<s.endIndex) {\n        count += 1\n        index = range.upperBound\n    }\n    \n    return count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to count the number of occurence of the string 'std' in a given string.\n\n### Signature\nfunc count_occurance(s: String) -> Int {",
+    "timestamp": "2025-10-29T15:18:30.837520",
+    "response_time": "4.07",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 222,
+    "solution": "import Foundation\n\nfunc check_type(test_tuple: AnyHashable) -> Bool {\n    guard let tuple = test_tuple as? (AnyHashable, AnyHashable) else {\n        return false\n    }\n    \n    let firstType = type(of: tuple.0)\n    let secondType = type(of: tuple.1)\n    \n    return firstType == secondType\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to check if all the elements in tuple have same data type or not.\n\n### Signature\nfunc check_type(test_tuple: AnyHashable) -> Bool {",
+    "timestamp": "2025-10-29T15:18:34.717762",
+    "response_time": "3.88",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 223,
+    "solution": "import Foundation\n\nfunc is_majority(arr: [Int], n: Int, x: Int) -> Bool {\n    // Find the first occurrence of x in the array\n    if let firstIndex = arr.firstIndex(of: x) {\n        // Calculate the index of the majority element if it exists\n        let majorityIndex = firstIndex + n / 2\n        \n        // Check if the element at majorityIndex is x\n        if majorityIndex < n && arr[majorityIndex] == x {\n            return true\n        }\n    }\n    return false\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in a sorted array, its length (n), and an element and returns whether the element is the majority element in the given sorted array. (The majority element is the element that occurs more than n/2 times.)\n\n### Signature\nfunc is_majority(arr: [Int], n: Int, x: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:18:40.484231",
+    "response_time": "5.77",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 224,
+    "solution": "import Foundation\n\nfunc count_Set_Bits(n: Int) -> Int {\n    var count = 0\n    var number = n\n    while number > 0 {\n        count += number & 1\n        number >>= 1\n    }\n    return count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to count the number of set bits (binary digits with value 1) in a given number.\n\n### Signature\nfunc count_Set_Bits(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:18:43.766536",
+    "response_time": "3.28",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 226,
+    "solution": "import Foundation\n\nfunc odd_values_string(str: String) -> String {\n    var result = \"\"\n    for (index, character) in str.enumerated() {\n        if index % 2 == 0 {\n            result.append(character)\n        }\n    }\n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to remove the characters which have odd index values of a given string.\n\n### Signature\nfunc odd_values_string(str: String) -> String {",
+    "timestamp": "2025-10-29T15:18:47.039819",
+    "response_time": "3.27",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 227,
+    "solution": "func min_of_three(a: Int, b: Int, c: Int) -> Int {\n    return min(a, min(b, c))\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find minimum of three numbers.\n\n### Signature\nfunc min_of_three(a: Int, b: Int, c: Int) -> Int {",
+    "timestamp": "2025-10-29T15:18:49.085639",
+    "response_time": "2.04",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 228,
+    "solution": "import Foundation\n\nfunc all_Bits_Set_In_The_Given_Range(n: Int, l: Int, r: Int) -> Bool {\n    // Create a mask with bits set in the range [l, r]\n    let mask = ((1 << (r - l + 1)) - 1) << (l - 1)\n    \n    // Apply the mask to n\n    let maskedValue = n & mask\n    \n    // Check if all bits in the range are set\n    return maskedValue == mask\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether all the bits are unset in the given range or not.\n\n### Signature\nfunc all_Bits_Set_In_The_Given_Range(n: Int, l: Int, r: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:18:54.612571",
+    "response_time": "5.52",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 229,
+    "solution": "import Foundation\n\nfunc re_arrange_array(arr: [Int], n: Int) -> [Int] {\n    var negativeElements: [Int] = []\n    var positiveElements: [Int] = []\n    \n    for i in 0..<n {\n        if arr[i] < 0 {\n            negativeElements.append(arr[i])\n        } else {\n            positiveElements.append(arr[i])\n        }\n    }\n    \n    return negativeElements + positiveElements\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and an integer n, and re-arranges the first n elements of the given array so that all negative elements appear before positive ones, and where the relative order among negative and positive elements is preserved.\n\n### Signature\nfunc re_arrange_array(arr: [Int], n: Int) -> [Int] {",
+    "timestamp": "2025-10-29T15:18:59.350893",
+    "response_time": "4.74",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 230,
+    "solution": "import Foundation\n\nfunc replace_blank(str1: String, char: String) -> String {\n    return str1.replacingOccurrences(of: \" \", with: char)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in a string and character, replaces blank spaces in the string with the character, and returns the string.\n\n### Signature\nfunc replace_blank(str1: String, char: String) -> String {",
+    "timestamp": "2025-10-29T15:19:01.579579",
+    "response_time": "2.22",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 234,
+    "solution": "func volume_cube(l: Int) -> Int {\n    return l * l * l\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the volume of a cube given its side length.\n\n### Signature\nfunc volume_cube(l: Int) -> Int {",
+    "timestamp": "2025-10-29T15:19:03.162490",
+    "response_time": "1.58",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 237,
+    "solution": "import Foundation\n\nfunc check_occurences(test_list: [(Int, Int)]) -> [(Int, Int) : Int] {\n    var occurrences: [(Int, Int) : Int] = [:]\n    \n    for tuple in test_list {\n        occurrences[tuple, default: 0] += 1\n    }\n    \n    return occurrences\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in an array of tuples and returns a dictionary mapping each unique tuple to the number of times it occurs in the array.\n\n### Signature\nfunc check_occurences(test_list: [(Int, Int)]) -> [(Int, Int) : Int] {",
+    "timestamp": "2025-10-29T15:19:07.005248",
+    "response_time": "3.84",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 238,
+    "solution": "import Foundation\n\nfunc number_of_substrings(str: String) -> Int {\n    let n = str.count\n    return n * (n + 1) / 2\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to count the number of non-empty substrings of a given string.\n\n### Signature\nfunc number_of_substrings(str: String) -> Int {",
+    "timestamp": "2025-10-29T15:19:09.333382",
+    "response_time": "2.32",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 239,
+    "solution": "import Foundation\n\nfunc get_total_number_of_sequences(m: Int, n: Int) -> Int {\n    // Helper function to count sequences recursively\n    func countSequences(current: Int, length: Int) -> Int {\n        if length == n {\n            return 1\n        }\n        var count = 0\n        for next in stride(from: current * 2, through: m, by: 1) {\n            count += countSequences(current: next, length: length + 1)\n        }\n        return count\n    }\n    \n    var total = 0\n    for start in 1...m {\n        total += countSequences(current: start, length: 1)\n    }\n    return total\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in positive integers m and n and finds the number of possible sequences of length n, such that each element is a positive integer and is greater than or equal to twice the previous element but less than or equal to m.\n\n### Signature\nfunc get_total_number_of_sequences(m: Int, n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:19:16.652301",
+    "response_time": "7.31",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 240,
+    "solution": "import Foundation\n\nfunc replace_list(list1: [AnyHashable], list2: [AnyHashable]) -> [AnyHashable] {\n    guard !list1.isEmpty else {\n        return list2\n    }\n    \n    var result = list1\n    result.removeLast()\n    result.append(contentsOf: list2)\n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in two arrays and replaces the last element of the first array with the elements of the second array.\n\n### Signature\nfunc replace_list(list1: [AnyHashable], list2: [AnyHashable]) -> [AnyHashable] {",
+    "timestamp": "2025-10-29T15:19:20.453746",
+    "response_time": "3.80",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 242,
+    "solution": "func count_charac(str1: String) -> Int {\n    return str1.count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to count the total number of characters in a string.\n\n### Signature\nfunc count_charac(str1: String) -> Int {",
+    "timestamp": "2025-10-29T15:19:22.073346",
+    "response_time": "1.61",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 244,
+    "solution": "import Foundation\n\nfunc next_Perfect_Square(N: Int) -> Int {\n    let root = Int(sqrt(Double(N)))\n    let nextRoot = root + 1\n    return nextRoot * nextRoot\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the next perfect square greater than a given number.\n\n### Signature\nfunc next_Perfect_Square(N: Int) -> Int {",
+    "timestamp": "2025-10-29T15:19:24.671262",
+    "response_time": "2.59",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 245,
+    "solution": "import Foundation\n\nfunc max_sum(arr: [Int]) -> Int {\n    let n = arr.count\n    if n == 0 { return 0 }\n    \n    var inc = Array(repeating: 0, count: n)\n    var dec = Array(repeating: 0, count: n)\n    \n    // Fill inc[] such that inc[i] stores the maximum sum of increasing subsequence ending with arr[i]\n    for i in 0..<n {\n        inc[i] = arr[i]\n        for j in 0..<i {\n            if arr[i] > arr[j] && inc[i] < inc[j] + arr[i] {\n                inc[i] = inc[j] + arr[i]\n            }\n        }\n    }\n    \n    // Fill dec[] such that dec[i] stores the maximum sum of decreasing subsequence starting with arr[i]\n    for i in stride(from: n-1, through: 0, by: -1) {\n        dec[i] = arr[i]\n        for j in stride(from: n-1, through: i+1, by: -1) {\n            if arr[i] > arr[j] && dec[i] < dec[j] + arr[i] {\n                dec[i] = dec[j] + arr[i]\n            }\n        }\n    }\n    \n    // Find the maximum sum of bitonic subsequence\n    var maxSum = 0\n    for i in 0..<n {\n        maxSum = max(maxSum, inc[i] + dec[i] - arr[i])\n    }\n    \n    return maxSum\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.\n\n### Signature\nfunc max_sum(arr: [Int]) -> Int {",
+    "timestamp": "2025-10-29T15:19:39.465806",
+    "response_time": "14.79",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 247,
+    "solution": "import Foundation\n\nfunc lps(str: String) -> Int {\n    let n = str.count\n    guard n > 0 else { return 0 }\n    \n    var dp = Array(repeating: Array(repeating: 0, count: n), count: n)\n    \n    for i in 0..<n {\n        dp[i][i] = 1\n    }\n    \n    for cl in 2...n {\n        for i in 0..<(n - cl + 1) {\n            let j = i + cl - 1\n            if str[str.index(str.startIndex, offsetBy: i)] == str[str.index(str.startIndex, offsetBy: j)] {\n                dp[i][j] = dp[i + 1][j - 1] + 2\n            } else {\n                dp[i][j] = max(dp[i][j - 1], dp[i + 1][j])\n            }\n        }\n    }\n    \n    return dp[0][n - 1]\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the length of the longest palindromic subsequence in the given string.\n\n### Signature\nfunc lps(str: String) -> Int {",
+    "timestamp": "2025-10-29T15:19:49.090310",
+    "response_time": "9.62",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 249,
+    "solution": "import Foundation\n\nfunc intersection_array(array_nums1: [Int], array_nums2: [Int]) -> [Int] {\n    let set1 = Set(array_nums1)\n    let set2 = Set(array_nums2)\n    return Array(set1.intersection(set2))\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the intersection of two arrays.\n\n### Signature\nfunc intersection_array(array_nums1: [Int], array_nums2: [Int]) -> [Int] {",
+    "timestamp": "2025-10-29T15:19:52.202574",
+    "response_time": "3.11",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 250,
+    "solution": "func count_X(tup: [Int], x: Int) -> Int {\n    return tup.filter { $0 == x }.count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function that takes in a tuple and an element and counts the occcurences of the element in the array.\n\n### Signature\nfunc count_X(tup: [Int], x: Int) -> Int {",
+    "timestamp": "2025-10-29T15:19:54.237713",
+    "response_time": "2.03",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 251,
+    "solution": "import Foundation\n\nfunc insert_element(list: [String], element: String) -> [String] {\n    var result: [String] = []\n    for item in list {\n        result.append(element)\n        result.append(item)\n    }\n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and an element and inserts the element before each element in the array, and returns the resulting array.\n\n### Signature\nfunc insert_element(list: [String], element: String) -> [String] {",
+    "timestamp": "2025-10-29T15:19:57.209921",
+    "response_time": "2.97",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 252,
+    "solution": "import Foundation\n\nfunc convert(numbers: Int) -> (Double, Double) {\n    let real = Double(numbers)\n    let imaginary = 0.0\n    let magnitude = sqrt(real * real + imaginary * imaginary)\n    let angle = atan2(imaginary, real)\n    return (magnitude, angle)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to convert complex numbers to polar coordinates.\n\n### Signature\nfunc convert(numbers: Int) -> (Double, Double) {",
+    "timestamp": "2025-10-29T15:20:00.760742",
+    "response_time": "3.55",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 253,
+    "solution": "import Foundation\n\nenum Value: Equatable, Hashable {\n    case intValue(Int)\n    case stringValue(String)\n    case doubleValue(Double)\n}\n\nfunc count_integer(list1: [Value]) -> Int {\n    return list1.filter { $0 is Value.intValue }.count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nenum Value: Equatable, Hashable {\n    case intValue(Int)\n    case stringValue(String)\n    case doubleValue(Double)\n}\n/// Write a swiftthon function that returns the number of integer elements in a given array.\n\n### Signature\nfunc count_integer(list1: [Value]) -> Int {",
+    "timestamp": "2025-10-29T15:20:04.051169",
+    "response_time": "3.29",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 255,
+    "solution": "import Foundation\n\nfunc combinations_colors(l: [String], n: Int) -> [[String]] {\n    var result: [[String]] = []\n    \n    func backtrack(start: Int, currentCombination: [String]) {\n        if currentCombination.count == n {\n            result.append(currentCombination)\n            return\n        }\n        \n        for i in start..<l.count {\n            let newCombination = currentCombination + [l[i]]\n            backtrack(start: i, currentCombination: newCombination)\n        }\n    }\n    \n    backtrack(start: 0, currentCombination: [])\n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and length n, and generates all combinations (with repetition) of the elements of the array and returns an array with an array for each combination.\n\n### Signature\nfunc combinations_colors(l: [String], n: Int) -> [[String]] {",
+    "timestamp": "2025-10-29T15:20:10.292869",
+    "response_time": "6.24",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 256,
+    "solution": "import Foundation\n\nfunc count_Primes_nums(n: Int) -> Int {\n    if n <= 2 {\n        return 0\n    }\n    \n    var isPrime = [Bool](repeating: true, count: n)\n    isPrime[0] = false\n    isPrime[1] = false\n    \n    for i in 2..<n {\n        if isPrime[i] {\n            for j in stride(from: i * i, to: n, by: i) {\n                isPrime[j] = false\n            }\n        }\n    }\n    \n    return isPrime.filter { $0 }.count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function that takes in a non-negative number and returns the number of prime numbers less than the given non-negative number.\n\n### Signature\nfunc count_Primes_nums(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:20:16.328702",
+    "response_time": "6.03",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 257,
+    "solution": "func swap_numbers(a: Int, b: Int) -> [Int] {\n    return [b, a]\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in two numbers and returns an array with the second number and then the first number.\n\n### Signature\nfunc swap_numbers(a: Int, b: Int) -> [Int] {",
+    "timestamp": "2025-10-29T15:20:18.153006",
+    "response_time": "1.82",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 259,
+    "solution": "import Foundation\n\nfunc maximize_elements(test_tup1: [[Int]], test_tup2: [[Int]]) -> [[Int]] {\n    var result: [[Int]] = []\n    \n    for (array1, array2) in zip(test_tup1, test_tup2) {\n        var maxArray: [Int] = []\n        for (element1, element2) in zip(array1, array2) {\n            maxArray.append(max(element1, element2))\n        }\n        result.append(maxArray)\n    }\n    \n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to maximize the given two arrays.\n\n### Signature\nfunc maximize_elements(test_tup1: [[Int]], test_tup2: [[Int]]) -> [[Int]] {",
+    "timestamp": "2025-10-29T15:20:23.804335",
+    "response_time": "5.65",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 260,
+    "solution": "import Foundation\n\nfunc newman_prime(n: Int) -> Int {\n    // Helper function to check if a number is prime\n    func isPrime(_ num: Int) -> Bool {\n        if num <= 1 { return false }\n        if num <= 3 { return true }\n        if num % 2 == 0 || num % 3 == 0 { return false }\n        var i = 5\n        while i * i <= num {\n            if num % i == 0 || num % (i + 2) == 0 { return false }\n            i += 6\n        }\n        return true\n    }\n    \n    // Helper function to calculate the nth Newman-Shanks-Williams prime\n    func nswPrime(_ n: Int) -> Int {\n        if n == 0 { return 2 }\n        if n == 1 { return 3 }\n        var a = 2\n        var b = 3\n        for _ in 2...n {\n            let temp = b\n            b = 2 * b + a\n            a = temp\n        }\n        return b\n    }\n    \n    var count = 0\n    var i = 0\n    while true {\n        let candidate = nswPrime(i)\n        if isPrime(candidate) {\n            count += 1\n            if count == n {\n                return candidate\n            }\n        }\n        i += 1\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the nth newman\u2013shanks\u2013williams prime number.\n\n### Signature\nfunc newman_prime(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:20:37.127065",
+    "response_time": "13.32",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 261,
+    "solution": "import Foundation\n\nfunc division_elements(test_tup1: (Int, Int, Int, Int), test_tup2: (Int, Int, Int, Int)) -> (Int, Int, Int, Int) {\n    return (test_tup1.0 / test_tup2.0, test_tup1.1 / test_tup2.1, test_tup1.2 / test_tup2.2, test_tup1.3 / test_tup2.3)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in two tuples and performs mathematical division operation element-wise across the given tuples.\n\n### Signature\nfunc division_elements(test_tup1: (Int, Int, Int, Int), test_tup2: (Int, Int, Int, Int)) -> (Int, Int, Int, Int) {",
+    "timestamp": "2025-10-29T15:20:42.371601",
+    "response_time": "5.24",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 262,
+    "solution": "import Foundation\n\nfunc split_two_parts(list1: [AnyHashable], L: Int) -> AnyHashable {\n    let firstPart = Array(list1.prefix(L))\n    let secondPart = Array(list1.dropFirst(L))\n    return (firstPart, secondPart)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and an integer L and splits the given array into two parts where the length of the first part of the array is L, and returns the resulting arrays in a tuple.\n\n### Signature\nfunc split_two_parts(list1: [AnyHashable], L: Int) -> AnyHashable {",
+    "timestamp": "2025-10-29T15:20:45.615250",
+    "response_time": "3.24",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 264,
+    "solution": "import Foundation\n\nfunc dog_age(h_age: Int) -> Int {\n    if h_age <= 0 {\n        return 0\n    } else if h_age == 1 {\n        return 15\n    } else if h_age == 2 {\n        return 24\n    } else {\n        return 24 + (h_age - 2) * 4\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to calculate a dog's age in dog's years.\n\n### Signature\nfunc dog_age(h_age: Int) -> Int {",
+    "timestamp": "2025-10-29T15:20:50.018512",
+    "response_time": "4.40",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 265,
+    "solution": "import Foundation\n\nfunc list_split(S: [AnyHashable], step: Int) -> [[AnyHashable]] {\n    var result: [[AnyHashable]] = []\n    for i in stride(from: 0, to: S.count, by: step) {\n        let end = min(i + step, S.count)\n        result.append(Array(S[i..<end]))\n    }\n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and an integer n and splits an array for every nth element, returning an array of the resulting arrays.\n\n### Signature\nfunc list_split(S: [AnyHashable], step: Int) -> [[AnyHashable]] {",
+    "timestamp": "2025-10-29T15:20:54.346387",
+    "response_time": "4.32",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 266,
+    "solution": "func lateralsurface_cube(l: Int) -> Int {\n    return 4 * l * l\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the lateral surface area of a cube given its side length.\n\n### Signature\nfunc lateralsurface_cube(l: Int) -> Int {",
+    "timestamp": "2025-10-29T15:20:56.058419",
+    "response_time": "1.71",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 267,
+    "solution": "import Foundation\n\nfunc square_Sum(n: Int) -> Int {\n    var sum = 0\n    for i in 0..<n {\n        let oddNumber = 2 * i + 1\n        sum += oddNumber * oddNumber\n    }\n    return sum\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function that takes in an integer n and returns the sum of the squares of the first n odd natural numbers.\n\n### Signature\nfunc square_Sum(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:20:59.395115",
+    "response_time": "3.33",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 268,
+    "solution": "import Foundation\n\nfunc find_star_num(n: Int) -> Int {\n    return n * (6 * n - 5)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the n'th star number.\n\n### Signature\nfunc find_star_num(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:21:01.334773",
+    "response_time": "1.93",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 269,
+    "solution": "import Foundation\n\nfunc ascii_value(k: String) -> Int {\n    if let character = k.first {\n        return Int(character.asciiValue ?? 0)\n    }\n    return 0\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the ascii value of a character.\n\n### Signature\nfunc ascii_value(k: String) -> Int {",
+    "timestamp": "2025-10-29T15:21:03.840222",
+    "response_time": "2.50",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 270,
+    "solution": "import Foundation\n\nfunc sum_even_and_even_index(arr: [Int]) -> Int {\n    var sum = 0\n    for (index, value) in arr.enumerated() {\n        if index % 2 == 0 && value % 2 == 0 {\n            sum += value\n        }\n    }\n    return sum\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the sum of even numbers at even positions of an array.\n\n### Signature\nfunc sum_even_and_even_index(arr: [Int]) -> Int {",
+    "timestamp": "2025-10-29T15:21:07.520916",
+    "response_time": "3.68",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 271,
+    "solution": "import Foundation\n\nfunc even_Power_Sum(n: Int) -> Int {\n    var sum = 0\n    var count = 0\n    var number = 2\n    \n    while count < n {\n        sum += Int(pow(Double(number), 5))\n        count += 1\n        number += 2\n    }\n    \n    return sum\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function that takes in an integer n and finds the sum of the first n even natural numbers that are raised to the fifth power.\n\n### Signature\nfunc even_Power_Sum(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:21:11.522345",
+    "response_time": "4.00",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 272,
+    "solution": "func rear_extract(test_list: [(Int, String, Int)]) -> [Int] {\n    return test_list.map { $0.2 }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in an array of tuples and returns an array containing the rear element of each tuple.\n\n### Signature\nfunc rear_extract(test_list: [(Int, String, Int)]) -> [Int] {",
+    "timestamp": "2025-10-29T15:21:13.671765",
+    "response_time": "2.14",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 273,
+    "solution": "func substract_elements(test_tup1: (Int, Int, Int), test_tup2: (Int, Int, Int)) -> (Int, Int, Int) {\n    return (test_tup1.0 - test_tup2.0, test_tup1.1 - test_tup2.1, test_tup1.2 - test_tup2.2)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in two tuples and subtracts the elements of the first tuple by the elements of the second tuple with the same index.\n\n### Signature\nfunc substract_elements(test_tup1: (Int, Int, Int), test_tup2: (Int, Int, Int)) -> (Int, Int, Int) {",
+    "timestamp": "2025-10-29T15:21:17.975471",
+    "response_time": "4.30",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 274,
+    "solution": "import Foundation\n\nfunc even_binomial_Coeff_Sum(n: Int) -> Int {\n    var sum = 0\n    for i in stride(from: 0, through: n, by: 2) {\n        sum += binomialCoefficient(n: n, k: i)\n    }\n    return sum\n}\n\nfunc binomialCoefficient(n: Int, k: Int) -> Int {\n    if k > n {\n        return 0\n    }\n    if k == 0 || k == n {\n        return 1\n    }\n    var result = 1\n    for i in 1...k {\n        result *= (n - i + 1)\n        result /= i\n    }\n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function that takes in a positive integer n and finds the sum of even index binomial coefficients.\n\n### Signature\nfunc even_binomial_Coeff_Sum(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:21:25.215453",
+    "response_time": "7.24",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 277,
+    "solution": "import Foundation\n\nfunc dict_filter(dict: [String : Int], n: Int) -> [String : Int] {\n    return dict.filter { $0.value >= n }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in a dictionary and integer n and filters the dictionary to only include entries with values greater than or equal to n.\n\n### Signature\nfunc dict_filter(dict: [String : Int], n: Int) -> [String : Int] {",
+    "timestamp": "2025-10-29T15:21:27.532099",
+    "response_time": "2.31",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 278,
+    "solution": "import Foundation\n\nfunc count_first_elements(test_tup: [Result<Int, (Int, Int)>]) -> Int {\n    var count = 0\n    for element in test_tup {\n        if case .success(_) = element {\n            count += 1\n        } else {\n            break\n        }\n    }\n    return count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nextension (Int, Int): Error {}\n/// Write a function to find the number of elements that occurs before the array element in the given tuple.\n\n### Signature\nfunc count_first_elements(test_tup: [Result<Int, (Int, Int)>]) -> Int {",
+    "timestamp": "2025-10-29T15:21:31.387735",
+    "response_time": "3.85",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 279,
+    "solution": "import Foundation\n\nfunc is_num_decagonal(n: Int) -> Int {\n    if n <= 0 {\n        return 0\n    }\n    return 4 * n * n - 3 * n\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the nth decagonal number.\n\n### Signature\nfunc is_num_decagonal(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:21:34.049893",
+    "response_time": "2.66",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 280,
+    "solution": "func sequential_search(dlist: [Int], item: Int) -> (Bool, Int) {\n    for (index, value) in dlist.enumerated() {\n        if value == item {\n            return (true, index)\n        }\n    }\n    return (false, -1)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and element and returns a tuple containing a boolean that indicates if the element is in the array and the index position of the element (or -1 if the element is not found).\n\n### Signature\nfunc sequential_search(dlist: [Int], item: Int) -> (Bool, Int) {",
+    "timestamp": "2025-10-29T15:21:37.739155",
+    "response_time": "3.67",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 281,
+    "solution": "import Foundation\n\nfunc all_unique(test_list: [Int]) -> Bool {\n    var seen = Set<Int>()\n    for element in test_list {\n        if seen.contains(element) {\n            return false\n        }\n        seen.insert(element)\n    }\n    return true\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check if the elements of a given array are unique or not.\n\n### Signature\nfunc all_unique(test_list: [Int]) -> Bool {",
+    "timestamp": "2025-10-29T15:21:40.782182",
+    "response_time": "3.04",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 282,
+    "solution": "import Foundation\n\nfunc sub_list(nums1: [Int], nums2: [Int]) -> [Int] {\n    guard nums1.count == nums2.count else {\n        fatalError(\"Arrays must be of the same length\")\n    }\n    \n    return zip(nums1, nums2).map { $0 - $1 }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to subtract two arrays element-wise.\n\n### Signature\nfunc sub_list(nums1: [Int], nums2: [Int]) -> [Int] {",
+    "timestamp": "2025-10-29T15:21:44.495751",
+    "response_time": "3.71",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 283,
+    "solution": "import Foundation\n\nfunc validate(n: Int) -> Bool {\n    let digits = String(abs(n)).compactMap { $0.wholeNumberValue }\n    let digitFrequency = Dictionary(grouping: digits, by: { $0 }).mapValues { $0.count }\n    \n    for (digit, frequency) in digitFrequency {\n        if frequency > digit {\n            return false\n        }\n    }\n    \n    return true\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function takes in an integer and check whether the frequency of each digit in the integer is less than or equal to the digit itself.\n\n### Signature\nfunc validate(n: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:21:48.999749",
+    "response_time": "4.50",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 284,
+    "solution": "import Foundation\n\nfunc check_element(list: [AnyHashable], element: AnyHashable) -> Bool {\n    return list.allSatisfy { $0 == element }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes in an array and element and checks whether all items in the array are equal to the given element.\n\n### Signature\nfunc check_element(list: [AnyHashable], element: AnyHashable) -> Bool {",
+    "timestamp": "2025-10-29T15:21:51.458385",
+    "response_time": "2.45",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 285,
+    "solution": "import Foundation\n\nfunc text_match_two_three(text: String) -> Bool {\n    let pattern = \"ab{2,3}\"\n    let regex = try! NSRegularExpression(pattern: pattern)\n    let range = NSRange(location: 0, length: text.utf16.count)\n    return regex.firstMatch(in: text, options: [], range: range) != nil\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that checks whether a string contains the 'a' character followed by two or three 'b' characters.\n\n### Signature\nfunc text_match_two_three(text: String) -> Bool {",
+    "timestamp": "2025-10-29T15:21:55.230181",
+    "response_time": "3.77",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 286,
+    "solution": "import Foundation\n\nfunc max_sub_array_sum_repeated(a: [Int], n: Int, k: Int) -> Int {\n    func kadane(_ arr: [Int]) -> Int {\n        var maxEndingHere = arr[0]\n        var maxSoFar = arr[0]\n        for i in 1..<arr.count {\n            maxEndingHere = max(arr[i], maxEndingHere + arr[i])\n            maxSoFar = max(maxSoFar, maxEndingHere)\n        }\n        return maxSoFar\n    }\n    \n    if k == 1 {\n        return kadane(a)\n    }\n    \n    let maxSingle = kadane(a)\n    var maxPrefixSum = a[0]\n    var maxSuffixSum = a[n - 1]\n    var totalSum = a.reduce(0, +)\n    \n    for i in 1..<n {\n        maxPrefixSum = max(maxPrefixSum, maxPrefixSum + a[i])\n    }\n    \n    for i in (0..<n - 1).reversed() {\n        maxSuffixSum = max(maxSuffixSum, maxSuffixSum + a[i])\n    }\n    \n    if totalSum > 0 {\n        return max(maxSingle, maxPrefixSum + maxSuffixSum + (k - 2) * totalSum)\n    } else {\n        return max(maxSingle, maxPrefixSum + maxSuffixSum)\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the largest sum of a contiguous array in the modified array which is formed by repeating the given array k times.\n\n### Signature\nfunc max_sub_array_sum_repeated(a: [Int], n: Int, k: Int) -> Int {",
+    "timestamp": "2025-10-29T15:22:08.083092",
+    "response_time": "12.85",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 287,
+    "solution": "import Foundation\n\nfunc square_Sum(n: Int) -> Int {\n    var sum = 0\n    for i in 1...n {\n        let evenNumber = 2 * i\n        sum += evenNumber * evenNumber\n    }\n    return sum\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function takes in an integer n and returns the sum of squares of first n even natural numbers.\n\n### Signature\nfunc square_Sum(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:22:11.220649",
+    "response_time": "3.14",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 290,
+    "solution": "import Foundation\n\nfunc max_length(list1: [[Int]]) -> (Int, [Int]) {\n    var maxLength = 0\n    var maxArray: [Int] = []\n    \n    for array in list1 {\n        if array.count > maxLength {\n            maxLength = array.count\n            maxArray = array\n        }\n    }\n    \n    return (maxLength, maxArray)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the array of maximum length in an array of arrays.\n\n### Signature\nfunc max_length(list1: [[Int]]) -> (Int, [Int]) {",
+    "timestamp": "2025-10-29T15:22:15.325249",
+    "response_time": "4.10",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 291,
+    "solution": "import Foundation\n\nfunc count_no_of_ways(n: Int, k: Int) -> Int {\n    if n == 0 {\n        return 0\n    }\n    if n == 1 {\n        return k\n    }\n    \n    var same = 0\n    var diff = k\n    \n    for i in 2...n {\n        let newDiff = (same + diff) * (k - 1)\n        same = diff\n        diff = newDiff\n    }\n    \n    return same + diff\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find out the number of ways of painting the fence such that at most 2 adjacent posts have the same color for the given fence with n posts and k colors.\n\n### Signature\nfunc count_no_of_ways(n: Int, k: Int) -> Int {",
+    "timestamp": "2025-10-29T15:22:20.855083",
+    "response_time": "5.52",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 292,
+    "solution": "import Foundation\n\nfunc find(n: Int, m: Int) -> Int {\n    return n / m\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find quotient of two numbers (rounded down to the nearest integer).\n\n### Signature\nfunc find(n: Int, m: Int) -> Int {",
+    "timestamp": "2025-10-29T15:22:22.604891",
+    "response_time": "1.75",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 293,
+    "solution": "import Foundation\n\nfunc otherside_rightangle(w: Int, h: Int) -> Double {\n    let wSquared = Double(w * w)\n    let hSquared = Double(h * h)\n    let hypotenuseSquared = wSquared + hSquared\n    return sqrt(hypotenuseSquared)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the third side of a right angled triangle.\n\n### Signature\nfunc otherside_rightangle(w: Int, h: Int) -> Double {",
+    "timestamp": "2025-10-29T15:22:26.068199",
+    "response_time": "3.46",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 294,
+    "solution": "import Foundation\n\nfunc max_val(listval: [Result<String, Int>]) -> Int {\n    var maxValue: Int? = nil\n    \n    for item in listval {\n        switch item {\n        case .success(let intValue):\n            if let currentMax = maxValue {\n                maxValue = max(currentMax, intValue)\n            } else {\n                maxValue = intValue\n            }\n        case .failure(let error):\n            // Handle the error if needed\n            print(\"Error: \\(error)\")\n        }\n    }\n    \n    if let result = maxValue {\n        return result\n    } else {\n        // Handle the case where there are no valid integers in the list\n        throw Int(\"No valid integers in the list\")\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nextension Int: Error {}\n/// Write a function to find the maximum value in a given heterogeneous array.\n\n### Signature\nfunc max_val(listval: [Result<String, Int>]) -> Int {",
+    "timestamp": "2025-10-29T15:22:32.865343",
+    "response_time": "6.79",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 295,
+    "solution": "import Foundation\n\nfunc sum_div(number: Int) -> Int {\n    var sum = 0\n    for i in 1...number {\n        if number % i == 0 {\n            sum += i\n        }\n    }\n    return sum\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to return the sum of all divisors of a number.\n\n### Signature\nfunc sum_div(number: Int) -> Int {",
+    "timestamp": "2025-10-29T15:22:35.899092",
+    "response_time": "3.03",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 296,
+    "solution": "import Foundation\n\nfunc get_Inv_Count(arr: [Int]) -> Int {\n    var count = 0\n    for i in 0..<arr.count {\n        for j in i+1..<arr.count {\n            if arr[i] > arr[j] {\n                count += 1\n            }\n        }\n    }\n    return count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to count inversions in an array.\n\n### Signature\nfunc get_Inv_Count(arr: [Int]) -> Int {",
+    "timestamp": "2025-10-29T15:22:39.706767",
+    "response_time": "3.80",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 297,
+    "solution": "import Foundation\n\nfunc flatten_list(list1: [Result<Int, [Int]>]) -> [Int] {\n    var flattenedList: [Int] = []\n    \n    for item in list1 {\n        switch item {\n        case .success(let number):\n            flattenedList.append(number)\n        case .failure(let nestedList):\n            flattenedList.append(contentsOf: nestedList)\n        }\n    }\n    \n    return flattenedList\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nextension [Int]: Error {}\n/// Write a function to flatten a given nested array structure.\n\n### Signature\nfunc flatten_list(list1: [Result<Int, [Int]>]) -> [Int] {",
+    "timestamp": "2025-10-29T15:22:43.987018",
+    "response_time": "4.28",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 299,
+    "solution": "import Foundation\n\nfunc max_aggregate(stdata: [(String, Int)]) -> (String, Int) {\n    guard !stdata.isEmpty else { return (\"\", 0) }\n    \n    var maxTuple = stdata[0]\n    \n    for tuple in stdata {\n        if tuple.1 > maxTuple.1 {\n            maxTuple = tuple\n        }\n    }\n    \n    return maxTuple\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to calculate the maximum aggregate from the array of tuples.\n\n### Signature\nfunc max_aggregate(stdata: [(String, Int)]) -> (String, Int) {",
+    "timestamp": "2025-10-29T15:22:48.392225",
+    "response_time": "4.40",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 304,
+    "solution": "import Foundation\n\nfunc find_Element(arr: [Int], ranges: [[Int]], rotations: Int, index: Int) -> Int {\n    var currentIndex = index\n    \n    for _ in 0..<rotations {\n        for range in ranges {\n            let start = range[0]\n            let end = range[1]\n            \n            if currentIndex >= start && currentIndex <= end {\n                if currentIndex == start {\n                    currentIndex = end\n                } else {\n                    currentIndex -= 1\n                }\n                break\n            }\n        }\n    }\n    \n    return arr[currentIndex]\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find element at a given index after number of rotations.\n\n### Signature\nfunc find_Element(arr: [Int], ranges: [[Int]], rotations: Int, index: Int) -> Int {",
+    "timestamp": "2025-10-29T15:22:54.168842",
+    "response_time": "5.77",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 305,
+    "solution": "import Foundation\n\nfunc start_withp(words: [String]) -> (String, String) {\n    let filteredWords = words.filter { $0.hasPrefix(\"p\") }\n    guard filteredWords.count >= 2 else {\n        fatalError(\"Array must contain at least two words starting with 'p'\")\n    }\n    return (filteredWords[0], filteredWords[1])\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to return two words from an array of words starting with letter 'p'.\n\n### Signature\nfunc start_withp(words: [String]) -> (String, String) {",
+    "timestamp": "2025-10-29T15:22:58.222040",
+    "response_time": "4.05",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 306,
+    "solution": "import Foundation\n\nfunc max_sum_increasing_subseq(a: [Int], n: Int, index: Int, k: Int) -> Int {\n    guard n > 0, index < n, k > index, k < n else {\n        return 0\n    }\n    \n    var dp = Array(repeating: 0, count: n)\n    dp[index] = a[index]\n    \n    for i in index + 1...k {\n        dp[i] = a[i]\n        for j in index..<i {\n            if a[j] < a[i] {\n                dp[i] = max(dp[i], dp[j] + a[i])\n            }\n        }\n    }\n    \n    return dp[k]\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .\n\n### Signature\nfunc max_sum_increasing_subseq(a: [Int], n: Int, index: Int, k: Int) -> Int {",
+    "timestamp": "2025-10-29T15:23:05.355759",
+    "response_time": "7.13",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 308,
+    "solution": "import Foundation\n\nfunc large_product(nums1: [Int], nums2: [Int], N: Int) -> [Int] {\n    // Sort both arrays in descending order\n    let sortedNums1 = nums1.sorted(by: >)\n    let sortedNums2 = nums2.sorted(by: >)\n    \n    // Use a max heap to keep track of the largest products\n    var maxHeap = Heap<Int>(sort: >)\n    \n    // Iterate through the first N elements of each sorted array\n    for i in 0..<min(N, sortedNums1.count) {\n        for j in 0..<min(N, sortedNums2.count) {\n            let product = sortedNums1[i] * sortedNums2[j]\n            maxHeap.insert(product)\n        }\n    }\n    \n    // Extract the top N products from the heap\n    var result = [Int]()\n    for _ in 0..<min(N, maxHeap.count) {\n        if let largestProduct = maxHeap.remove() {\n            result.append(largestProduct)\n        }\n    }\n    \n    return result\n}\n\n// Helper class for max heap\nclass Heap<T> {\n    var nodes: [T]\n    let sort: (T, T) -> Bool\n    \n    init(sort: @escaping (T, T) -> Bool) {\n        self.nodes = []\n        self.sort = sort\n    }\n    \n    func insert(_ value: T) {\n        nodes.append(value)\n        shiftUp(nodes.count - 1)\n    }\n    \n    func remove() -> T? {\n        guard !nodes.isEmpty else { return nil }\n        let value = nodes[0]\n        nodes[0] = nodes[nodes.count - 1]\n        nodes.removeLast()\n        shiftDown(0)\n        return value\n    }\n    \n    private func shiftUp(_ index: Int) {\n        var child = index\n        var parent = (child - 1) / 2\n        \n        while child > 0 && sort(nodes[child], nodes[parent]) {\n            nodes.swapAt(child, parent)\n            child = parent\n            parent = (child - 1) / 2\n        }\n    }\n    \n    private func shiftDown(_ index: Int) {\n        var parent = index\n        while true {\n            let left = parent * 2 + 1\n            let right = parent * 2 + 2\n            var candidate = parent\n            \n            if left < nodes.count && sort(nodes[left], nodes[candidate]) {\n                candidate = left\n            }\n            if right < nodes.count && sort(nodes[right], nodes[candidate]) {\n                candidate = right\n            }\n            \n            if candidate == parent {\n                return\n            }\n            \n            nodes.swapAt(parent, candidate)\n            parent = candidate\n        }\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the specified number of largest products from two given arrays, selecting one factor from each array.\n\n### Signature\nfunc large_product(nums1: [Int], nums2: [Int], N: Int) -> [Int] {",
+    "timestamp": "2025-10-29T15:23:30.888128",
+    "response_time": "25.53",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 309,
+    "solution": "func maximum(a: Int, b: Int) -> Int {\n    return a > b ? a : b\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the maximum of two numbers.\n\n### Signature\nfunc maximum(a: Int, b: Int) -> Int {",
+    "timestamp": "2025-10-29T15:23:32.677716",
+    "response_time": "1.78",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 310,
+    "solution": "import Foundation\n\nfunc string_to_tuple(str1: String) -> [String] {\n    return Array(str1).map { String($0) }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to convert a given string to an array of characters.\n\n### Signature\nfunc string_to_tuple(str1: String) -> [String] {",
+    "timestamp": "2025-10-29T15:23:34.834062",
+    "response_time": "2.15",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 388,
+    "solution": "import Foundation\n\nfunc highest_Power_of_2(n: Int) -> Int {\n    if n < 1 {\n        return 0\n    }\n    \n    var power = 1\n    while power <= n {\n        power *= 2\n    }\n    \n    return power / 2\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the highest power of 2 that is less than or equal to n.\n\n### Signature\nfunc highest_Power_of_2(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:23:38.262500",
+    "response_time": "3.42",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 389,
+    "solution": "import Foundation\n\nfunc find_lucas(n: Int) -> Int {\n    if n == 0 {\n        return 2\n    } else if n == 1 {\n        return 1\n    } else {\n        return find_lucas(n: n - 1) + find_lucas(n: n - 2)\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the n'th lucas number.\n\n### Signature\nfunc find_lucas(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:23:42.025278",
+    "response_time": "3.76",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 390,
+    "solution": "import Foundation\n\nfunc add_string(list_: [AnyHashable], string: String) -> [String] {\n    return list_.map { \"\\(string)\\($0)\" }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to apply a given format string to all of the elements in an array.\n\n### Signature\nfunc add_string(list_: [AnyHashable], string: String) -> [String] {",
+    "timestamp": "2025-10-29T15:23:44.403044",
+    "response_time": "2.37",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 391,
+    "solution": "func convert_list_dictionary(l1: [String], l2: [String], l3: [Int]) -> [[String : [String : Int]]] {\n    var result: [[String : [String : Int]]] = []\n    \n    for i in 0..<l1.count {\n        if i < l2.count && i < l3.count {\n            let nestedDict: [String : Int] = [l2[i]: l3[i]]\n            let outerDict: [String : [String : Int]] = [l1[i]: nestedDict]\n            result.append(outerDict)\n        }\n    }\n    \n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to convert more than one array to nested dictionary.\n\n### Signature\nfunc convert_list_dictionary(l1: [String], l2: [String], l3: [Int]) -> [[String : [String : Int]]] {",
+    "timestamp": "2025-10-29T15:23:50.856169",
+    "response_time": "6.45",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 392,
+    "solution": "import Foundation\n\nfunc get_max_sum(n: Int) -> Int {\n    var memo: [Int: Int] = [:]\n    \n    func maxSum(_ n: Int) -> Int {\n        if n <= 0 {\n            return 0\n        }\n        if let cached = memo[n] {\n            return cached\n        }\n        \n        let sum = maxSum(n / 2) + maxSum(n / 3) + maxSum(n / 4) + maxSum(n / 5)\n        let result = max(sum, n)\n        memo[n] = result\n        return result\n    }\n    \n    return maxSum(n)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the maximum sum possible by using the given equation f(n) = max( (f(n/2) + f(n/3) + f(n/4) + f(n/5)), n).\n\n### Signature\nfunc get_max_sum(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:23:57.329386",
+    "response_time": "6.47",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 393,
+    "solution": "import Foundation\n\nfunc max_length_list(input_list: [[Int]]) -> (Int, [Int]) {\n    var maxLength = 0\n    var maxList: [Int] = []\n    \n    for list in input_list {\n        if list.count > maxLength {\n            maxLength = list.count\n            maxList = list\n        }\n    }\n    \n    return (maxLength, maxList)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the array with maximum length.\n\n### Signature\nfunc max_length_list(input_list: [[Int]]) -> (Int, [Int]) {",
+    "timestamp": "2025-10-29T15:24:01.505132",
+    "response_time": "4.17",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 394,
+    "solution": "import Foundation\n\nfunc check_distinct(test_tup: [Int]) -> Bool {\n    let uniqueElements = Set(test_tup)\n    return uniqueElements.count == test_tup.count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to check if given array contains no duplicates.\n\n### Signature\nfunc check_distinct(test_tup: [Int]) -> Bool {",
+    "timestamp": "2025-10-29T15:24:03.757522",
+    "response_time": "2.25",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 395,
+    "solution": "import Foundation\n\nfunc first_non_repeating_character(str1: String) -> String? {\n    var characterCount: [Character: Int] = [:]\n    \n    for character in str1 {\n        characterCount[character, default: 0] += 1\n    }\n    \n    for character in str1 {\n        if characterCount[character] == 1 {\n            return String(character)\n        }\n    }\n    \n    return nil\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the first non-repeated character in a given string.\n\n### Signature\nfunc first_non_repeating_character(str1: String) -> String? {",
+    "timestamp": "2025-10-29T15:24:08.336777",
+    "response_time": "4.57",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 396,
+    "solution": "import Foundation\n\nfunc check_char(string: String) -> String {\n    if string.isEmpty {\n        return \"No\"\n    }\n    \n    let firstChar = string.first!\n    let lastChar = string.last!\n    \n    if firstChar == lastChar {\n        return \"Yes\"\n    } else {\n        return \"No\"\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to check whether the given string starts and ends with the same character or not.\n\n### Signature\nfunc check_char(string: String) -> String {",
+    "timestamp": "2025-10-29T15:24:12.033889",
+    "response_time": "3.69",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 397,
+    "solution": "func median_numbers(a: Int, b: Int, c: Int) -> Double {\n    let numbers = [a, b, c]\n    let sortedNumbers = numbers.sorted()\n    return Double(sortedNumbers[1])\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the median of three numbers.\n\n### Signature\nfunc median_numbers(a: Int, b: Int, c: Int) -> Double {",
+    "timestamp": "2025-10-29T15:24:14.817634",
+    "response_time": "2.78",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 398,
+    "solution": "import Foundation\n\nfunc sum_of_digits(nums: [AnyHashable]) -> Int {\n    var totalSum = 0\n    \n    for num in nums {\n        if let number = num as? Int {\n            totalSum += sumDigits(of: number)\n        }\n    }\n    \n    return totalSum\n}\n\nfunc sumDigits(of number: Int) -> Int {\n    var sum = 0\n    var n = abs(number)\n    \n    while n > 0 {\n        sum += n % 10\n        n /= 10\n    }\n    \n    return sum\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to compute the sum of digits of each number of a given array.\n\n### Signature\nfunc sum_of_digits(nums: [AnyHashable]) -> Int {",
+    "timestamp": "2025-10-29T15:24:20.756690",
+    "response_time": "5.94",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 399,
+    "solution": "import Foundation\n\nfunc bitwise_xor(test_tup1: (Int, Int, Int, Int), test_tup2: (Int, Int, Int, Int)) -> (Int, Int, Int, Int) {\n    let (a1, b1, c1, d1) = test_tup1\n    let (a2, b2, c2, d2) = test_tup2\n    return (a1 ^ a2, b1 ^ b2, c1 ^ c2, d1 ^ d2)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to perform the mathematical bitwise xor operation across the given tuples.\n\n### Signature\nfunc bitwise_xor(test_tup1: (Int, Int, Int, Int), test_tup2: (Int, Int, Int, Int)) -> (Int, Int, Int, Int) {",
+    "timestamp": "2025-10-29T15:24:26.491518",
+    "response_time": "5.73",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 400,
+    "solution": "import Foundation\n\nfunc extract_freq(test_list: [(Int, Int)]) -> Int {\n    let uniqueTuples = Set(test_list)\n    return uniqueTuples.count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to extract the number of unique tuples in the given array.\n\n### Signature\nfunc extract_freq(test_list: [(Int, Int)]) -> Int {",
+    "timestamp": "2025-10-29T15:24:28.860416",
+    "response_time": "2.36",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 401,
+    "solution": "import Foundation\n\nfunc add_nested_tuples(test_tup1: [[Int]], test_tup2: [[Int]]) -> [[Int]] {\n    var result: [[Int]] = []\n    \n    for (i, array1) in test_tup1.enumerated() {\n        var sumArray: [Int] = []\n        for (j, value1) in array1.enumerated() {\n            if i < test_tup2.count && j < test_tup2[i].count {\n                sumArray.append(value1 + test_tup2[i][j])\n            } else {\n                sumArray.append(value1)\n            }\n        }\n        result.append(sumArray)\n    }\n    \n    for i in test_tup1.count..<test_tup2.count {\n        result.append(test_tup2[i])\n    }\n    \n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to perform index wise addition of array elements in the given two nested arrays.\n\n### Signature\nfunc add_nested_tuples(test_tup1: [[Int]], test_tup2: [[Int]]) -> [[Int]] {",
+    "timestamp": "2025-10-29T15:24:37.053489",
+    "response_time": "8.19",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 404,
+    "solution": "func minimum(a: Int, b: Int) -> Int {\n    return a < b ? a : b\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the minimum of two numbers.\n\n### Signature\nfunc minimum(a: Int, b: Int) -> Int {",
+    "timestamp": "2025-10-29T15:24:38.835040",
+    "response_time": "1.78",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 405,
+    "solution": "import Foundation\n\nfunc check_tuplex(tuplex: [Result<String, Int>], tuple1: AnyHashable) -> Bool {\n    for element in tuplex {\n        switch element {\n        case .success(let string):\n            if string as AnyHashable == tuple1 {\n                return true\n            }\n        case .failure(let int):\n            if int as AnyHashable == tuple1 {\n                return true\n            }\n        }\n    }\n    return false\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nextension Int: Error {}\n/// Write a function to check whether an element exists within a tuple.\n\n### Signature\nfunc check_tuplex(tuplex: [Result<String, Int>], tuple1: AnyHashable) -> Bool {",
+    "timestamp": "2025-10-29T15:24:43.592366",
+    "response_time": "4.75",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 406,
+    "solution": "import Foundation\n\nfunc find_Parity(x: Int) -> Bool {\n    return x % 2 != 0\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find whether the parity of a given number is odd.\n\n### Signature\nfunc find_Parity(x: Int) -> Bool {",
+    "timestamp": "2025-10-29T15:24:45.534708",
+    "response_time": "1.93",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 407,
+    "solution": "import Foundation\n\nfunc rearrange_bigger(n: Int) -> AnyHashable {\n    let digits = String(n).compactMap { $0.wholeNumberValue }\n    guard let lastIndex = digits.indices.last else { return n }\n    \n    for i in stride(from: lastIndex, through: 0, by: -1) {\n        if i > 0 && digits[i] > digits[i - 1] {\n            var suffix = digits[i...]\n            let pivot = digits[i - 1]\n            if let minGreaterIndex = suffix.firstIndex(where: { $0 > pivot }) {\n                let minGreater = suffix[minGreaterIndex]\n                suffix[minGreaterIndex] = pivot\n                digits[i - 1] = minGreater\n                suffix.sort()\n                let result = digits[..<i] + suffix\n                return Int(result.map { String($0) }.joined()) ?? n\n            }\n        }\n    }\n    return n\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to create the next bigger number by rearranging the digits of a given number.\n\n### Signature\nfunc rearrange_bigger(n: Int) -> AnyHashable {",
+    "timestamp": "2025-10-29T15:24:54.548819",
+    "response_time": "9.01",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 408,
+    "solution": "import Foundation\n\nfunc k_smallest_pairs(nums1: [Int], nums2: [Int], k: Int) -> [[Int]] {\n    var minHeap = Heap<(sum: Int, i: Int, j: Int)>(sort: { $0.sum < $1.sum })\n    \n    for i in 0..<min(nums1.count, k) {\n        minHeap.insert((sum: nums1[i] + nums2[0], i: i, j: 0))\n    }\n    \n    var result: [[Int]] = []\n    \n    while !minHeap.isEmpty && result.count < k {\n        if let minElement = minHeap.remove() {\n            result.append([nums1[minElement.i], nums2[minElement.j]])\n            if minElement.j + 1 < nums2.count {\n                minHeap.insert((sum: nums1[minElement.i] + nums2[minElement.j + 1], i: minElement.i, j: minElement.j + 1))\n            }\n        }\n    }\n    \n    return result\n}\n\n// Helper Heap implementation\nstruct Heap<T> {\n    var nodes: [T]\n    let sort: (T, T) -> Bool\n    \n    init(sort: @escaping (T, T) -> Bool) {\n        self.nodes = []\n        self.sort = sort\n    }\n    \n    mutating func insert(_ value: T) {\n        nodes.append(value)\n        shiftUp(nodes.count - 1)\n    }\n    \n    mutating func remove() -> T? {\n        guard !nodes.isEmpty else { return nil }\n        if nodes.count == 1 {\n            return nodes.removeLast()\n        }\n        let value = nodes[0]\n        nodes[0] = nodes.removeLast()\n        shiftDown(0)\n        return value\n    }\n    \n    func peek() -> T? {\n        return nodes.first\n    }\n    \n    mutating func shiftUp(_ index: Int) {\n        var child = index\n        var parent = (child - 1) / 2\n        \n        while child > 0 && sort(nodes[child], nodes[parent]) {\n            nodes.swapAt(child, parent)\n            child = parent\n            parent = (child - 1) / 2\n        }\n    }\n    \n    mutating func shiftDown(_ index: Int) {\n        var parent = index\n        while true {\n            let left = parent * 2 + 1\n            let right = parent * 2 + 2\n            var candidate = parent\n            \n            if left < nodes.count && sort(nodes[left], nodes[candidate]) {\n                candidate = left\n            }\n            if right < nodes.count && sort(nodes[right], nodes[candidate]) {\n                candidate = right\n            }\n            if candidate == parent {\n                return\n            }\n            nodes.swapAt(parent, candidate)\n            parent = candidate\n        }\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find k number of smallest pairs which consist of one element from the first array and one element from the second array.\n\n### Signature\nfunc k_smallest_pairs(nums1: [Int], nums2: [Int], k: Int) -> [[Int]] {",
+    "timestamp": "2025-10-29T15:25:20.384330",
+    "response_time": "25.83",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 409,
+    "solution": "import Foundation\n\nfunc min_product_tuple(list1: [(Int, Int)]) -> Int {\n    guard !list1.isEmpty else { return 0 }\n    \n    var minProduct = Int.max\n    \n    for (a, b) in list1 {\n        let product = a * b\n        if product < minProduct {\n            minProduct = product\n        }\n    }\n    \n    return minProduct\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the minimum product from the pairs of tuples within a given array.\n\n### Signature\nfunc min_product_tuple(list1: [(Int, Int)]) -> Int {",
+    "timestamp": "2025-10-29T15:25:24.658714",
+    "response_time": "4.27",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 410,
+    "solution": "import Foundation\n\nfunc min_val(listval: [Result<String, Int>]) -> Int {\n    var minValue: Int? = nil\n    \n    for item in listval {\n        switch item {\n        case .success(let stringValue):\n            if let intValue = Int(stringValue), minValue == nil || intValue < minValue! {\n                minValue = intValue\n            }\n        case .failure(let intValue):\n            if minValue == nil || intValue < minValue! {\n                minValue = intValue\n            }\n        }\n    }\n    \n    if let minValue = minValue {\n        return minValue\n    } else {\n        throw Int(\"No valid integer found in the list\")\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nextension Int: Error {}\n/// Write a function to find the minimum value in a given heterogeneous array.\n\n### Signature\nfunc min_val(listval: [Result<String, Int>]) -> Int {",
+    "timestamp": "2025-10-29T15:25:30.777580",
+    "response_time": "6.11",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 411,
+    "solution": "import Foundation\n\nfunc snake_to_camel(word: String) -> String {\n    let components = word.split(separator: \"_\")\n    var camelCaseString = String(components[0])\n    \n    for component in components.dropFirst() {\n        camelCaseString.append(component.capitalized)\n    }\n    \n    return camelCaseString\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to convert the given snake case string to camel case string.\n\n### Signature\nfunc snake_to_camel(word: String) -> String {",
+    "timestamp": "2025-10-29T15:25:34.588277",
+    "response_time": "3.81",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 412,
+    "solution": "import Foundation\n\nfunc remove_odd(l: [Int]) -> [Int] {\n    return l.filter { $0 % 2 == 0 }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to remove odd numbers from a given array.\n\n### Signature\nfunc remove_odd(l: [Int]) -> [Int] {",
+    "timestamp": "2025-10-29T15:25:36.738272",
+    "response_time": "2.15",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 413,
+    "solution": "import Foundation\n\nfunc extract_nth_element(list1: [(String, Int, Int)], n: Int) -> [AnyHashable] {\n    var result: [AnyHashable] = []\n    for tuple in list1 {\n        if n == 0 {\n            result.append(tuple.0 as AnyHashable)\n        } else if n == 1 {\n            result.append(tuple.1 as AnyHashable)\n        } else if n == 2 {\n            result.append(tuple.2 as AnyHashable)\n        }\n    }\n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to extract the nth element from a given array of tuples.\n\n### Signature\nfunc extract_nth_element(list1: [(String, Int, Int)], n: Int) -> [AnyHashable] {",
+    "timestamp": "2025-10-29T15:25:42.346508",
+    "response_time": "5.60",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 414,
+    "solution": "import Foundation\n\nfunc overlapping(list1: [Int], list2: [Int]) -> Bool {\n    for element in list1 {\n        if list2.contains(element) {\n            return true\n        }\n    }\n    return false\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to check whether any value in a sequence exists in a sequence or not.\n\n### Signature\nfunc overlapping(list1: [Int], list2: [Int]) -> Bool {",
+    "timestamp": "2025-10-29T15:25:45.234594",
+    "response_time": "2.88",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 415,
+    "solution": "import Foundation\n\nfunc max_Product(arr: [Int]) -> (Int, Int) {\n    guard arr.count >= 2 else {\n        fatalError(\"Array must contain at least two elements\")\n    }\n    \n    var max1 = Int.min\n    var max2 = Int.min\n    \n    for num in arr {\n        if num > max1 {\n            max2 = max1\n            max1 = num\n        } else if num > max2 {\n            max2 = num\n        }\n    }\n    \n    return (max1, max2)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find a pair with highest product from a given array of integers.\n\n### Signature\nfunc max_Product(arr: [Int]) -> (Int, Int) {",
+    "timestamp": "2025-10-29T15:25:50.626361",
+    "response_time": "5.39",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 417,
+    "solution": "import Foundation\n\nfunc group_tuples(Input: [[String]]) -> [[String]] {\n    guard !Input.isEmpty else { return [] }\n    \n    var result: [[String]] = []\n    var currentGroup: [String] = []\n    \n    for array in Input {\n        if currentGroup.isEmpty {\n            currentGroup = array\n        } else {\n            currentGroup = currentGroup.filter { array.contains($0) }\n        }\n        \n        if currentGroup.isEmpty {\n            break\n        }\n        \n        result.append(currentGroup)\n    }\n    \n    return result\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find common first element in given array of arrays.\n\n### Signature\nfunc group_tuples(Input: [[String]]) -> [[String]] {",
+    "timestamp": "2025-10-29T15:25:56.303761",
+    "response_time": "5.67",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 418,
+    "solution": "import Foundation\n\nfunc Find_Max(lst: [[AnyHashable]]) -> [AnyHashable] {\n    guard !lst.isEmpty else { return [] }\n    \n    var maxLength = 0\n    var maxElement: [AnyHashable] = []\n    \n    for element in lst {\n        if element.count > maxLength {\n            maxLength = element.count\n            maxElement = element\n        }\n    }\n    \n    return maxElement\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the element of an array having maximum length.\n\n### Signature\nfunc Find_Max(lst: [[AnyHashable]]) -> [AnyHashable] {",
+    "timestamp": "2025-10-29T15:26:00.785570",
+    "response_time": "4.48",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 419,
+    "solution": "import Foundation\n\nfunc round_and_sum(list1: [Result<Double, Int>]) -> Int {\n    var sum = 0.0\n    var count = 0\n    \n    for result in list1 {\n        switch result {\n        case .success(let number):\n            sum += round(number)\n            count += 1\n        case .failure(let error):\n            print(\"Error: \\(error)\")\n        }\n    }\n    \n    return Int(sum * Double(count))\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nextension Int: Error {}\n/// Write a function to round every number of a given array of numbers and print the total sum multiplied by the length of the array.\n\n### Signature\nfunc round_and_sum(list1: [Result<Double, Int>]) -> Int {",
+    "timestamp": "2025-10-29T15:26:05.410286",
+    "response_time": "4.62",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 420,
+    "solution": "import Foundation\n\nfunc cube_Sum(n: Int) -> Int {\n    var sum = 0\n    for i in 1...n {\n        let evenNumber = 2 * i\n        sum += evenNumber * evenNumber * evenNumber\n    }\n    return sum\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the cube sum of first n even natural numbers.\n\n### Signature\nfunc cube_Sum(n: Int) -> Int {",
+    "timestamp": "2025-10-29T15:26:08.789675",
+    "response_time": "3.37",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 421,
+    "solution": "import Foundation\n\nfunc concatenate_tuple(test_tup: (String, String, Int, String)) -> String {\n    let (first, second, third, fourth) = test_tup\n    return \"\\(first),\\(second),\\(third),\\(fourth)\"\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to concatenate each element of tuple by the delimiter.\n\n### Signature\nfunc concatenate_tuple(test_tup: (String, String, Int, String)) -> String {",
+    "timestamp": "2025-10-29T15:26:12.882242",
+    "response_time": "4.09",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 422,
+    "solution": "import Foundation\n\nfunc find_Average_Of_Cube(n: Int) -> Double {\n    var sumOfCubes: Double = 0.0\n    \n    for i in 1...n {\n        sumOfCubes += Double(i * i * i)\n    }\n    \n    return sumOfCubes / Double(n)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a swiftthon function to find the average of cubes of first n natural numbers.\n\n### Signature\nfunc find_Average_Of_Cube(n: Int) -> Double {",
+    "timestamp": "2025-10-29T15:26:16.566689",
+    "response_time": "3.68",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 424,
+    "solution": "import Foundation\n\nfunc extract_rear(test_tuple: (String, String, String)) -> [String] {\n    return [test_tuple.0.last?.description ?? \"\", test_tuple.1.last?.description ?? \"\", test_tuple.2.last?.description ?? \"\"]\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to extract only the rear index element of each string in the given tuple.\n\n### Signature\nfunc extract_rear(test_tuple: (String, String, String)) -> [String] {",
+    "timestamp": "2025-10-29T15:26:19.744895",
+    "response_time": "3.18",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 425,
+    "solution": "import Foundation\n\nfunc count_element_in_list(list1: [[AnyHashable]], x: AnyHashable) -> Int {\n    var count = 0\n    for subarray in list1 {\n        for element in subarray {\n            if element == x {\n                count += 1\n            }\n        }\n    }\n    return count\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to count the number of subarrays containing a particular element.\n\n### Signature\nfunc count_element_in_list(list1: [[AnyHashable]], x: AnyHashable) -> Int {",
+    "timestamp": "2025-10-29T15:26:23.505711",
+    "response_time": "3.76",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 426,
+    "solution": "import Foundation\n\nfunc filter_oddnumbers(nums: [Int]) -> [Int] {\n    return nums.filter { $0 % 2 != 0 }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to filter odd numbers.\n\n### Signature\nfunc filter_oddnumbers(nums: [Int]) -> [Int] {",
+    "timestamp": "2025-10-29T15:26:25.605514",
+    "response_time": "2.09",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 427,
+    "solution": "import Foundation\n\nfunc change_date_format(dt: String) -> String {\n    let dateFormatter = DateFormatter()\n    dateFormatter.dateFormat = \"yyyy-MM-dd\"\n    \n    if let date = dateFormatter.date(from: dt) {\n        dateFormatter.dateFormat = \"dd-MM-yyyy\"\n        return dateFormatter.string(from: date)\n    }\n    \n    return \"Invalid Date\"\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to convert a date of yyyy-mm-dd format to dd-mm-yyyy format.\n\n### Signature\nfunc change_date_format(dt: String) -> String {",
+    "timestamp": "2025-10-29T15:26:29.173992",
+    "response_time": "3.56",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 428,
+    "solution": "import Foundation\n\nfunc shell_sort(my_list: [Int]) -> [Int] {\n    var list = my_list\n    let n = list.count\n    var gap = n / 2\n    \n    while gap > 0 {\n        for i in gap..<n {\n            let temp = list[i]\n            var j = i\n            while j >= gap && list[j - gap] > temp {\n                list[j] = list[j - gap]\n                j -= gap\n            }\n            list[j] = temp\n        }\n        gap /= 2\n    }\n    \n    return list\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to sort the given array by using shell sort.\n\n### Signature\nfunc shell_sort(my_list: [Int]) -> [Int] {",
+    "timestamp": "2025-10-29T15:26:35.105821",
+    "response_time": "5.92",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 429,
+    "solution": "func and_tuples(test_tup1: (Int, Int, Int, Int), test_tup2: (Int, Int, Int, Int)) -> (Int, Int, Int, Int) {\n    return (test_tup1.0 & test_tup2.0, test_tup1.1 & test_tup2.1, test_tup1.2 & test_tup2.2, test_tup1.3 & test_tup2.3)\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to extract the elementwise and tuples from the given two tuples.\n\n### Signature\nfunc and_tuples(test_tup1: (Int, Int, Int, Int), test_tup2: (Int, Int, Int, Int)) -> (Int, Int, Int, Int) {",
+    "timestamp": "2025-10-29T15:26:40.321823",
+    "response_time": "5.21",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 430,
+    "solution": "import Foundation\n\nfunc parabola_directrix(a: Int, b: Int, c: Int) -> Int {\n    // The directrix of a parabola given by y = ax^2 + bx + c is y = c - (b^2 + 1) / (4a)\n    // Since we are dealing with integers, we will return the integer part of the directrix.\n    let directrix = c - (b * b + 1) / (4 * a)\n    return directrix\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the directrix of a parabola.\n\n### Signature\nfunc parabola_directrix(a: Int, b: Int, c: Int) -> Int {",
+    "timestamp": "2025-10-29T15:26:45.754989",
+    "response_time": "5.43",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 431,
+    "solution": "import Foundation\n\nfunc common_element(list1: [AnyHashable], list2: [AnyHashable]) -> Bool? {\n    let set1 = Set(list1)\n    let set2 = Set(list2)\n    \n    if !set1.isDisjoint(with: set2) {\n        return true\n    } else {\n        return false\n    }\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function that takes two arrays and returns true if they have at least one common element.\n\n### Signature\nfunc common_element(list1: [AnyHashable], list2: [AnyHashable]) -> Bool? {",
+    "timestamp": "2025-10-29T15:26:49.654260",
+    "response_time": "3.89",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_swift_qwen25coder14b",
+    "dataset_row_id": 432,
+    "solution": "func median_trapezium(base1: Int, base2: Int, height: Int) -> Double {\n    let median = Double(base1 + base2) / 2.0\n    return median\n}",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\n/// Write a function to find the median length of a trapezium.\n\n### Signature\nfunc median_trapezium(base1: Int, base2: Int, height: Int) -> Double {",
+    "timestamp": "2025-10-29T15:26:52.303553",
+    "response_time": "2.64",
+    "context": null
+  }
+]

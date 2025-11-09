@@ -1,0 +1,72 @@
+[
+  {
+    "dataset_name": "human_eval_swift_chatgpt4o_second_half_td",
+    "dataset_row_id": 82,
+    "solution": "```swift\n===START===\nimport Foundation\n\nfunc prime_length(string: String) -> Bool {\n    func isPrime(_ n: Int) -> Bool {\n        if n <= 1 { return false }\n        if n <= 3 { return true }\n        if n % 2 == 0 || n % 3 == 0 { return false }\n        var i = 5\n        while i * i <= n {\n            if n % i == 0 || n % (i + 2) == 0 { return false }\n            i += 6\n        }\n        return true\n    }\n    \n    let length = string.count\n    return isPrime(length)\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Write a function that takes a string and returns true if the string\n/// length is a prime number or false otherwise\n/// Examples\n/// >>> prime_length(string: \"Hello\")\n/// true\n/// >>> prime_length(string: \"abcdcba\")\n/// true\n/// >>> prime_length(string: \"kittens\")\n/// true\n/// >>> prime_length(string: \"orange\")\n/// false\n\n### Signature\nfunc prime_length(string: String) -> Bool {\n\n### Test\nassert(prime_length(string: \"Hello\") == true)\nassert(prime_length(string: \"abcdcba\") == true)\nassert(prime_length(string: \"kittens\") == true)\nassert(prime_length(string: \"orange\") == false)\nassert(prime_length(string: \"wow\") == true)\nassert(prime_length(string: \"world\") == true)\nassert(prime_length(string: \"MadaM\") == true)\nassert(prime_length(string: \"Wow\") == true)",
+    "timestamp": "2025-10-25T21:15:59.960783",
+    "response_time": "1.66",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4o_second_half_td",
+    "dataset_row_id": 83,
+    "solution": "```swift\n===START===\nfunc starts_one_ends(n: Int) -> Int {\n    if n == 1 {\n        return 1\n    }\n    \n    // Total n-digit numbers\n    let totalNumbers = Int(pow(10.0, Double(n - 1))) * 9\n    \n    // Numbers starting with 1\n    let startsWithOne = Int(pow(10.0, Double(n - 1)))\n    \n    // Numbers ending with 1\n    let endsWithOne = Int(pow(10.0, Double(n - 1)))\n    \n    // Numbers that both start and end with 1 (overlap)\n    let startsAndEndsWithOne = 1\n    \n    // Total count\n    return startsWithOne + endsWithOne - startsAndEndsWithOne\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Given a positive integer n, return the count of the numbers of n-digit\n/// positive integers that start or end with 1.\n\n### Signature\nfunc starts_one_ends(n: Int) -> Int {\n\n### Test\nassert(starts_one_ends(n: 1) == 1)\nassert(starts_one_ends(n: 2) == 18)",
+    "timestamp": "2025-10-25T21:16:02.119495",
+    "response_time": "2.16",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4o_second_half_td",
+    "dataset_row_id": 84,
+    "solution": "```swift\n===START===\nimport Foundation\n\nfunc solve(N: Int) -> String {\n    // Calculate the sum of the digits of N\n    let sumOfDigits = String(N).compactMap { $0.wholeNumberValue }.reduce(0, +)\n    \n    // Convert the sum to binary and return as a string\n    return String(sumOfDigits, radix: 2)\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Given a positive integer N, return the total sum of its digits in binary.\n/// Example\n/// >>> solve(N: 1000)\n/// \"1\"\n/// >>> solve(N: 150)\n/// \"110\"\n/// >>> solve(N: 147)\n/// \"1100\"\n/// Variables:\n/// @N integer\n/// Constraints: 0 \u2264 N \u2264 10000.\n/// Output:\n/// a string of binary number\n\n### Signature\nfunc solve(N: Int) -> String {\n\n### Test\nassert(solve(N: 1000) == \"1\")\nassert(solve(N: 150) == \"110\")",
+    "timestamp": "2025-10-25T21:16:03.292632",
+    "response_time": "1.17",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4o_second_half_td",
+    "dataset_row_id": 85,
+    "solution": "```swift\n===START===\nfunc add(lst: [Int]) -> Int {\n    var sum = 0\n    for (index, value) in lst.enumerated() {\n        if index % 2 != 0 && value % 2 == 0 {\n            sum += value\n        }\n    }\n    return sum\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Given a non-empty array of integers lst. add the even elements that are at odd indices..\n/// Examples:\n/// >>> add(lst: [4, 2, 6, 7])\n/// 2\n\n### Signature\nfunc add(lst: [Int]) -> Int {\n\n### Test\nassert(add(lst: [4, 88]) == 88)\nassert(add(lst: [4, 5, 6, 7, 2, 122]) == 122)",
+    "timestamp": "2025-10-25T21:16:04.427160",
+    "response_time": "1.13",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4o_second_half_td",
+    "dataset_row_id": 86,
+    "solution": "```swift\n===START===\nimport Foundation\n\nfunc anti_shuffle(s: String) -> String {\n    // Split the string into words and spaces\n    let components = s.split(separator: \" \", omittingEmptySubsequences: false)\n    \n    // Process each component\n    let result = components.map { component -> String in\n        // Sort characters of each word in ascending order\n        return String(component.sorted())\n    }\n    \n    // Join the processed components back with spaces\n    return result.joined(separator: \" \")\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Write a function that takes a string and returns an ordered version of it.\n/// Ordered version of string, is a string where all words (separated by space)\n/// are replaced by a new word where all the characters arranged in\n/// ascending order based on ascii value.\n/// Note: You should keep the order of words and blank spaces in the sentence.\n/// For example:\n/// >>> anti_shuffle(s: \"Hi\")\n/// \"Hi\"\n/// >>> anti_shuffle(s: \"hello\")\n/// \"ehllo\"\n/// >>> anti_shuffle(s: \"Hello World!!!\")\n/// \"Hello !!!Wdlor\"\n\n### Signature\nfunc anti_shuffle(s: String) -> String {\n\n### Test\nassert(anti_shuffle(s: \"Hi\") == \"Hi\")\nassert(anti_shuffle(s: \"hello\") == \"ehllo\")\nassert(anti_shuffle(s: \"number\") == \"bemnru\")",
+    "timestamp": "2025-10-25T21:16:05.899319",
+    "response_time": "1.47",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4o_second_half_td",
+    "dataset_row_id": 87,
+    "solution": "```swift\n===START===\nfunc get_row(lst: [[Int]], x: Int) -> [(Int, Int)] {\n    var result: [(Int, Int)] = []\n    \n    for (rowIndex, row) in lst.enumerated() {\n        for (colIndex, value) in row.enumerated() {\n            if value == x {\n                result.append((rowIndex, colIndex))\n            }\n        }\n    }\n    \n    result.sort { \n        if $0.0 == $1.0 {\n            return $0.1 > $1.1\n        }\n        return $0.0 < $1.0\n    }\n    \n    return result\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// You are given a 2 dimensional data, as a nested arrays,\n/// which is similar to matrix, however, unlike matrices,\n/// each row may contain a different number of columns.\n/// Given lst, and integer x, find integers x in the array,\n/// and return array of tuples, [(x1, y1), (x2, y2) ...] such that\n/// each tuple is a coordinate - (row, columns), starting with 0.\n/// Sort coordinates initially by rows in ascending order.\n/// Also, sort coordinates of the row by columns in descending order.\n/// Examples:\n/// >>> get_row(lst: [[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 1, 6], [1, 2, 3, 4, 5, 1]], x: 1)\n/// [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n/// >>> get_row(lst: [] as [[Int]], x: 1)\n/// [] as [(Int, Int)]\n/// >>> get_row(lst: [[] as [Int], [1], [1, 2, 3]], x: 3)\n/// [(2, 2)]\n\n### Signature\nfunc get_row(lst: [[Int]], x: Int) -> [(Int, Int)] {\n\n### Test\nassert(get_row(lst: [[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 1, 6], [1, 2, 3, 4, 5, 1]], x: 1) == [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)])\nassert(get_row(lst: [[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6]], x: 2) == [(0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1)])\nassert(get_row(lst: [[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6], [1, 1, 3, 4, 5, 6], [1, 2, 1, 4, 5, 6], [1, 2, 3, 1, 5, 6], [1, 2, 3, 4, 1, 6], [1, 2, 3, 4, 5, 1]], x: 1) == [(0, 0), (1, 0), (2, 1), (2, 0), (3, 2), (3, 0), (4, 3), (4, 0), (5, 4), (5, 0), (6, 5), (6, 0)])",
+    "timestamp": "2025-10-25T21:16:07.717838",
+    "response_time": "1.82",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_swift_chatgpt4o_second_half_td",
+    "dataset_row_id": 88,
+    "solution": "```swift\n===START===\nimport Foundation\n\nfunc sort_array(array: [Int]) -> [Int] {\n    guard !array.isEmpty else { return array }\n    \n    let firstValue = array.first!\n    let lastValue = array.last!\n    let sum = firstValue + lastValue\n    \n    if sum % 2 == 0 {\n        return array.sorted(by: >) // Descending order\n    } else {\n        return array.sorted(by: <) // Ascending order\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\n/// Given an array of non-negative integers, return a coswift of the given array after sorting,\n/// you will sort the given array in ascending order if the sum( first index value, last index value) is odd,\n/// or sort it in descending order if the sum( first index value, last index value) is even.\n/// Note:\n/// * don't change the given array.\n/// Examples:\n/// >>> sort_array(array: [] as [Int])\n/// [] as [Int]\n/// >>> sort_array(array: [5])\n/// [5]\n/// >>> sort_array(array: [2, 4, 3, 0, 1, 5])\n/// [0, 1, 2, 3, 4, 5]\n/// >>> sort_array(array: [2, 4, 3, 0, 1, 5, 6])\n/// [6, 5, 4, 3, 2, 1, 0]\n\n### Signature\nfunc sort_array(array: [Int]) -> [Int] {\n\n### Test\nassert(sort_array(array: [] as [Int]) == [] as [Int])\nassert(sort_array(array: [5]) == [5])\nassert(sort_array(array: [2, 4, 3, 0, 1, 5]) == [0, 1, 2, 3, 4, 5])",
+    "timestamp": "2025-10-25T21:16:09.626030",
+    "response_time": "1.91",
+    "context": null
+  }
+]

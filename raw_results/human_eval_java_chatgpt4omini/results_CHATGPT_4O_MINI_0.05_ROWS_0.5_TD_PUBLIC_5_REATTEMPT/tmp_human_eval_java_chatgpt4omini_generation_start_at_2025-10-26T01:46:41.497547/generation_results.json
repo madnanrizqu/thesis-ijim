@@ -1,0 +1,72 @@
+[
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini",
+    "dataset_row_id": 0,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    public static boolean hasCloseElements(ArrayList<Float> numbers, float threshold) {\n        for (int i = 0; i < numbers.size(); i++) {\n            for (int j = i + 1; j < numbers.size(); j++) {\n                if (Math.abs(numbers.get(i) - numbers.get(j)) < threshold) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Check if in given array list of numbers, are any two numbers closer to each other than\n    // given threshold.\n    // >>> hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.0f))), (0.5f))\n    // (false)\n    // >>> hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.8f, (float)3.0f, (float)4.0f, (float)5.0f, (float)2.0f))), (0.3f))\n    // (true)\n\n### Signature\n    public static boolean hasCloseElements(ArrayList<Float> numbers, float threshold) {",
+    "timestamp": "2025-10-26T01:46:45.974144",
+    "response_time": "4.48",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini",
+    "dataset_row_id": 1,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static ArrayList<String> separateParenGroups(String paren_string) {\n        ArrayList<String> result = new ArrayList<>();\n        StringBuilder currentGroup = new StringBuilder();\n        int balance = 0;\n\n        for (char ch : paren_string.replace(\" \", \"\").toCharArray()) {\n            if (ch == '(') {\n                if (balance == 0 && currentGroup.length() > 0) {\n                    result.add(currentGroup.toString());\n                    currentGroup.setLength(0);\n                }\n                currentGroup.append(ch);\n                balance++;\n            } else if (ch == ')') {\n                currentGroup.append(ch);\n                balance--;\n                if (balance == 0) {\n                    result.add(currentGroup.toString());\n                    currentGroup.setLength(0);\n                }\n            }\n        }\n\n        return result;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    // separate those group into separate strings and return the array list of those.\n    // Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    // Ignore any spaces in the input string.\n    // >>> separateParenGroups((\"( ) (( )) (( )( ))\"))\n    // (new ArrayList<String>(Arrays.asList((String)\"()\", (String)\"(())\", (String)\"(()())\")))\n\n### Signature\n    public static ArrayList<String> separateParenGroups(String paren_string) {",
+    "timestamp": "2025-10-26T01:46:53.282921",
+    "response_time": "7.30",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini",
+    "dataset_row_id": 2,
+    "solution": "===START===\nimport java.lang.Math;\n\nclass Problem {\n    public static float truncateNumber(float number) {\n        return number - (int) number;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive floating point number, it can be decomposed into\n    // and integer part (largest integer smaller than given number) and decimals\n    // (leftover part always smaller than 1).\n    // Return the decimal part of the number.\n    // >>> truncateNumber((3.5f))\n    // (0.5f)\n\n### Signature\n    public static float truncateNumber(float number) {",
+    "timestamp": "2025-10-26T01:46:55.538437",
+    "response_time": "2.25",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini",
+    "dataset_row_id": 3,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    public static boolean belowZero(ArrayList<Long> operations) {\n        long balance = 0;\n        for (Long operation : operations) {\n            balance += operation;\n            if (balance < 0) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // You're given an array array list of deposit and withdrawal operations on a bank account that starts with\n    // zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n    // at that point function should return true. Otherwise it should return false.\n    // >>> belowZero((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l))))\n    // (false)\n    // >>> belowZero((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)-4l, (long)5l))))\n    // (true)\n\n### Signature\n    public static boolean belowZero(ArrayList<Long> operations) {",
+    "timestamp": "2025-10-26T01:46:57.584048",
+    "response_time": "2.04",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini",
+    "dataset_row_id": 4,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static float meanAbsoluteDeviation(ArrayList<Float> numbers) {\n        if (numbers == null || numbers.isEmpty()) {\n            return 0.0f;\n        }\n\n        float sum = 0.0f;\n        for (float number : numbers) {\n            sum += number;\n        }\n        float mean = sum / numbers.size();\n\n        float madSum = 0.0f;\n        for (float number : numbers) {\n            madSum += Math.abs(number - mean);\n        }\n\n        return madSum / numbers.size();\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // For a given array list of input numbers, calculate Mean Absolute Deviation\n    // around the mean of this dataset.\n    // Mean Absolute Deviation is the average absolute difference between each\n    // element and a centerpoint (mean in this case):\n    // MAD = average | x - x_mean |\n    // >>> meanAbsoluteDeviation((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.0f, (float)4.0f))))\n    // (1.0f)\n\n### Signature\n    public static float meanAbsoluteDeviation(ArrayList<Float> numbers) {",
+    "timestamp": "2025-10-26T01:46:59.984007",
+    "response_time": "2.40",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini",
+    "dataset_row_id": 5,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static ArrayList<Long> intersperse(ArrayList<Long> numbers, long delimeter) {\n        ArrayList<Long> result = new ArrayList<>();\n        for (int i = 0; i < numbers.size(); i++) {\n            result.add(numbers.get(i));\n            if (i < numbers.size() - 1) {\n                result.add(delimeter);\n            }\n        }\n        return result;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Insert a number 'delimeter' between every two consecutive elements of input array list `numbers'\n    // >>> intersperse((new ArrayList<Long>(Arrays.asList())), (4l))\n    // (new ArrayList<Long>(Arrays.asList()))\n    // >>> intersperse((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l))), (4l))\n    // (new ArrayList<Long>(Arrays.asList((long)1l, (long)4l, (long)2l, (long)4l, (long)3l)))\n\n### Signature\n    public static ArrayList<Long> intersperse(ArrayList<Long> numbers, long delimeter) {",
+    "timestamp": "2025-10-26T01:47:02.235380",
+    "response_time": "2.25",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini",
+    "dataset_row_id": 6,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Problem {\n    public static ArrayList<Long> parseNestedParens(String paren_string) {\n        ArrayList<Long> result = new ArrayList<>();\n        String[] groups = paren_string.split(\" \");\n        \n        for (String group : groups) {\n            long maxDepth = 0;\n            long currentDepth = 0;\n            \n            for (char ch : group.toCharArray()) {\n                if (ch == '(') {\n                    currentDepth++;\n                    maxDepth = Math.max(maxDepth, currentDepth);\n                } else if (ch == ')') {\n                    currentDepth--;\n                }\n            }\n            result.add(maxDepth);\n        }\n        \n        return result;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    // For each of the group, output the deepest level of nesting of parentheses.\n    // E.g. (()()) has maximum two levels of nesting while ((())) has three.\n    // >>> parseNestedParens((\"(()()) ((())) () ((())()())\"))\n    // (new ArrayList<Long>(Arrays.asList((long)2l, (long)3l, (long)1l, (long)3l)))\n\n### Signature\n    public static ArrayList<Long> parseNestedParens(String paren_string) {",
+    "timestamp": "2025-10-26T01:47:04.500221",
+    "response_time": "2.26",
+    "context": null
+  }
+]

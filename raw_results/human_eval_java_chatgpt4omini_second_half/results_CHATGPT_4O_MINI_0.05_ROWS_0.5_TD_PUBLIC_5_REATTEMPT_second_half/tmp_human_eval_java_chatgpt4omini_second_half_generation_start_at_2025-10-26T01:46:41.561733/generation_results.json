@@ -1,0 +1,82 @@
+[
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_second_half",
+    "dataset_row_id": 82,
+    "solution": "===START===\nimport java.util.stream.IntStream;\n\nclass Problem {\n    public static boolean primeLength(String string) {\n        int length = string.length();\n        return length > 1 && IntStream.rangeClosed(2, (int) Math.sqrt(length))\n                .noneMatch(i -> length % i == 0);\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function that takes a string and returns true if the string\n    // length is a prime number or false otherwise\n    // Examples\n    // >>> primeLength((\"Hello\"))\n    // (true)\n    // >>> primeLength((\"abcdcba\"))\n    // (true)\n    // >>> primeLength((\"kittens\"))\n    // (true)\n    // >>> primeLength((\"orange\"))\n    // (false)\n\n### Signature\n    public static boolean primeLength(String string) {",
+    "timestamp": "2025-10-26T01:46:45.655468",
+    "response_time": "4.09",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_second_half",
+    "dataset_row_id": 83,
+    "solution": "===START===\nimport java.math.BigInteger;\n\nclass Problem {\n    public static long startsOneEnds(long n) {\n        if (n < 1) return 0;\n\n        // Count of n-digit numbers\n        long totalCount = (long) Math.pow(10, n) - (long) Math.pow(10, n - 1);\n\n        // Count of n-digit numbers that start with 1\n        long startWithOneCount = (long) Math.pow(10, n - 1);\n\n        // Count of n-digit numbers that end with 1\n        long endWithOneCount = (long) Math.pow(10, n - 1);\n\n        // Count of n-digit numbers that start and end with 1\n        long startAndEndWithOneCount = (long) Math.pow(10, n - 2);\n\n        // Total count of numbers that start or end with 1\n        return startWithOneCount + endWithOneCount - startAndEndWithOneCount;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive integer n, return the count of the numbers of n-digit\n    // positive integers that start or end with 1.\n\n### Signature\n    public static long startsOneEnds(long n) {",
+    "timestamp": "2025-10-26T01:46:50.129609",
+    "response_time": "4.47",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_second_half",
+    "dataset_row_id": 84,
+    "solution": "===START===\nimport java.lang.StringBuilder;\n\nclass Problem {\n    public static String solve(long N) {\n        StringBuilder binarySum = new StringBuilder();\n        long sum = 0;\n\n        while (N > 0) {\n            sum += N % 10;\n            N /= 10;\n        }\n\n        // Convert the sum to binary\n        while (sum > 0) {\n            binarySum.insert(0, sum % 2);\n            sum /= 2;\n        }\n\n        return binarySum.length() > 0 ? binarySum.toString() : \"0\";\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive integer N, return the total sum of its digits in binary.\n    // Example\n    // >>> solve((1000l))\n    // (\"1\")\n    // >>> solve((150l))\n    // (\"110\")\n    // >>> solve((147l))\n    // (\"1100\")\n    // Variables:\n    // @N integer\n    // Constraints: 0 \u2264 N \u2264 10000.\n    // Output:\n    // a string of binary number\n\n### Signature\n    public static String solve(long N) {",
+    "timestamp": "2025-10-26T01:46:53.075056",
+    "response_time": "2.94",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_second_half",
+    "dataset_row_id": 85,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    public static long add(ArrayList<Long> lst) {\n        long sum = 0;\n        for (int i = 1; i < lst.size(); i += 2) {\n            if (lst.get(i) % 2 == 0) {\n                sum += lst.get(i);\n            }\n        }\n        return sum;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a non-empty array list of integers lst. add the even elements that are at odd indices..\n    // Examples:\n    // >>> add((new ArrayList<Long>(Arrays.asList((long)4l, (long)2l, (long)6l, (long)7l))))\n    // (2l)\n\n### Signature\n    public static long add(ArrayList<Long> lst) {",
+    "timestamp": "2025-10-26T01:46:55.498863",
+    "response_time": "2.42",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_second_half",
+    "dataset_row_id": 86,
+    "solution": "===START===\nimport java.util.Arrays;\n\nclass Problem {\n    public static String antiShuffle(String s) {\n        String[] words = s.split(\"(?<=\\\\s)|(?=\\\\s)\");\n        StringBuilder result = new StringBuilder();\n\n        for (String word : words) {\n            if (!word.trim().isEmpty()) {\n                char[] chars = word.toCharArray();\n                Arrays.sort(chars);\n                result.append(new String(chars));\n            } else {\n                result.append(word);\n            }\n        }\n\n        return result.toString();\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function that takes a string and returns an ordered version of it.\n    // Ordered version of string, is a string where all words (separated by space)\n    // are replaced by a new word where all the characters arranged in\n    // ascending order based on ascii value.\n    // Note: You should keep the order of words and blank spaces in the sentence.\n    // For example:\n    // >>> antiShuffle((\"Hi\"))\n    // (\"Hi\")\n    // >>> antiShuffle((\"hello\"))\n    // (\"ehllo\")\n    // >>> antiShuffle((\"Hello World!!!\"))\n    // (\"Hello !!!Wdlor\")\n\n### Signature\n    public static String antiShuffle(String s) {",
+    "timestamp": "2025-10-26T01:46:57.922183",
+    "response_time": "2.42",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_second_half",
+    "dataset_row_id": 87,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.Comparator;\n\npublic class Problem {\n    public static ArrayList<Pair<Long, Long>> getRow(ArrayList<ArrayList<Long>> lst, long x) {\n        ArrayList<Pair<Long, Long>> result = new ArrayList<>();\n        \n        for (int i = 0; i < lst.size(); i++) {\n            ArrayList<Long> row = lst.get(i);\n            for (int j = 0; j < row.size(); j++) {\n                if (row.get(j) == x) {\n                    result.add(new Pair<>((long) i, (long) j));\n                }\n            }\n        }\n        \n        Collections.sort(result, new Comparator<Pair<Long, Long>>() {\n            @Override\n            public int compare(Pair<Long, Long> p1, Pair<Long, Long> p2) {\n                if (!p1.getKey().equals(p2.getKey())) {\n                    return p1.getKey().compareTo(p2.getKey());\n                } else {\n                    return p2.getValue().compareTo(p1.getValue());\n                }\n            }\n        });\n        \n        return result;\n    }\n}\n\nclass Pair<K, V> {\n    private K key;\n    private V value;\n\n    public Pair(K key, V value) {\n        this.key = key;\n        this.value = value;\n    }\n\n    public K getKey() {\n        return key;\n    }\n\n    public V getValue() {\n        return value;\n    }\n\n    public static <K, V> Pair<K, V> with(K key, V value) {\n        return new Pair<>(key, value);\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // You are given a 2 dimensional data, as a nested array lists,\n    // which is similar to matrix, however, unlike matrices,\n    // each row may contain a different number of columns.\n    // Given lst, and integer x, find integers x in the array list,\n    // and return array list of pairs, [(x1, y1), (x2, y2) ...] such that\n    // each pair is a coordinate - (row, columns), starting with 0.\n    // Sort coordinates initially by rows in ascending order.\n    // Also, sort coordinates of the row by columns in descending order.\n    // Examples:\n    // >>> getRow((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l, (long)6l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)1l, (long)6l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l, (long)1l))))), (1l))\n    // (new ArrayList<Pair<Long, Long>>(Arrays.asList((Pair<Long, Long>)Pair.with(0l, 0l), (Pair<Long, Long>)Pair.with(1l, 4l), (Pair<Long, Long>)Pair.with(1l, 0l), (Pair<Long, Long>)Pair.with(2l, 5l), (Pair<Long, Long>)Pair.with(2l, 0l))))\n    // >>> getRow((new ArrayList<ArrayList<Long>>(Arrays.asList())), (1l))\n    // (new ArrayList<Pair<Long, Long>>(Arrays.asList()))\n    // >>> getRow((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList()), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l))))), (3l))\n    // (new ArrayList<Pair<Long, Long>>(Arrays.asList((Pair<Long, Long>)Pair.with(2l, 2l))))\n\n### Signature\n    public static ArrayList<Pair<Long, Long>> getRow(ArrayList<ArrayList<Long>> lst, long x) {",
+    "timestamp": "2025-10-26T01:47:02.389949",
+    "response_time": "4.47",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_second_half",
+    "dataset_row_id": 88,
+    "solution": "===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\n\npublic class Problem {\n    public static ArrayList<Long> sortArray(ArrayList<Long> array) {\n        if (array.isEmpty()) {\n            return new ArrayList<Long>();\n        }\n        \n        long first = array.get(0);\n        long last = array.get(array.size() - 1);\n        ArrayList<Long> sortedArray = new ArrayList<Long>(array);\n        \n        if ((first + last) % 2 == 0) {\n            Collections.sort(sortedArray, Collections.reverseOrder());\n        } else {\n            Collections.sort(sortedArray);\n        }\n        \n        return sortedArray;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Given an array array list of non-negative integers, return a cojava of the given array array list after sorting,\n    // you will sort the given array array list in ascending order if the sum( first index value, last index value) is odd,\n    // or sort it in descending order if the sum( first index value, last index value) is even.\n    // Note:\n    // * don't change the given array array list.\n    // Examples:\n    // >>> sortArray((new ArrayList<Long>(Arrays.asList())))\n    // (new ArrayList<Long>(Arrays.asList()))\n    // >>> sortArray((new ArrayList<Long>(Arrays.asList((long)5l))))\n    // (new ArrayList<Long>(Arrays.asList((long)5l)))\n    // >>> sortArray((new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)3l, (long)0l, (long)1l, (long)5l))))\n    // (new ArrayList<Long>(Arrays.asList((long)0l, (long)1l, (long)2l, (long)3l, (long)4l, (long)5l)))\n    // >>> sortArray((new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)3l, (long)0l, (long)1l, (long)5l, (long)6l))))\n    // (new ArrayList<Long>(Arrays.asList((long)6l, (long)5l, (long)4l, (long)3l, (long)2l, (long)1l, (long)0l)))\n\n### Signature\n    public static ArrayList<Long> sortArray(ArrayList<Long> array) {",
+    "timestamp": "2025-10-26T01:47:05.139103",
+    "response_time": "2.75",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_second_half",
+    "dataset_row_id": 89,
+    "solution": "===START===\nimport java.util.HashMap;\n\nclass Problem {\n    public static String encrypt(String s) {\n        StringBuilder encrypted = new StringBuilder();\n        HashMap<Character, Character> shiftMap = new HashMap<>();\n\n        for (char c = 'a'; c <= 'z'; c++) {\n            char shifted = (char) ((c - 'a' + 4) % 26 + 'a');\n            shiftMap.put(c, shifted);\n        }\n\n        for (char c : s.toCharArray()) {\n            if (Character.isLowerCase(c)) {\n                encrypted.append(shiftMap.get(c));\n            } else {\n                encrypted.append(c); // Non-lowercase characters remain unchanged\n            }\n        }\n\n        return encrypted.toString();\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Create a function encrypt that takes a string as an argument and\n    // returns a string encrypted with the alphabet being rotated. \n    // The alphabet should be rotated in a manner such that the letters \n    // shift down by two multiplied to two places.\n    // For example:\n    // >>> encrypt((\"hi\"))\n    // (\"lm\")\n    // >>> encrypt((\"asdfghjkl\"))\n    // (\"ewhjklnop\")\n    // >>> encrypt((\"gf\"))\n    // (\"kj\")\n    // >>> encrypt((\"et\"))\n    // (\"ix\")\n\n### Signature\n    public static String encrypt(String s) {",
+    "timestamp": "2025-10-26T01:47:07.067812",
+    "response_time": "1.93",
+    "context": null
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 0,
+    "solution": "===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static boolean hasCloseElements(ArrayList<Float> numbers, float threshold) {\n        for (int i = 0; i < numbers.size(); i++) {\n            for (int j = i + 1; j < numbers.size(); j++) {\n                if (Math.abs(numbers.get(i) - numbers.get(j)) < threshold) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Check if in given array list of numbers, are any two numbers closer to each other than\n    // given threshold.\n    // >>> hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.0f))), (0.5f))\n    // (false)\n    // >>> hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.8f, (float)3.0f, (float)4.0f, (float)5.0f, (float)2.0f))), (0.3f))\n    // (true)\n\n### Signature\n    public static boolean hasCloseElements(ArrayList<Float> numbers, float threshold) {\n\n### Test\nassert(Problem.hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.9f, (float)4.0f, (float)5.0f, (float)2.2f))), (0.3f)) == (true));\nassert(Problem.hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.9f, (float)4.0f, (float)5.0f, (float)2.2f))), (0.05f)) == (false));\nassert(Problem.hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)5.9f, (float)4.0f, (float)5.0f))), (0.95f)) == (true));",
+    "timestamp": "2025-10-26T01:46:48.300168",
+    "response_time": "6.74",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 1,
+    "solution": "===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<String> separateParenGroups(String paren_string) {\n        ArrayList<String> result = new ArrayList<>();\n        StringBuilder currentGroup = new StringBuilder();\n        int balance = 0;\n\n        for (char c : paren_string.replace(\" \", \"\").toCharArray()) {\n            if (c == '(') {\n                if (balance == 0 && currentGroup.length() > 0) {\n                    result.add(currentGroup.toString());\n                    currentGroup.setLength(0);\n                }\n                currentGroup.append(c);\n                balance++;\n            } else if (c == ')') {\n                currentGroup.append(c);\n                balance--;\n                if (balance == 0) {\n                    result.add(currentGroup.toString());\n                    currentGroup.setLength(0);\n                }\n            }\n        }\n\n        return result;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    // separate those group into separate strings and return the array list of those.\n    // Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    // Ignore any spaces in the input string.\n    // >>> separateParenGroups((\"( ) (( )) (( )( ))\"))\n    // (new ArrayList<String>(Arrays.asList((String)\"()\", (String)\"(())\", (String)\"(()())\")))\n\n### Signature\n    public static ArrayList<String> separateParenGroups(String paren_string) {\n\n### Test\nassert(Problem.separateParenGroups((\"(()()) ((())) () ((())()())\")).equals((new ArrayList<String>(Arrays.asList((String)\"(()())\", (String)\"((()))\", (String)\"()\", (String)\"((())()())\")))));\nassert(Problem.separateParenGroups((\"() (()) ((())) (((())))\")).equals((new ArrayList<String>(Arrays.asList((String)\"()\", (String)\"(())\", (String)\"((()))\", (String)\"(((())))\")))));",
+    "timestamp": "2025-10-26T01:46:55.084287",
+    "response_time": "6.78",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 2,
+    "solution": "===START===\npublic class Problem {\n    public static float truncateNumber(float number) {\n        return number - (int) number;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive floating point number, it can be decomposed into\n    // and integer part (largest integer smaller than given number) and decimals\n    // (leftover part always smaller than 1).\n    // Return the decimal part of the number.\n    // >>> truncateNumber((3.5f))\n    // (0.5f)\n\n### Signature\n    public static float truncateNumber(float number) {\n\n### Test\nassert(Problem.truncateNumber((3.5f)) == (0.5f));",
+    "timestamp": "2025-10-26T01:46:59.377198",
+    "response_time": "4.29",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4omini_td",
+    "dataset_row_id": 3,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    public static boolean belowZero(ArrayList<Long> operations) {\n        long balance = 0;\n        for (Long operation : operations) {\n            balance += operation;\n            if (balance < 0) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-mini-2024-07-18",
+    "prompt": "### Prompt\nclass Problem {\n    // You're given an array array list of deposit and withdrawal operations on a bank account that starts with\n    // zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n    // at that point function should return true. Otherwise it should return false.\n    // >>> belowZero((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l))))\n    // (false)\n    // >>> belowZero((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)-4l, (long)5l))))\n    // (true)\n\n### Signature\n    public static boolean belowZero(ArrayList<Long> operations) {\n\n### Test\nassert(Problem.belowZero((new ArrayList<Long>(Arrays.asList()))) == (false));\nassert(Problem.belowZero((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)-3l, (long)1l, (long)2l, (long)-3l)))) == (false));\nassert(Problem.belowZero((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)-4l, (long)5l, (long)6l)))) == (true));",
+    "timestamp": "2025-10-26T01:47:04.795465",
+    "response_time": "5.41",
+    "context": null
+  }
+]

@@ -1,0 +1,16 @@
+{
+    "expected_total": 193,
+    "dataset_rows": 386,
+    "original_dataset_rows": 386,
+    "ratio_of_rows": 0.5,
+    "start_index": 0,
+    "end_index": 192,
+    "generation_errors_count": 0,
+    "successful_generations_count": 193,
+    "dataset_name": "mbpp_java_qwen25coder32b_td",
+    "original_dataset_name": "mbpp_java",
+    "research_question": "rq1_mobile_lang",
+    "test_driven": true,
+    "llm_to_use": "QWEN_2_5_CODER_32B",
+    "timestamp": "2025-10-30T21:50:57.686098"
+}

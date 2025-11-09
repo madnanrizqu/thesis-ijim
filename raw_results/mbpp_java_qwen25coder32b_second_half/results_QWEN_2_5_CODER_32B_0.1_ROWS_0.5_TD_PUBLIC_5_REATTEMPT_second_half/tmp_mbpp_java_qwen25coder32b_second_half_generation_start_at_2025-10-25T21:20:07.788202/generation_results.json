@@ -1,0 +1,12 @@
+[
+  {
+    "dataset_name": "mbpp_java_qwen25coder32b_second_half",
+    "dataset_row_id": 436,
+    "solution": "===START===\nimport java.util.ArrayList;\n\nclass Problem {\n    // Write a javathon function to return the negative numbers in an array array list.\n\n    public static ArrayList<Long> negNos(ArrayList<Long> list1) {\n        ArrayList<Long> negativeNumbers = new ArrayList<>();\n        for (Long number : list1) {\n            if (number < 0) {\n                negativeNumbers.add(number);\n            }\n        }\n        return negativeNumbers;\n    }\n}\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to return the negative numbers in an array array list.\n\n### Signature\n    public static ArrayList<Long> negNos(ArrayList<Long> list1) {",
+    "timestamp": "2025-10-25T21:20:11.475299",
+    "response_time": "3.69",
+    "context": null
+  }
+]

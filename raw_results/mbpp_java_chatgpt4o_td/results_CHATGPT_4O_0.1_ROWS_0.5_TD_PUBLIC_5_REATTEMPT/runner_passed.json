@@ -1,0 +1,292 @@
+{
+  "openai/gpt-4o-2024-11-20": [
+    {
+      "task_id": 3,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to identify non-prime numbers.\n\n### Signature\n    public static boolean isNotPrime(long n) {\n\n### Test\nassert(Problem.isNotPrime((2l)) == (false));\nassert(Problem.isNotPrime((10l)) == (true));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    public static boolean isNotPrime(long n) {\n        if (n <= 1) {\n            return true; // Numbers less than or equal to 1 are not prime\n        }\n        for (long i = 2; i * i <= n; i++) {\n            if (n % i == 0) {\n                return true; // If divisible by any number other than 1 and itself, it's not prime\n            }\n        }\n        return false; // Otherwise, it's prime\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isNotPrime((2l)) == (false));\n        assert(Problem.isNotPrime((10l)) == (true));\n        assert(Problem.isNotPrime((35l)) == (true));\n        assert(Problem.isNotPrime((37l)) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 4,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the n largest integers from a given array list of numbers, returned in descending order.\n\n### Signature\n    public static ArrayList<Long> heapQueueLargest(ArrayList<Long> nums, long n) {\n\n### Test\nassert(Problem.heapQueueLargest((new ArrayList<Long>(Arrays.asList((long)25l, (long)35l, (long)22l, (long)85l, (long)14l, (long)65l, (long)75l, (long)22l, (long)58l))), (3l)).equals((new ArrayList<Long>(Arrays.asList((long)85l, (long)75l, (long)65l)))));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.ArrayList;\nimport java.util.Collections;\nclass Problem {\n    public static ArrayList<Long> heapQueueLargest(ArrayList<Long> nums, long n) {\n        // Sort the list in descending order\n        Collections.sort(nums, Collections.reverseOrder());\n        \n        // Create a new list to store the n largest elements\n        ArrayList<Long> result = new ArrayList<>();\n        \n        // Add the first n elements from the sorted list to the result\n        for (int i = 0; i < n && i < nums.size(); i++) {\n            result.add(nums.get(i));\n        }\n        \n        return result;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.heapQueueLargest((new ArrayList<Long>(Arrays.asList((long)25l, (long)35l, (long)22l, (long)85l, (long)14l, (long)65l, (long)75l, (long)22l, (long)58l))), (3l)).equals((new ArrayList<Long>(Arrays.asList((long)85l, (long)75l, (long)65l)))));\n        assert(Problem.heapQueueLargest((new ArrayList<Long>(Arrays.asList((long)25l, (long)35l, (long)22l, (long)85l, (long)14l, (long)65l, (long)75l, (long)22l, (long)58l))), (2l)).equals((new ArrayList<Long>(Arrays.asList((long)85l, (long)75l)))));\n        assert(Problem.heapQueueLargest((new ArrayList<Long>(Arrays.asList((long)25l, (long)35l, (long)22l, (long)85l, (long)14l, (long)65l, (long)75l, (long)22l, (long)58l))), (5l)).equals((new ArrayList<Long>(Arrays.asList((long)85l, (long)75l, (long)65l, (long)58l, (long)35l)))));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 6,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the two numbers differ at one bit position only or not.\n\n### Signature\n    public static boolean differAtOneBitPos(long a, long b) {\n\n### Test\nassert(Problem.differAtOneBitPos((13l), (9l)) == (true));\nassert(Problem.differAtOneBitPos((15l), (8l)) == (false));\nassert(Problem.differAtOneBitPos((2l), (4l)) == (false));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    public static boolean differAtOneBitPos(long a, long b) {\n        // XOR the two numbers to find differing bits\n        long xor = a ^ b;\n        \n        // Check if the result of XOR is a power of 2\n        // A number is a power of 2 if it has only one bit set\n        return (xor != 0) && ((xor & (xor - 1)) == 0);\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.differAtOneBitPos((13l), (9l)) == (true));\n        assert(Problem.differAtOneBitPos((15l), (8l)) == (false));\n        assert(Problem.differAtOneBitPos((2l), (4l)) == (false));\n        assert(Problem.differAtOneBitPos((2l), (3l)) == (true));\n        assert(Problem.differAtOneBitPos((5l), (1l)) == (true));\n        assert(Problem.differAtOneBitPos((1l), (5l)) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 8,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find squares of individual elements in an array array list.\n\n### Signature\n    public static ArrayList<Long> squareNums(ArrayList<Long> nums) {\n\n### Test\nassert(Problem.squareNums((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l, (long)6l, (long)7l, (long)8l, (long)9l, (long)10l)))).equals((new ArrayList<Long>(Arrays.asList((long)1l, (long)4l, (long)9l, (long)16l, (long)25l, (long)36l, (long)49l, (long)64l, (long)81l, (long)100l)))));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    public static ArrayList<Long> squareNums(ArrayList<Long> nums) {\n        ArrayList<Long> squaredNums = new ArrayList<>();\n        for (Long num : nums) {\n            squaredNums.add(num * num);\n        }\n        return squaredNums;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.squareNums((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l, (long)6l, (long)7l, (long)8l, (long)9l, (long)10l)))).equals((new ArrayList<Long>(Arrays.asList((long)1l, (long)4l, (long)9l, (long)16l, (long)25l, (long)36l, (long)49l, (long)64l, (long)81l, (long)100l)))));\n        assert(Problem.squareNums((new ArrayList<Long>(Arrays.asList((long)10l, (long)20l, (long)30l)))).equals((new ArrayList<Long>(Arrays.asList((long)100l, (long)400l, (long)900l)))));\n        assert(Problem.squareNums((new ArrayList<Long>(Arrays.asList((long)12l, (long)15l)))).equals((new ArrayList<Long>(Arrays.asList((long)144l, (long)225l)))));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 9,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the minimum number of rotations (greater than 0) required to get the same string.\n\n### Signature\n    public static long findRotations(String str) {\n\n### Test\nassert(Problem.findRotations((\"aaaa\")) == (1l));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    public static long findRotations(String str) {\n        int n = str.length();\n        String doubled = str + str;\n\n        for (int i = 1; i < n; i++) {\n            if (doubled.substring(i, i + n).equals(str)) {\n                return i;\n            }\n        }\n        return n; // If no rotation matches, return the length of the string\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.findRotations((\"aaaa\")) == (1l));\n        assert(Problem.findRotations((\"ab\")) == (2l));\n        assert(Problem.findRotations((\"abc\")) == (3l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 11,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to remove first and last occurrence of a given character from the string.\n\n### Signature\n    public static String removeOcc(String s, String ch) {\n\n### Test\nassert(Problem.removeOcc((\"hello\"), (\"l\")).equals((\"heo\")));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    public static String removeOcc(String s, String ch) {\n        if (s == null || ch == null || ch.length() != 1) {\n            return s; // Return the original string if input is invalid\n        }\n\n        int firstIndex = s.indexOf(ch);\n        int lastIndex = s.lastIndexOf(ch);\n\n        if (firstIndex == -1) {\n            return s; // Return the original string if the character is not found\n        }\n\n        StringBuilder result = new StringBuilder(s);\n\n        // Remove the last occurrence first to avoid index shifting\n        if (lastIndex != -1) {\n            result.deleteCharAt(lastIndex);\n        }\n\n        // Remove the first occurrence\n        if (firstIndex != lastIndex) { // Ensure we don't remove the same character twice\n            result.deleteCharAt(firstIndex);\n        }\n\n        return result.toString();\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.removeOcc((\"hello\"), (\"l\")).equals((\"heo\")));\n        assert(Problem.removeOcc((\"abcda\"), (\"a\")).equals((\"bcd\")));\n        assert(Problem.removeOcc((\"PHP\"), (\"P\")).equals((\"H\")));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 14,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the volume of a triangular prism.\n\n### Signature\n    public static long findVolume(long l, long b, long h) {\n\n### Test\nassert(Problem.findVolume((10l), (8l), (6l)) == (240l));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    // Function to find the volume of a triangular prism\n    public static long findVolume(long l, long b, long h) {\n        // The volume of a triangular prism is calculated as:\n        // Volume = (1/2 * base * height) * length\n        // Simplified to: (b * h * l) / 2\n        return (b * h * l) / 2;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.findVolume((10l), (8l), (6l)) == (240l));\n        assert(Problem.findVolume((3l), (2l), (2l)) == (6l));\n        assert(Problem.findVolume((1l), (2l), (1l)) == (1l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 16,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to that returns true if the input string contains sequences of lowercase letters joined with an underscore and false otherwise.\n\n### Signature\n    public static boolean textLowercaseUnderscore(String text) {\n\n### Test\nassert(Problem.textLowercaseUnderscore((\"aab_cbbbc\")) == (true));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.regex.Pattern;\nclass Problem {\n    public static boolean textLowercaseUnderscore(String text) {\n        // Regular expression to match sequences of lowercase letters joined with an underscore\n        String regex = \"^[a-z]+(_[a-z]+)*$\";\n        return Pattern.matches(regex, text);\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.textLowercaseUnderscore((\"aab_cbbbc\")) == (true));\n        assert(Problem.textLowercaseUnderscore((\"aab_Abbbc\")) == (false));\n        assert(Problem.textLowercaseUnderscore((\"Aaab_abbbc\")) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 17,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function that returns the perimeter of a square given its side length as input.\n\n### Signature\n    public static long squarePerimeter(long a) {\n\n### Test\nassert(Problem.squarePerimeter((10l)) == (40l));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    // Function to calculate the perimeter of a square\n    public static long squarePerimeter(long a) {\n        // Perimeter of a square is 4 times the side length\n        return 4 * a;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.squarePerimeter((10l)) == (40l));\n        assert(Problem.squarePerimeter((5l)) == (20l));\n        assert(Problem.squarePerimeter((4l)) == (16l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 18,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to remove characters from the first string which are present in the second string.\n\n### Signature\n    public static String removeDirtyChars(String string, String second_string) {\n\n### Test\nassert(Problem.removeDirtyChars((\"probasscurve\"), (\"pros\")).equals((\"bacuve\")));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.HashSet;\nclass Problem {\n    public static String removeDirtyChars(String string, String second_string) {\n        // Create a set to store characters from the second string\n        HashSet<Character> dirtyChars = new HashSet<>();\n        for (char c : second_string.toCharArray()) {\n            dirtyChars.add(c);\n        }\n\n        // Build the result string by excluding characters present in the set\n        StringBuilder result = new StringBuilder();\n        for (char c : string.toCharArray()) {\n            if (!dirtyChars.contains(c)) {\n                result.append(c);\n            }\n        }\n\n        return result.toString();\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.removeDirtyChars((\"probasscurve\"), (\"pros\")).equals((\"bacuve\")));\n        assert(Problem.removeDirtyChars((\"digitalindia\"), (\"talent\")).equals((\"digiidi\")));\n        assert(Problem.removeDirtyChars((\"exoticmiles\"), (\"toxic\")).equals((\"emles\")));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 19,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find whether a given array array list of integers contains any duplicate element.\n\n### Signature\n    public static boolean testDuplicate(ArrayList<Long> arraynums) {\n\n### Test\nassert(Problem.testDuplicate((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l)))) == (false));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.ArrayList;\nimport java.util.HashSet;\nclass Problem {\n    public static boolean testDuplicate(ArrayList<Long> arraynums) {\n        HashSet<Long> seen = new HashSet<>();\n        for (Long num : arraynums) {\n            if (seen.contains(num)) {\n                return true;\n            }\n            seen.add(num);\n        }\n        return false;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.testDuplicate((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)5l)))) == (false));\n        assert(Problem.testDuplicate((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)4l)))) == (true));\n        assert(Problem.testDuplicate((new ArrayList<Long>(Arrays.asList((long)1l, (long)1l, (long)2l, (long)2l, (long)3l, (long)3l, (long)4l, (long)4l, (long)5l)))) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 20,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to check if the given number is woodball or not.\n\n### Signature\n    public static boolean isWoodall(long x) {\n\n### Test\nassert(Problem.isWoodall((383l)) == (true));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    // Function to check if the given number is a Woodall number\n    public static boolean isWoodall(long x) {\n        if (x <= 0) {\n            return false;\n        }\n        \n        long n = 1;\n        while (true) {\n            long woodallNumber = n * (1L << n) - 1; // Calculate Woodall number: n * 2^n - 1\n            if (woodallNumber == x) {\n                return true; // If x matches the Woodall number\n            } else if (woodallNumber > x) {\n                return false; // If the Woodall number exceeds x, x is not a Woodall number\n            }\n            n++;\n        }\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isWoodall((383l)) == (true));\n        assert(Problem.isWoodall((254l)) == (false));\n        assert(Problem.isWoodall((200l)) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 56,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check if a given number is one less than twice its reverse.\n\n### Signature\n    public static boolean checks(long n) {\n\n### Test\nassert(Problem.checks((70l)) == (false));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    public static boolean checks(long n) {\n        // Reverse the number\n        long original = n;\n        long reversed = 0;\n        \n        while (n > 0) {\n            reversed = reversed * 10 + n % 10;\n            n /= 10;\n        }\n        \n        // Check if the number is one less than twice its reverse\n        return original == 2 * reversed - 1;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.checks((70l)) == (false));\n        assert(Problem.checks((23l)) == (false));\n        assert(Problem.checks((73l)) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 57,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find the largest number that can be formed with the given array list of digits.\n\n### Signature\n    public static long findMaxNum(ArrayList<Long> arr) {\n\n### Test\nassert(Problem.findMaxNum((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)))) == (321l));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.Comparator;\nclass Problem {\n    public static long findMaxNum(ArrayList<Long> arr) {\n        // Sort the array list in descending order based on the string representation of numbers\n        Collections.sort(arr, new Comparator<Long>() {\n            @Override\n            public int compare(Long a, Long b) {\n                String ab = a.toString() + b.toString();\n                String ba = b.toString() + a.toString();\n                return ba.compareTo(ab); // Sort in descending order\n            }\n        });\n\n        // Build the largest number as a string\n        StringBuilder largestNumber = new StringBuilder();\n        for (Long num : arr) {\n            largestNumber.append(num);\n        }\n\n        // Convert the string to a long and return\n        return Long.parseLong(largestNumber.toString());\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.findMaxNum((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)))) == (321l));\n        assert(Problem.findMaxNum((new ArrayList<Long>(Arrays.asList((long)4l, (long)5l, (long)6l, (long)1l)))) == (6541l));\n        assert(Problem.findMaxNum((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)9l)))) == (9321l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 58,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the given two integers have opposite sign or not.\n\n### Signature\n    public static boolean oppositeSigns(long x, long y) {\n\n### Test\nassert(Problem.oppositeSigns((1l), (-2l)) == (true));\nassert(Problem.oppositeSigns((3l), (2l)) == (false));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    // Function to check whether the given two integers have opposite signs\n    public static boolean oppositeSigns(long x, long y) {\n        // XOR operation between x and y, if the result is negative, they have opposite signs\n        return (x ^ y) < 0;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.oppositeSigns((1l), (-2l)) == (true));\n        assert(Problem.oppositeSigns((3l), (2l)) == (false));\n        assert(Problem.oppositeSigns((-10l), (-10l)) == (false));\n        assert(Problem.oppositeSigns((-2l), (2l)) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 59,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the nth octagonal number.\n\n### Signature\n    public static long isOctagonal(long n) {\n\n### Test\nassert(Problem.isOctagonal((5l)) == (65l));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    // Function to find the nth octagonal number\n    public static long isOctagonal(long n) {\n        // Formula for the nth octagonal number: n * (3 * n - 2)\n        return n * (3 * n - 2);\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isOctagonal((5l)) == (65l));\n        assert(Problem.isOctagonal((10l)) == (280l));\n        assert(Problem.isOctagonal((15l)) == (645l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 61,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to count the number of substrings with the sum of digits equal to their length.\n\n### Signature\n    public static long countSubstrings(String s) {\n\n### Test\nassert(Problem.countSubstrings((\"112112\")) == (6l));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.*;\nclass Problem {\n    public static long countSubstrings(String s) {\n        long count = 0;\n        int n = s.length();\n\n        for (int i = 0; i < n; i++) {\n            int sum = 0;\n            for (int j = i; j < n; j++) {\n                sum += s.charAt(j) - '0'; // Convert character to integer\n                if (sum == (j - i + 1)) {\n                    count++;\n                }\n            }\n        }\n\n        return count;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.countSubstrings((\"112112\")) == (6l));\n        assert(Problem.countSubstrings((\"111\")) == (6l));\n        assert(Problem.countSubstrings((\"1101112\")) == (12l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 62,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find smallest number in an array array list.\n\n### Signature\n    public static long smallestNum(ArrayList<Long> xs) {\n\n### Test\nassert(Problem.smallestNum((new ArrayList<Long>(Arrays.asList((long)10l, (long)20l, (long)1l, (long)45l, (long)99l)))) == (1l));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    public static long smallestNum(ArrayList<Long> xs) {\n        if (xs == null || xs.isEmpty()) {\n            throw new IllegalArgumentException(\"The list cannot be null or empty\");\n        }\n        \n        long smallest = xs.get(0);\n        for (long num : xs) {\n            if (num < smallest) {\n                smallest = num;\n            }\n        }\n        return smallest;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.smallestNum((new ArrayList<Long>(Arrays.asList((long)10l, (long)20l, (long)1l, (long)45l, (long)99l)))) == (1l));\n        assert(Problem.smallestNum((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)))) == (1l));\n        assert(Problem.smallestNum((new ArrayList<Long>(Arrays.asList((long)45l, (long)46l, (long)50l, (long)60l)))) == (45l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 66,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to count the number of positive numbers in an array array list.\n\n### Signature\n    public static long posCount(ArrayList<Long> list) {\n\n### Test\nassert(Problem.posCount((new ArrayList<Long>(Arrays.asList((long)1l, (long)-2l, (long)3l, (long)-4l)))) == (2l));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    public static long posCount(ArrayList<Long> list) {\n        long count = 0;\n        for (Long num : list) {\n            if (num > 0) {\n                count++;\n            }\n        }\n        return count;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.posCount((new ArrayList<Long>(Arrays.asList((long)1l, (long)-2l, (long)3l, (long)-4l)))) == (2l));\n        assert(Problem.posCount((new ArrayList<Long>(Arrays.asList((long)3l, (long)4l, (long)5l, (long)-1l)))) == (3l));\n        assert(Problem.posCount((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l)))) == (4l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 68,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the given array array list is monotonic or not.\n\n### Signature\n    public static boolean isMonotonic(ArrayList<Long> A) {\n\n### Test\nassert(Problem.isMonotonic((new ArrayList<Long>(Arrays.asList((long)6l, (long)5l, (long)4l, (long)4l)))) == (true));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    public static boolean isMonotonic(ArrayList<Long> A) {\n        if (A == null || A.size() <= 1) {\n            return true;\n        }\n\n        boolean increasing = true;\n        boolean decreasing = true;\n\n        for (int i = 1; i < A.size(); i++) {\n            if (A.get(i) > A.get(i - 1)) {\n                decreasing = false;\n            }\n            if (A.get(i) < A.get(i - 1)) {\n                increasing = false;\n            }\n        }\n\n        return increasing || decreasing;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isMonotonic((new ArrayList<Long>(Arrays.asList((long)6l, (long)5l, (long)4l, (long)4l)))) == (true));\n        assert(Problem.isMonotonic((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)2l, (long)3l)))) == (true));\n        assert(Problem.isMonotonic((new ArrayList<Long>(Arrays.asList((long)1l, (long)3l, (long)2l)))) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 69,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to check whether an array array list contains the given subarray list or not.\n\n### Signature\n    public static boolean isSublist(ArrayList<Long> l, ArrayList<Long> s) {\n\n### Test\nassert(Problem.isSublist((new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)3l, (long)5l, (long)7l))), (new ArrayList<Long>(Arrays.asList((long)3l, (long)7l)))) == (false));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    public static boolean isSublist(ArrayList<Long> l, ArrayList<Long> s) {\n        if (s.isEmpty()) {\n            return true; // An empty sublist is always a sublist of any list\n        }\n        if (l.isEmpty() || s.size() > l.size()) {\n            return false; // If the main list is empty or smaller than the sublist, return false\n        }\n\n        for (int i = 0; i <= l.size() - s.size(); i++) {\n            boolean isMatch = true;\n            for (int j = 0; j < s.size(); j++) {\n                if (!l.get(i + j).equals(s.get(j))) {\n                    isMatch = false;\n                    break;\n                }\n            }\n            if (isMatch) {\n                return true; // Sublist found\n            }\n        }\n        return false; // Sublist not found\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isSublist((new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)3l, (long)5l, (long)7l))), (new ArrayList<Long>(Arrays.asList((long)3l, (long)7l)))) == (false));\n        assert(Problem.isSublist((new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)3l, (long)5l, (long)7l))), (new ArrayList<Long>(Arrays.asList((long)4l, (long)3l)))) == (true));\n        assert(Problem.isSublist((new ArrayList<Long>(Arrays.asList((long)2l, (long)4l, (long)3l, (long)5l, (long)7l))), (new ArrayList<Long>(Arrays.asList((long)1l, (long)6l)))) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 70,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find whether all the given array lists have equal length or not.\n\n### Signature\n    public static boolean getEqual(ArrayList<ArrayList<Long>> Input) {\n\n### Test\nassert(Problem.getEqual((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)11l, (long)22l, (long)33l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)44l, (long)55l, (long)66l)))))) == (true));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    public static boolean getEqual(ArrayList<ArrayList<Long>> Input) {\n        if (Input == null || Input.isEmpty()) {\n            return true; // If the input is null or empty, we consider all lists to have equal length.\n        }\n\n        // Get the length of the first list\n        int length = Input.get(0).size();\n\n        // Check if all other lists have the same length\n        for (ArrayList<Long> list : Input) {\n            if (list.size() != length) {\n                return false;\n            }\n        }\n\n        return true;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.getEqual((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)11l, (long)22l, (long)33l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)44l, (long)55l, (long)66l)))))) == (true));\n        assert(Problem.getEqual((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)4l, (long)5l, (long)6l, (long)7l)))))) == (false));\n        assert(Problem.getEqual((new ArrayList<ArrayList<Long>>(Arrays.asList((ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)1l, (long)2l)), (ArrayList<Long>)new ArrayList<Long>(Arrays.asList((long)3l, (long)4l)))))) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 71,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to sort an array array list of elements.\n\n### Signature\n    public static ArrayList<Long> combSort(ArrayList<Long> nums) {\n\n### Test\nassert(Problem.combSort((new ArrayList<Long>(Arrays.asList((long)5l, (long)15l, (long)37l, (long)25l, (long)79l)))).equals((new ArrayList<Long>(Arrays.asList((long)5l, (long)15l, (long)25l, (long)37l, (long)79l)))));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.ArrayList;\nclass Problem {\n    public static ArrayList<Long> combSort(ArrayList<Long> nums) {\n        int gap = nums.size();\n        boolean swapped = true;\n        double shrinkFactor = 1.3;\n\n        while (gap > 1 || swapped) {\n            if (gap > 1) {\n                gap = (int) (gap / shrinkFactor);\n            }\n\n            swapped = false;\n\n            for (int i = 0; i + gap < nums.size(); i++) {\n                if (nums.get(i) > nums.get(i + gap)) {\n                    // Swap elements\n                    long temp = nums.get(i);\n                    nums.set(i, nums.get(i + gap));\n                    nums.set(i + gap, temp);\n                    swapped = true;\n                }\n            }\n        }\n\n        return nums;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.combSort((new ArrayList<Long>(Arrays.asList((long)5l, (long)15l, (long)37l, (long)25l, (long)79l)))).equals((new ArrayList<Long>(Arrays.asList((long)5l, (long)15l, (long)25l, (long)37l, (long)79l)))));\n        assert(Problem.combSort((new ArrayList<Long>(Arrays.asList((long)41l, (long)32l, (long)15l, (long)19l, (long)22l)))).equals((new ArrayList<Long>(Arrays.asList((long)15l, (long)19l, (long)22l, (long)32l, (long)41l)))));\n        assert(Problem.combSort((new ArrayList<Long>(Arrays.asList((long)99l, (long)15l, (long)13l, (long)47l)))).equals((new ArrayList<Long>(Arrays.asList((long)13l, (long)15l, (long)47l, (long)99l)))));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 72,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the given number can be represented as the difference of two squares or not.\n\n### Signature\n    public static boolean difSquare(long n) {\n\n### Test\nassert(Problem.difSquare((5l)) == (true));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    public static boolean difSquare(long n) {\n        // A number can be represented as the difference of two squares if and only if it is not of the form 4k+2.\n        // This is derived from the mathematical property:\n        // n = a^2 - b^2 = (a+b)(a-b)\n        // For n to be represented as such, it must not be of the form 4k+2.\n        \n        return n % 4 != 2;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.difSquare((5l)) == (true));\n        assert(Problem.difSquare((10l)) == (false));\n        assert(Problem.difSquare((15l)) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 74,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to check whether it follows the sequence given in the patterns array array list.\n\n### Signature\n    public static boolean isSamepatterns(ArrayList<String> colors, ArrayList<String> patterns) {\n\n### Test\nassert(Problem.isSamepatterns((new ArrayList<String>(Arrays.asList((String)\"red\", (String)\"green\", (String)\"green\"))), (new ArrayList<String>(Arrays.asList((String)\"a\", (String)\"b\", (String)\"b\")))) == (true));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.ArrayList;\nimport java.util.HashMap;\nclass Problem {\n    public static boolean isSamepatterns(ArrayList<String> colors, ArrayList<String> patterns) {\n        if (colors.size() != patterns.size()) {\n            return false;\n        }\n\n        HashMap<String, String> colorToPattern = new HashMap<>();\n        HashMap<String, String> patternToColor = new HashMap<>();\n\n        for (int i = 0; i < colors.size(); i++) {\n            String color = colors.get(i);\n            String pattern = patterns.get(i);\n\n            if (colorToPattern.containsKey(color)) {\n                if (!colorToPattern.get(color).equals(pattern)) {\n                    return false;\n                }\n            } else {\n                colorToPattern.put(color, pattern);\n            }\n\n            if (patternToColor.containsKey(pattern)) {\n                if (!patternToColor.get(pattern).equals(color)) {\n                    return false;\n                }\n            } else {\n                patternToColor.put(pattern, color);\n            }\n        }\n\n        return true;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isSamepatterns((new ArrayList<String>(Arrays.asList((String)\"red\", (String)\"green\", (String)\"green\"))), (new ArrayList<String>(Arrays.asList((String)\"a\", (String)\"b\", (String)\"b\")))) == (true));\n        assert(Problem.isSamepatterns((new ArrayList<String>(Arrays.asList((String)\"red\", (String)\"green\", (String)\"greenn\"))), (new ArrayList<String>(Arrays.asList((String)\"a\", (String)\"b\", (String)\"b\")))) == (false));\n        assert(Problem.isSamepatterns((new ArrayList<String>(Arrays.asList((String)\"red\", (String)\"green\", (String)\"greenn\"))), (new ArrayList<String>(Arrays.asList((String)\"a\", (String)\"b\")))) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 77,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to find whether a number is divisible by 11.\n\n### Signature\n    public static boolean isDiff(long n) {\n\n### Test\nassert(Problem.isDiff((12345l)) == (false));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    // Function to determine if a number is divisible by 11\n    public static boolean isDiff(long n) {\n        // Convert the number to positive to handle negative numbers\n        n = Math.abs(n);\n        \n        // Initialize sums for odd and even positioned digits\n        long oddSum = 0, evenSum = 0;\n        boolean isOddPosition = true;\n\n        // Loop through each digit of the number\n        while (n > 0) {\n            long digit = n % 10; // Extract the last digit\n            if (isOddPosition) {\n                oddSum += digit; // Add to odd position sum\n            } else {\n                evenSum += digit; // Add to even position sum\n            }\n            isOddPosition = !isOddPosition; // Toggle position\n            n /= 10; // Remove the last digit\n        }\n\n        // Check if the difference between odd and even sums is divisible by 11\n        return (Math.abs(oddSum - evenSum) % 11 == 0);\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.isDiff((12345l)) == (false));\n        assert(Problem.isDiff((1212112l)) == (true));\n        assert(Problem.isDiff((1212l)) == (false));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 79,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to check whether the length of the word is odd or not.\n\n### Signature\n    public static boolean wordLen(String s) {\n\n### Test\nassert(Problem.wordLen((\"Hadoop\")) == (false));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    // Function to check whether the length of the word is odd or not\n    public static boolean wordLen(String s) {\n        return s.length() % 2 != 0;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.wordLen((\"Hadoop\")) == (false));\n        assert(Problem.wordLen((\"great\")) == (true));\n        assert(Problem.wordLen((\"structure\")) == (true));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 80,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the nth tetrahedral number.\n\n### Signature\n    public static long tetrahedralNumber(long n) {\n\n### Test\nassert(Problem.tetrahedralNumber((5l)) == (35l));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    // Function to find the nth tetrahedral number\n    public static long tetrahedralNumber(long n) {\n        // Formula for the nth tetrahedral number: T(n) = n * (n + 1) * (n + 2) / 6\n        return (n * (n + 1) * (n + 2)) / 6;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.tetrahedralNumber((5l)) == (35l));\n        assert(Problem.tetrahedralNumber((6l)) == (56l));\n        assert(Problem.tetrahedralNumber((7l)) == (84l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 84,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the nth number in the newman conway sequence.\n\n### Signature\n    public static long sequence(long n) {\n\n### Test\nassert(Problem.sequence((10l)) == (6l));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    public static long sequence(long n) {\n        if (n == 1 || n == 2) {\n            return 1;\n        }\n        \n        long[] seq = new long[(int) n + 1];\n        seq[1] = 1;\n        seq[2] = 1;\n        \n        for (int i = 3; i <= n; i++) {\n            seq[i] = seq[(int) seq[i - 1]] + seq[i - (int) seq[i - 1]];\n        }\n        \n        return seq[(int) n];\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.sequence((10l)) == (6l));\n        assert(Problem.sequence((2l)) == (1l));\n        assert(Problem.sequence((3l)) == (2l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 86,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to find nth centered hexagonal number.\n\n### Signature\n    public static long centeredHexagonalNumber(long n) {\n\n### Test\nassert(Problem.centeredHexagonalNumber((10l)) == (271l));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "class Problem {\n    // Function to find nth centered hexagonal number\n    public static long centeredHexagonalNumber(long n) {\n        // Formula for nth centered hexagonal number: 3 * n * (n - 1) + 1\n        return 3 * n * (n - 1) + 1;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.centeredHexagonalNumber((10l)) == (271l));\n        assert(Problem.centeredHexagonalNumber((2l)) == (7l));\n        assert(Problem.centeredHexagonalNumber((9l)) == (217l));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    },
+    {
+      "task_id": 87,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to merge three dictionaries into a single hash map.\n\n### Signature\n    public static HashMap<String,String> mergeDictionariesThree(HashMap<String,String> dict1, HashMap<String,String> dict2, HashMap<String,String> dict3) {\n\n### Test\nassert(Problem.mergeDictionariesThree((new HashMap<String,String>(Map.of(\"R\", \"Red\", \"B\", \"Black\", \"P\", \"Pink\"))), (new HashMap<String,String>(Map.of(\"G\", \"Green\", \"W\", \"White\"))), (new HashMap<String,String>(Map.of(\"O\", \"Orange\", \"W\", \"White\", \"B\", \"Black\")))).equals((new HashMap<String,String>(Map.of(\"B\", \"Black\", \"R\", \"Red\", \"P\", \"Pink\", \"G\", \"Green\", \"W\", \"White\", \"O\", \"Orange\")))));\n### Remediation Message\nThis code is not correct as it led to the following issues:\nException in thread \"main\" java.lang.AssertionError\n\tat TestProblem.main(llm_output_test.java:6)\n",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.HashMap;\nclass Problem {\n    public static HashMap<String, String> mergeDictionariesThree(HashMap<String, String> dict1, HashMap<String, String> dict2, HashMap<String, String> dict3) {\n        HashMap<String, String> mergedMap = new HashMap<>();\n        \n        // Add all entries from the first dictionary\n        if (dict1 != null) {\n            for (String key : dict1.keySet()) {\n                if (!mergedMap.containsKey(key)) {\n                    mergedMap.put(key, dict1.get(key));\n                }\n            }\n        }\n        \n        // Add all entries from the second dictionary\n        if (dict2 != null) {\n            for (String key : dict2.keySet()) {\n                if (!mergedMap.containsKey(key)) {\n                    mergedMap.put(key, dict2.get(key));\n                }\n            }\n        }\n        \n        // Add all entries from the third dictionary\n        if (dict3 != null) {\n            for (String key : dict3.keySet()) {\n                if (!mergedMap.containsKey(key)) {\n                    mergedMap.put(key, dict3.get(key));\n                }\n            }\n        }\n        \n        return mergedMap;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.mergeDictionariesThree((new HashMap<String,String>(Map.of(\"R\", \"Red\", \"B\", \"Black\", \"P\", \"Pink\"))), (new HashMap<String,String>(Map.of(\"G\", \"Green\", \"W\", \"White\"))), (new HashMap<String,String>(Map.of(\"O\", \"Orange\", \"W\", \"White\", \"B\", \"Black\")))).equals((new HashMap<String,String>(Map.of(\"B\", \"Black\", \"R\", \"Red\", \"P\", \"Pink\", \"G\", \"Green\", \"W\", \"White\", \"O\", \"Orange\")))));\n        assert(Problem.mergeDictionariesThree((new HashMap<String,String>(Map.of(\"R\", \"Red\", \"B\", \"Black\", \"P\", \"Pink\"))), (new HashMap<String,String>(Map.of(\"G\", \"Green\", \"W\", \"White\"))), (new HashMap<String,String>(Map.of(\"L\", \"lavender\", \"B\", \"Blue\")))).equals((new HashMap<String,String>(Map.of(\"W\", \"White\", \"P\", \"Pink\", \"B\", \"Black\", \"R\", \"Red\", \"G\", \"Green\", \"L\", \"lavender\")))));\n        assert(Problem.mergeDictionariesThree((new HashMap<String,String>(Map.of(\"R\", \"Red\", \"B\", \"Black\", \"P\", \"Pink\"))), (new HashMap<String,String>(Map.of(\"L\", \"lavender\", \"B\", \"Blue\"))), (new HashMap<String,String>(Map.of(\"G\", \"Green\", \"W\", \"White\")))).equals((new HashMap<String,String>(Map.of(\"B\", \"Black\", \"P\", \"Pink\", \"R\", \"Red\", \"G\", \"Green\", \"L\", \"lavender\", \"W\", \"White\")))));\n    }\n}",
+      "context": null,
+      "attempt_num": 4
+    },
+    {
+      "task_id": 88,
+      "prompt": "### Prompt\nclass Problem {\n    // Write a function to get the frequency of all the elements in an array array list, returned as a hash map.\n\n### Signature\n    public static HashMap<Long,Long> freqCount(ArrayList<Long> list1) {\n\n### Test\nassert(Problem.freqCount((new ArrayList<Long>(Arrays.asList((long)10l, (long)10l, (long)10l, (long)10l, (long)20l, (long)20l, (long)20l, (long)20l, (long)40l, (long)40l, (long)50l, (long)50l, (long)30l)))).equals((new HashMap<Long,Long>(Map.of(10l, 4l, 20l, 4l, 40l, 2l, 50l, 2l, 30l, 1l)))));",
+      "llm_name": "openai/gpt-4o-2024-11-20",
+      "solution": "import java.util.ArrayList;\nimport java.util.HashMap;\nclass Problem {\n    public static HashMap<Long, Long> freqCount(ArrayList<Long> list1) {\n        HashMap<Long, Long> frequencyMap = new HashMap<>();\n        \n        for (Long num : list1) {\n            frequencyMap.put(num, frequencyMap.getOrDefault(num, 0L) + 1);\n        }\n        \n        return frequencyMap;\n    }\n}",
+      "test_content": "import java.util.*;\n\nclass TestProblem {\n    public static void main(String[] args) {\n        assert(Problem.freqCount((new ArrayList<Long>(Arrays.asList((long)10l, (long)10l, (long)10l, (long)10l, (long)20l, (long)20l, (long)20l, (long)20l, (long)40l, (long)40l, (long)50l, (long)50l, (long)30l)))).equals((new HashMap<Long,Long>(Map.of(10l, 4l, 20l, 4l, 40l, 2l, 50l, 2l, 30l, 1l)))));\n        assert(Problem.freqCount((new ArrayList<Long>(Arrays.asList((long)1l, (long)2l, (long)3l, (long)4l, (long)3l, (long)2l, (long)4l, (long)1l, (long)3l, (long)1l, (long)4l)))).equals((new HashMap<Long,Long>(Map.of(1l, 3l, 2l, 2l, 3l, 3l, 4l, 3l)))));\n        assert(Problem.freqCount((new ArrayList<Long>(Arrays.asList((long)5l, (long)6l, (long)7l, (long)4l, (long)9l, (long)10l, (long)4l, (long)5l, (long)6l, (long)7l, (long)9l, (long)5l)))).equals((new HashMap<Long,Long>(Map.of(10l, 1l, 5l, 3l, 6l, 2l, 7l, 2l, 4l, 2l, 9l, 2l)))));\n    }\n}",
+      "context": null,
+      "attempt_num": 1
+    }
+  ]
+}

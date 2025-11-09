@@ -1,0 +1,25 @@
+{
+  "Qwen/Qwen2.5-Coder-32B-Instruct": {
+    "passed": 138,
+    "failed": 40,
+    "test_errors": 15,
+    "error": 15,
+    "generation_errors": 0,
+    "total": 193,
+    "accuracy": 71.5,
+    "runner_totals": {
+      "unique_tasks_in_runner": 193,
+      "missing_from_runner": 0,
+      "missing_task_ids": []
+    },
+    "remediation": {
+      "passed": 145,
+      "failed": 23,
+      "error": 25,
+      "test_errors": 25,
+      "generation_errors": 0,
+      "total": 193,
+      "accuracy": 75.13
+    }
+  }
+}

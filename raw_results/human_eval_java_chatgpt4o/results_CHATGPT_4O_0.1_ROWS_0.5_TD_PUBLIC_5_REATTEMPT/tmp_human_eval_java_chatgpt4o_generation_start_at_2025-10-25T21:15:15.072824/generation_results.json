@@ -1,0 +1,32 @@
+[
+  {
+    "dataset_name": "human_eval_java_chatgpt4o",
+    "dataset_row_id": 0,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\n\npublic class Problem {\n    public static boolean hasCloseElements(ArrayList<Float> numbers, float threshold) {\n        // Sort the list to ensure we only need to compare adjacent elements\n        Collections.sort(numbers);\n\n        // Iterate through the sorted list and check the difference between adjacent elements\n        for (int i = 0; i < numbers.size() - 1; i++) {\n            if (Math.abs(numbers.get(i) - numbers.get(i + 1)) < threshold) {\n                return true;\n            }\n        }\n\n        // If no pair of elements is closer than the threshold, return false\n        return false;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Check if in given array list of numbers, are any two numbers closer to each other than\n    // given threshold.\n    // >>> hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.0f, (float)3.0f))), (0.5f))\n    // (false)\n    // >>> hasCloseElements((new ArrayList<Float>(Arrays.asList((float)1.0f, (float)2.8f, (float)3.0f, (float)4.0f, (float)5.0f, (float)2.0f))), (0.3f))\n    // (true)\n\n### Signature\n    public static boolean hasCloseElements(ArrayList<Float> numbers, float threshold) {",
+    "timestamp": "2025-10-25T21:15:17.660371",
+    "response_time": "2.59",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o",
+    "dataset_row_id": 1,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\n\npublic class Problem {\n    public static ArrayList<String> separateParenGroups(String paren_string) {\n        ArrayList<String> result = new ArrayList<>();\n        StringBuilder currentGroup = new StringBuilder();\n        int balance = 0;\n\n        // Remove spaces from the input string\n        paren_string = paren_string.replace(\" \", \"\");\n\n        for (char c : paren_string.toCharArray()) {\n            currentGroup.append(c);\n            if (c == '(') {\n                balance++;\n            } else if (c == ')') {\n                balance--;\n            }\n\n            // When balance is zero, we have a complete group\n            if (balance == 0 && currentGroup.length() > 0) {\n                result.add(currentGroup.toString());\n                currentGroup.setLength(0); // Reset the current group\n            }\n        }\n\n        return result;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    // separate those group into separate strings and return the array list of those.\n    // Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    // Ignore any spaces in the input string.\n    // >>> separateParenGroups((\"( ) (( )) (( )( ))\"))\n    // (new ArrayList<String>(Arrays.asList((String)\"()\", (String)\"(())\", (String)\"(()())\")))\n\n### Signature\n    public static ArrayList<String> separateParenGroups(String paren_string) {",
+    "timestamp": "2025-10-25T21:15:19.481927",
+    "response_time": "1.82",
+    "context": null
+  },
+  {
+    "dataset_name": "human_eval_java_chatgpt4o",
+    "dataset_row_id": 2,
+    "solution": "===START===\npublic class Problem {\n    public static float truncateNumber(float number) {\n        // Extract the integer part of the number\n        int integerPart = (int) number;\n        // Subtract the integer part from the original number to get the decimal part\n        return number - integerPart;\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Given a positive floating point number, it can be decomposed into\n    // and integer part (largest integer smaller than given number) and decimals\n    // (leftover part always smaller than 1).\n    // Return the decimal part of the number.\n    // >>> truncateNumber((3.5f))\n    // (0.5f)\n\n### Signature\n    public static float truncateNumber(float number) {",
+    "timestamp": "2025-10-25T21:15:20.503508",
+    "response_time": "1.02",
+    "context": null
+  }
+]

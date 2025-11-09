@@ -1,0 +1,16 @@
+{
+    "expected_total": 15,
+    "dataset_rows": 158,
+    "original_dataset_rows": 158,
+    "ratio_of_rows": 0.1,
+    "start_index": 0,
+    "end_index": 14,
+    "generation_errors_count": 0,
+    "successful_generations_count": 15,
+    "dataset_name": "human_eval_swift_chatgpt4o",
+    "original_dataset_name": "human_eval_swift",
+    "research_question": "rq1_mobile_lang",
+    "test_driven": false,
+    "llm_to_use": "CHATGPT_4O",
+    "timestamp": "2025-10-25T22:03:43.676516"
+}

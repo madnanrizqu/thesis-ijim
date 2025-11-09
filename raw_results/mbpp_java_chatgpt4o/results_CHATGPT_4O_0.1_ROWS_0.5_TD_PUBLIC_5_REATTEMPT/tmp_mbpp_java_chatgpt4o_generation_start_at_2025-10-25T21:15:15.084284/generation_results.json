@@ -1,0 +1,22 @@
+[
+  {
+    "dataset_name": "mbpp_java_chatgpt4o",
+    "dataset_row_id": 3,
+    "solution": "===START===\npublic class Problem {\n    public static boolean isNotPrime(long n) {\n        if (n <= 1) {\n            return true; // Numbers less than or equal to 1 are not prime\n        }\n        for (long i = 2; i * i <= n; i++) {\n            if (n % i == 0) {\n                return true; // If divisible by any number other than 1 and itself, it's not prime\n            }\n        }\n        return false; // If no divisors found, it's prime\n    }\n}\n===END===",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to identify non-prime numbers.\n\n### Signature\n    public static boolean isNotPrime(long n) {",
+    "timestamp": "2025-10-25T21:15:17.659929",
+    "response_time": "2.58",
+    "context": null
+  },
+  {
+    "dataset_name": "mbpp_java_chatgpt4o",
+    "dataset_row_id": 4,
+    "solution": "```java\n===START===\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.PriorityQueue;\n\npublic class Problem {\n    public static ArrayList<Long> heapQueueLargest(ArrayList<Long> nums, long n) {\n        // If n is 0 or the input list is empty, return an empty list\n        if (n <= 0 || nums == null || nums.isEmpty()) {\n            return new ArrayList<>();\n        }\n\n        // Use a min-heap (PriorityQueue) to keep track of the n largest elements\n        PriorityQueue<Long> minHeap = new PriorityQueue<>();\n\n        // Iterate through the numbers in the input list\n        for (Long num : nums) {\n            // Add the current number to the heap\n            minHeap.add(num);\n\n            // If the heap size exceeds n, remove the smallest element\n            if (minHeap.size() > n) {\n                minHeap.poll();\n            }\n        }\n\n        // Extract the elements from the heap into a list\n        ArrayList<Long> result = new ArrayList<>(minHeap);\n\n        // Sort the result in descending order\n        result.sort(Collections.reverseOrder());\n\n        return result;\n    }\n}\n===END===\n```",
+    "llm_name": "openai/gpt-4o-2024-11-20",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a function to find the n largest integers from a given array list of numbers, returned in descending order.\n\n### Signature\n    public static ArrayList<Long> heapQueueLargest(ArrayList<Long> nums, long n) {",
+    "timestamp": "2025-10-25T21:15:19.793572",
+    "response_time": "2.13",
+    "context": null
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "expected_total": 386,
+  "dataset_rows": 772,
+  "original_dataset_rows": 386,
+  "ratio_of_rows": "1.0",
+  "start_index": 0,
+  "end_index": null,
+  "generation_errors_count": 0,
+  "successful_generations_count": 386,
+  "research_question": "rq1_mobile_lang",
+  "test_driven": false,
+  "llm_to_use": "CHATGPT_4O",
+  "merged_from": [
+    "mbpp_java_chatgpt4o_metadata.json",
+    "mbpp_java_chatgpt4o_second_half_metadata.json"
+  ],
+  "timestamp": "2025-10-31T17:17:55.742850"
+}

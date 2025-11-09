@@ -1,0 +1,457 @@
+{
+  "total_comparisons": 16,
+  "td_better": 12,
+  "td_same": 4,
+  "td_worse": 0,
+  "using_remediation": false,
+  "details": {
+    "human_eval_java_chatgpt4o_combined": {
+      "status": "better",
+      "base_accuracy": 78.48,
+      "td_accuracy": 80.38,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4o_combined_td"
+    },
+    "human_eval_java_chatgpt4omini_combined": {
+      "status": "better",
+      "base_accuracy": 71.52,
+      "td_accuracy": 75.95,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_chatgpt4omini_combined_td"
+    },
+    "human_eval_java_qwen25coder14b_combined": {
+      "status": "same",
+      "base_accuracy": 79.11,
+      "td_accuracy": 79.11,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder14b_combined_td"
+    },
+    "human_eval_java_qwen25coder32b_combined": {
+      "status": "same",
+      "base_accuracy": 80.38,
+      "td_accuracy": 80.38,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_java_qwen25coder32b_combined_td"
+    },
+    "human_eval_swift_chatgpt4o_combined": {
+      "status": "same",
+      "base_accuracy": 83.54,
+      "td_accuracy": 83.54,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4o_combined_td"
+    },
+    "human_eval_swift_chatgpt4omini_combined": {
+      "status": "better",
+      "base_accuracy": 74.68,
+      "td_accuracy": 75.95,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_chatgpt4omini_combined_td"
+    },
+    "human_eval_swift_qwen25coder14b_combined": {
+      "status": "better",
+      "base_accuracy": 75.95,
+      "td_accuracy": 76.58,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder14b_combined_td"
+    },
+    "human_eval_swift_qwen25coder32b_combined": {
+      "status": "same",
+      "base_accuracy": 79.75,
+      "td_accuracy": 79.75,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/human_eval_swift_qwen25coder32b_combined_td"
+    },
+    "mbpp_java_chatgpt4o_combined": {
+      "status": "better",
+      "base_accuracy": 68.65,
+      "td_accuracy": 71.24,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4o_combined_td"
+    },
+    "mbpp_java_chatgpt4omini_combined": {
+      "status": "better",
+      "base_accuracy": 62.18,
+      "td_accuracy": 65.54,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_chatgpt4omini_combined_td"
+    },
+    "mbpp_java_qwen25coder14b_combined": {
+      "status": "better",
+      "base_accuracy": 64.25,
+      "td_accuracy": 67.36,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder14b_combined_td"
+    },
+    "mbpp_java_qwen25coder32b_combined": {
+      "status": "better",
+      "base_accuracy": 67.1,
+      "td_accuracy": 69.95,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_java_qwen25coder32b_combined_td"
+    },
+    "mbpp_swift_chatgpt4o_combined": {
+      "status": "better",
+      "base_accuracy": 74.75,
+      "td_accuracy": 78.54,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4o_combined_td"
+    },
+    "mbpp_swift_chatgpt4omini_combined": {
+      "status": "better",
+      "base_accuracy": 68.94,
+      "td_accuracy": 75.0,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_chatgpt4omini_combined_td"
+    },
+    "mbpp_swift_qwen25coder14b_combined": {
+      "status": "better",
+      "base_accuracy": 71.46,
+      "td_accuracy": 72.73,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder14b_combined_td"
+    },
+    "mbpp_swift_qwen25coder32b_combined": {
+      "status": "better",
+      "base_accuracy": 72.47,
+      "td_accuracy": 76.77,
+      "using_remediation": false,
+      "base_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "td_summary_path": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined_td/results_CHATGPT_4O_MINI_0.5_ROWS_0.5_TD_PUBLIC_5_REATTEMPT_combined/summary.json",
+      "base_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined",
+      "td_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang/mbpp_swift_qwen25coder32b_combined_td"
+    }
+  },
+  "rq_dir": "/Users/madnanrizqu/Code/Research/learn/thesis/experiment_runner/../rq1_mobile_lang",
+  "results_folder": "dynamic",
+  "timestamp": "2025-11-01 07:32:31",
+  "incomplete_directories": {
+    "missing_td_dirs": [],
+    "missing_summary_files": [],
+    "missing_accuracy_data": [],
+    "partial_completion_dirs": [],
+    "successful_comparisons": [
+      "human_eval_java_chatgpt4o_combined",
+      "human_eval_java_chatgpt4omini_combined",
+      "human_eval_java_qwen25coder14b_combined",
+      "human_eval_java_qwen25coder32b_combined",
+      "human_eval_swift_chatgpt4o_combined",
+      "human_eval_swift_chatgpt4omini_combined",
+      "human_eval_swift_qwen25coder14b_combined",
+      "human_eval_swift_qwen25coder32b_combined",
+      "mbpp_java_chatgpt4o_combined",
+      "mbpp_java_chatgpt4omini_combined",
+      "mbpp_java_qwen25coder14b_combined",
+      "mbpp_java_qwen25coder32b_combined",
+      "mbpp_swift_chatgpt4o_combined",
+      "mbpp_swift_chatgpt4omini_combined",
+      "mbpp_swift_qwen25coder14b_combined",
+      "mbpp_swift_qwen25coder32b_combined"
+    ],
+    "config_mismatch_dirs": [],
+    "total_directories": 16
+  },
+  "accuracy_statistics": {
+    "increases": [
+      1.8999999999999915, 4.430000000000007, 0.0, 0.0, 0.0, 1.269999999999996,
+      0.6299999999999955, 0.0, 2.589999999999989, 3.3600000000000065,
+      3.1099999999999994, 2.8500000000000085, 3.7900000000000063,
+      6.060000000000002, 1.2700000000000102, 4.299999999999997
+    ],
+    "total_increase": 35.56000000000001,
+    "avg_increase": 2.2225000000000006,
+    "median_increase": 2.2449999999999903,
+    "std_dev": 1.8831799347557503,
+    "min_increase": 0.0,
+    "max_increase": 6.060000000000002,
+    "percentile_25": 0.4724999999999966,
+    "percentile_75": 3.4675000000000065,
+    "interquartile_range": 2.99500000000001,
+    "improved_count": 12,
+    "worsened_count": 0,
+    "same_count": 4,
+    "avg_improvement_pct": 4.248386093258869,
+    "avg_regression_pct": 0,
+    "confidence_interval": [1.2190242459646057, 3.2259757540353955],
+    "sorted_increases_desc": [
+      {
+        "benchmark": "mbpp_swift_chatgpt4omini_combined",
+        "base_accuracy": 68.94,
+        "td_accuracy": 75.0,
+        "increase": 6.060000000000002,
+        "pct_change": 8.790252393385556
+      },
+      {
+        "benchmark": "human_eval_java_chatgpt4omini_combined",
+        "base_accuracy": 71.52,
+        "td_accuracy": 75.95,
+        "increase": 4.430000000000007,
+        "pct_change": 6.1940715883669
+      },
+      {
+        "benchmark": "mbpp_swift_qwen25coder32b_combined",
+        "base_accuracy": 72.47,
+        "td_accuracy": 76.77,
+        "increase": 4.299999999999997,
+        "pct_change": 5.9334897198840855
+      },
+      {
+        "benchmark": "mbpp_swift_chatgpt4o_combined",
+        "base_accuracy": 74.75,
+        "td_accuracy": 78.54,
+        "increase": 3.7900000000000063,
+        "pct_change": 5.070234113712383
+      },
+      {
+        "benchmark": "mbpp_java_chatgpt4omini_combined",
+        "base_accuracy": 62.18,
+        "td_accuracy": 65.54,
+        "increase": 3.3600000000000065,
+        "pct_change": 5.403666773882288
+      },
+      {
+        "benchmark": "mbpp_java_qwen25coder14b_combined",
+        "base_accuracy": 64.25,
+        "td_accuracy": 67.36,
+        "increase": 3.1099999999999994,
+        "pct_change": 4.840466926070039
+      },
+      {
+        "benchmark": "mbpp_java_qwen25coder32b_combined",
+        "base_accuracy": 67.1,
+        "td_accuracy": 69.95,
+        "increase": 2.8500000000000085,
+        "pct_change": 4.247391952309998
+      },
+      {
+        "benchmark": "mbpp_java_chatgpt4o_combined",
+        "base_accuracy": 68.65,
+        "td_accuracy": 71.24,
+        "increase": 2.589999999999989,
+        "pct_change": 3.772760378732686
+      },
+      {
+        "benchmark": "human_eval_java_chatgpt4o_combined",
+        "base_accuracy": 78.48,
+        "td_accuracy": 80.38,
+        "increase": 1.8999999999999915,
+        "pct_change": 2.420998980631997
+      },
+      {
+        "benchmark": "mbpp_swift_qwen25coder14b_combined",
+        "base_accuracy": 71.46,
+        "td_accuracy": 72.73,
+        "increase": 1.2700000000000102,
+        "pct_change": 1.7772180240694242
+      },
+      {
+        "benchmark": "human_eval_swift_chatgpt4omini_combined",
+        "base_accuracy": 74.68,
+        "td_accuracy": 75.95,
+        "increase": 1.269999999999996,
+        "pct_change": 1.700589180503476
+      },
+      {
+        "benchmark": "human_eval_swift_qwen25coder14b_combined",
+        "base_accuracy": 75.95,
+        "td_accuracy": 76.58,
+        "increase": 0.6299999999999955,
+        "pct_change": 0.8294930875575977
+      },
+      {
+        "benchmark": "human_eval_java_qwen25coder14b_combined",
+        "base_accuracy": 79.11,
+        "td_accuracy": 79.11,
+        "increase": 0.0,
+        "pct_change": 0.0
+      },
+      {
+        "benchmark": "human_eval_java_qwen25coder32b_combined",
+        "base_accuracy": 80.38,
+        "td_accuracy": 80.38,
+        "increase": 0.0,
+        "pct_change": 0.0
+      },
+      {
+        "benchmark": "human_eval_swift_chatgpt4o_combined",
+        "base_accuracy": 83.54,
+        "td_accuracy": 83.54,
+        "increase": 0.0,
+        "pct_change": 0.0
+      },
+      {
+        "benchmark": "human_eval_swift_qwen25coder32b_combined",
+        "base_accuracy": 79.75,
+        "td_accuracy": 79.75,
+        "increase": 0.0,
+        "pct_change": 0.0
+      }
+    ],
+    "sorted_regressions_asc": [
+      {
+        "benchmark": "human_eval_java_qwen25coder14b_combined",
+        "base_accuracy": 79.11,
+        "td_accuracy": 79.11,
+        "increase": 0.0,
+        "pct_change": 0.0
+      },
+      {
+        "benchmark": "human_eval_java_qwen25coder32b_combined",
+        "base_accuracy": 80.38,
+        "td_accuracy": 80.38,
+        "increase": 0.0,
+        "pct_change": 0.0
+      },
+      {
+        "benchmark": "human_eval_swift_chatgpt4o_combined",
+        "base_accuracy": 83.54,
+        "td_accuracy": 83.54,
+        "increase": 0.0,
+        "pct_change": 0.0
+      },
+      {
+        "benchmark": "human_eval_swift_qwen25coder32b_combined",
+        "base_accuracy": 79.75,
+        "td_accuracy": 79.75,
+        "increase": 0.0,
+        "pct_change": 0.0
+      },
+      {
+        "benchmark": "human_eval_swift_qwen25coder14b_combined",
+        "base_accuracy": 75.95,
+        "td_accuracy": 76.58,
+        "increase": 0.6299999999999955,
+        "pct_change": 0.8294930875575977
+      },
+      {
+        "benchmark": "human_eval_swift_chatgpt4omini_combined",
+        "base_accuracy": 74.68,
+        "td_accuracy": 75.95,
+        "increase": 1.269999999999996,
+        "pct_change": 1.700589180503476
+      },
+      {
+        "benchmark": "mbpp_swift_qwen25coder14b_combined",
+        "base_accuracy": 71.46,
+        "td_accuracy": 72.73,
+        "increase": 1.2700000000000102,
+        "pct_change": 1.7772180240694242
+      },
+      {
+        "benchmark": "human_eval_java_chatgpt4o_combined",
+        "base_accuracy": 78.48,
+        "td_accuracy": 80.38,
+        "increase": 1.8999999999999915,
+        "pct_change": 2.420998980631997
+      },
+      {
+        "benchmark": "mbpp_java_chatgpt4o_combined",
+        "base_accuracy": 68.65,
+        "td_accuracy": 71.24,
+        "increase": 2.589999999999989,
+        "pct_change": 3.772760378732686
+      },
+      {
+        "benchmark": "mbpp_java_qwen25coder32b_combined",
+        "base_accuracy": 67.1,
+        "td_accuracy": 69.95,
+        "increase": 2.8500000000000085,
+        "pct_change": 4.247391952309998
+      },
+      {
+        "benchmark": "mbpp_java_qwen25coder14b_combined",
+        "base_accuracy": 64.25,
+        "td_accuracy": 67.36,
+        "increase": 3.1099999999999994,
+        "pct_change": 4.840466926070039
+      },
+      {
+        "benchmark": "mbpp_java_chatgpt4omini_combined",
+        "base_accuracy": 62.18,
+        "td_accuracy": 65.54,
+        "increase": 3.3600000000000065,
+        "pct_change": 5.403666773882288
+      },
+      {
+        "benchmark": "mbpp_swift_chatgpt4o_combined",
+        "base_accuracy": 74.75,
+        "td_accuracy": 78.54,
+        "increase": 3.7900000000000063,
+        "pct_change": 5.070234113712383
+      },
+      {
+        "benchmark": "mbpp_swift_qwen25coder32b_combined",
+        "base_accuracy": 72.47,
+        "td_accuracy": 76.77,
+        "increase": 4.299999999999997,
+        "pct_change": 5.9334897198840855
+      },
+      {
+        "benchmark": "human_eval_java_chatgpt4omini_combined",
+        "base_accuracy": 71.52,
+        "td_accuracy": 75.95,
+        "increase": 4.430000000000007,
+        "pct_change": 6.1940715883669
+      },
+      {
+        "benchmark": "mbpp_swift_chatgpt4omini_combined",
+        "base_accuracy": 68.94,
+        "td_accuracy": 75.0,
+        "increase": 6.060000000000002,
+        "pct_change": 8.790252393385556
+      }
+    ],
+    "normality_test_stat": 0.9283601450433896,
+    "normality_p_value": 0.22960300022440497,
+    "is_normal": true,
+    "significance_test_type": "paired_t_test",
+    "significance_test_stat": 4.720738489151883,
+    "significance_p_value": 0.00027331727603635775,
+    "cohens_d": 0.397434319908766,
+    "effect_size_interpretation": "small"
+  }
+}

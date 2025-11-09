@@ -1,0 +1,12 @@
+[
+  {
+    "dataset_name": "mbpp_java_qwen25coder14b",
+    "dataset_row_id": 3,
+    "solution": "===START===\n```java\nimport java.util.stream.LongStream;\n\npublic class Problem {\n    public static boolean isNotPrime(long n) {\n        if (n <= 1) return true;\n        if (n <= 3) return false;\n        if (n % 2 == 0 || n % 3 == 0) return true;\n        for (long i = 5; i * i <= n; i += 6) {\n            if (n % i == 0 || n % (i + 2) == 0) return true;\n        }\n        return false;\n    }\n}\n```\n===END===",
+    "llm_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "prompt": "### Prompt\nclass Problem {\n    // Write a javathon function to identify non-prime numbers.\n\n### Signature\n    public static boolean isNotPrime(long n) {",
+    "timestamp": "2025-10-30T19:26:58.228056",
+    "response_time": "3.89",
+    "context": null
+  }
+]

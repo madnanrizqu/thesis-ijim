@@ -1,0 +1,16 @@
+{
+    "expected_total": 79,
+    "dataset_rows": 158,
+    "original_dataset_rows": 158,
+    "ratio_of_rows": "ALL",
+    "start_index": 79,
+    "end_index": null,
+    "generation_errors_count": 0,
+    "successful_generations_count": 79,
+    "dataset_name": "human_eval_java_chatgpt4o_second_half_td",
+    "original_dataset_name": "human_eval_java",
+    "research_question": "rq1_mobile_lang",
+    "test_driven": true,
+    "llm_to_use": "CHATGPT_4O",
+    "timestamp": "2025-10-25T21:33:45.605871"
+}
